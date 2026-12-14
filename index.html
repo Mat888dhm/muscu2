@@ -1792,6 +1792,20 @@ body{font-family:var(--f);font-variation-settings:"wdth" 100;font-feature-settin
 .dftis svg{width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .anim svg{animation:dfAnimB 3.2s ease-in-out infinite!important}
 @keyframes dfAnimB{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 9px var(--lc,#fff)) brightness(1.12)}}
+.dfq.rdy{margin:4px -10px;padding:12px 10px 12px 12px;width:calc(100% + 20px);border-radius:14px;border-bottom:0;background:linear-gradient(100deg,rgba(242,193,78,.30),rgba(242,193,78,.08));box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.75),0 0 22px rgba(242,193,78,.28);animation:dfRdyG 1.8s ease-in-out infinite!important}
+@keyframes dfRdyG{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.75),0 0 14px rgba(242,193,78,.2)}50%{box-shadow:inset 0 0 0 1.5px #f2c14e,0 0 28px rgba(242,193,78,.5)}}
+.dfrdyr{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f2c14e;color:#1a1200;box-shadow:0 0 12px rgba(242,193,78,.7)}
+.dfrdyr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dfon.dfgo{background:#f2c14e;color:#1a1200}.dfon.dfgo i{background:#1a1200}
+.dfclm{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;background:#f2c14e;color:#1a1200;border-radius:12px;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.dfclm em{font-style:normal;font-size:15px;font-weight:800}
+.dfgol{color:#f2c14e}
+.dfrdyl{background:transparent;padding:0 10px}
+.btn.dfclaimb{background:#f2c14e;color:#1a1200;box-shadow:0 0 22px rgba(242,193,78,.45)}
+.dfclfx{position:fixed;left:50%;top:42%;z-index:400;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:22px 30px;border-radius:24px;background:rgba(20,16,4,.92);box-shadow:0 0 0 1.5px #f2c14e,0 0 60px rgba(242,193,78,.45);color:#fff;text-align:center;animation:dfClIn 1.9s ease forwards!important;pointer-events:none}
+.dfclfx b{font:800 54px/1 var(--fd);font-variation-settings:"wdth" 80;color:#f2c14e}
+.dfclfx span{font-size:14px;font-weight:600}.dfclfx small{font-size:12.5px;color:var(--ink3);max-width:220px}
+@keyframes dfClIn{0%{opacity:0;transform:translate(-50%,-40%) scale(.7)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(.96)}}
 .verr{padding:18px}.verr p{margin:0 0 8px}.verrd{font:12px/1.4 ui-monospace,monospace;color:var(--ink3);word-break:break-word}.verr .dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
@@ -3744,6 +3758,9 @@ const DFMO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.",
 function dfRing(v,sz,sw,on=true){const r=(sz-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,v||0));return`<svg class="dfring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${sw}"/>${p>0?`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${on?"var(--acc)":"var(--ink3)"}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`:""}</svg>`}
 /* Série : semaines d'affilée avec au moins une séance (la semaine en cours compte si elle a déjà une séance) */
 const dfPg=x=>x.u==="kg"?nf(x.p/1000,1)+" sur "+nf(x.g/1000,1)+" t":x.p+" sur "+x.g+" "+esc(x.u);
+/* Ligne de défi. Objectif atteint sans l'avoir lancé : ligne dorée qui brille, un appui récupère les points */
+function dfRow(x){if(x.s==="rdy")return`<button class="dfq rdy" data-act="dfclaim" data-v="${x.id}" aria-label="Récupérer ${x.xp} points : ${esc(x.n)}"><span class="dfrdyr">${dfIc("check")}</span><b><span class="dfon dfgo"><i></i>Objectif atteint</span>${esc(x.n)}<small>${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfclm">Récupérer<em>+${x.xp}</em></span></button>`;
+ return`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${x.s==="on"?`<span class="dfon"><i></i>En cours</span>`:""}${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"Lancé":"Disponible"} · ${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfpts">+${x.xp}</span></button>`}
 function dfStreak(){const W=new Set(analyze().ss.filter(s=>s.date).map(s=>ymd(monday(pd(s.date)))));let w=monday(new Date());if(!W.has(ymd(w)))w=addDays(w,-7);let n=0;while(W.has(ymd(w))&&n<520){n++;w=addDays(w,-7)}return n}
 function dfState(){const d=S.profile.defis;if(!d||typeof d!=="object")return{j:[],done:[]};
  return{j:(Array.isArray(d.j)?d.j:[]).filter(k=>typeof k==="string"&&k.includes(":")),done:(Array.isArray(d.done)?d.done:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string"&&typeof x.d==="string").map(x=>({...x,n:String(x.n||"Défi"),id:String(x.id||x.k.split(":")[0])}))}}
@@ -3791,7 +3808,7 @@ function dfCalc(){
   {id:"mtn",n:"Cinquante tonnes ce mois",c:"Performance",d:"Expert",per:"Mois",xp:120,g:50000,u:"kg",p:ton(mo0),rule:"Soulever cinquante tonnes au total dans le mois."}];
  if(ap&&ap.days?.length>=2&&ap.days.length<=7){const N=new Set(ss.filter(s=>s.date>=wk0&&s.date<=td).map(s=>s.name));L.splice(4,0,{id:"sspl",n:"Faire tout ton split",c:"Régularité",d:"Intermédiaire",per:"Semaine",xp:50,g:ap.days.length,u:"séances",p:ap.days.filter(d=>d&&N.has(d.name)).length,rule:"Faire chaque séance de ton programme « "+ap.name+" » cette semaine."})}
  for(const x of L){x.k=x.id+":"+(x.per==="Jour"?td:x.per==="Semaine"?wk0:mo0);x.end=x.per==="Jour"?"ce soir":x.per==="Semaine"?endW:endM;x.p=Math.min(x.p,x.g);
-  x.s=st.done.some(d=>d.k===x.k)?"ok":st.j.includes(x.k)?"on":"av"}
+  x.s=st.done.some(d=>d.k===x.k)?"ok":st.j.includes(x.k)?"on":x.p>=x.g?"rdy":"av"}
  const wkXp=ev.filter(x=>x.date>=wk0).reduce((a,x)=>a+x.xp,0);
  const wkMax=Math.max(0,...Object.values(wd).map(D=>D.length));
  const B=[["Première séance","flame",ss.length>=1],["10 séances","flame",ss.length>=10],["50 séances","flame",ss.length>=50],["Premier record","bolt",A.prs.length>=1],["10 records","bolt",A.prs.length>=10],["Semaine à 4 jours","star",wkMax>=4],["Premier défi","trophy",st.done.length>=1],["Ligue Argent","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=150],
@@ -3844,6 +3861,7 @@ function dfLeague(C){const L=dfLg(C.lp);
 /* Promotion : animation quand tu passes une division ou une ligue (pas à la première visite) */
 function dfPromoCheck(C){const L=dfLg(C.lp),d=S.profile.defis||{};if(typeof d.lg!=="number"){S.profile.defis={...d,j:dfState().j,done:dfState().done,lg:L.r};putDoc("profile");return}
  if(L.r>d.lg){S.profile.defis={...d,lg:L.r};putDoc("profile");setTimeout(()=>dfPromoFx(L),60)}else if(L.r<d.lg){S.profile.defis={...d,lg:L.r};putDoc("profile")}}
+function dfClaimFx(x){document.querySelector(".dfclfx")?.remove();const e=document.createElement("div");e.className="dfclfx";e.setAttribute("role","status");e.innerHTML=`<b>+${x.xp}</b><span>points de ligue gagnés</span><small>${esc(x.n)}</small>`;document.body.appendChild(e);try{haptic()}catch(_){}setTimeout(()=>e.remove(),1900)}
 function dfPromoFx(L){document.querySelector(".dfjn")?.remove();const e=document.createElement("div");e.className="dfjn dfpro";e.style.setProperty("--acc",L.g.c);e.setAttribute("aria-hidden","true");
  let sp="";for(let i=0;i<16;i++)sp+=`<i class="sp${i%2?" w":""}" style="--a:${i*22.5}deg;animation-delay:${.3+(i%3)*.04}s"></i>`;
  e.innerHTML=`<div class="bg"></div><div class="st"><i class="rg"></i><i class="rg b"></i>${sp}<div class="cdw"><div class="pem">${dfEmb(L.li,L.dv,150)}</div></div><div class="tx"><b>${L.dv===0?"Nouvelle ligue":"Promotion"}</b><span>${L.g.n} ${LGDV[L.dv]} · ${L.g.t}</span></div></div>`;
@@ -3859,10 +3877,11 @@ function vComp(){
  let body;
  if(tab===0){const g=C.B.filter(b=>b[2]).length;
   const LgN=dfLg(C.lp),wd0=ymd(monday(new Date())),wkP=C.st.done.filter(x=>x.d>=wd0).reduce((a,x)=>a+num(x.xp),0),GL=C.st.done.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
-  const pri=act.slice().sort((a,b)=>b.p/b.g-a.p/a.g),av=C.L.filter(x=>x.s==="av"),strk=dfStreak();
+  const pri=act.slice().sort((a,b)=>b.p/b.g-a.p/a.g),av=C.L.filter(x=>x.s==="av"),rdy=C.L.filter(x=>x.s==="rdy"),strk=dfStreak();
   body=`<div class="dfck"><button class="dft w" data-act="dftab" data-v="2" aria-label="Voir les ligues"><span class="dftk">Ta ligue</span><span class="dftv">${LgN.g.n} ${LGDV[LgN.dv]}<small>${C.lp} pts</small></span>${LgN.nx!=null?`<span class="dfbar dftb"><i style="width:${LgN.pc}%"></i></span><span class="dfsm">${LgN.nx-C.lp} pts avant ${LgN.nxLab}</span>`:`<span class="dfsm">Tu es au sommet : Diamant I</span>`}<span class="dfte">${dfEmb(LgN.li,LgN.dv,96)}</span></button>
   <div class="dft"><span class="dftk">Cette semaine</span><span class="dftv acc">+${wkP}<small>pts</small></span></div><div class="dft"><span class="dftk">Série</span><span class="dftv">${strk}<small>${strk>1?"semaines":"semaine"}</small></span></div>
   <div class="dft"><span class="dftk">Défis en cours</span><span class="dftv">${act.length}</span></div><div class="dft"><span class="dftk">Défis réussis</span><span class="dftv">${C.st.done.length}</span></div></div>
+  ${rdy.length?`<h2 class="dflab dfgol">À récupérer · +${rdy.reduce((a,x)=>a+x.xp,0)} pts</h2><div class="dfqs dfrdyl">${rdy.map(x=>dfRow(x)).join("")}</div>`:""}
   <h2 class="dflab">${pri.length?"À finir en priorité":"À lancer"}</h2><div class="dfpl">${(pri.length?pri.slice(0,3):av.slice(0,3)).map(x=>`<button class="dfpr" data-act="dfopen" data-v="${x.id}">${dfRing(x.g?x.p/x.g:0,36,4)}<b>${esc(x.n)}</b><span class="dfpts">+${x.xp}</span></button>`).join("")||`<p class="dfsm">Tous les défis de la période sont réussis.</p>`}</div>
   <h2 class="dflab">Derniers points de ligue</h2>${GL.length?`<div class="dfgl">${GL.slice(0,4).map(x=>`<div class="dfg"><span>${esc(x.n)}</span><small>${fdate(x.d,{day:"numeric",month:"short"})}</small><b>+${num(x.xp)}</b></div>`).join("")}</div>`:`<p class="dfsm">Termine ton premier défi pour gagner tes premiers points de ligue.</p>`}
   <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="dfshelf">${C.B.map(b=>`<div class="dfbd${b[2]?" got":""}"><span>${dfIc(b[1])}</span><small>${esc(b[0])}</small></div>`).join("")}</div>`}
@@ -3872,13 +3891,13 @@ function vComp(){
   const ch=()=>`<div class="dffl"><div class="dfrw"><span class="dfrl">Durée</span><div class="dfsg" role="group" aria-label="Durée">${["Tout","Jour","Semaine","Mois"].map(v=>b("per",v,v)).join("")}</div></div>
 </div>`;
   body=`${ch()}
-  <div class="dfcnt"><span>${dpl(L.length,"défi")}</span>${nF?`<button data-act="dfreset">Tout afficher</button>`:""}</div>${L.length?[["Quotidiens","Jour"],["Hebdomadaires","Semaine"],["Mensuels","Mois"]].map(([t,p])=>{const Q=L.filter(x=>x.per===p);return Q.length?`<h2 class="dflab">${t}</h2><div class="dfqs">${Q.map(x=>`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${x.s==="on"?`<span class="dfon"><i></i>En cours</span>`:""}${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"Lancé":"Disponible"} · ${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfpts">+${x.xp}</span></button>`).join("")}</div>`:""}).join(""):`<p class="dfsm" style="padding:16px 0">Aucun défi avec ces filtres.</p>`}`}
+  <div class="dfcnt"><span>${dpl(L.length,"défi")}</span>${nF?`<button data-act="dfreset">Tout afficher</button>`:""}</div>${L.length?[["Quotidiens","Jour"],["Hebdomadaires","Semaine"],["Mensuels","Mois"]].map(([t,p])=>{const Q=L.filter(x=>x.per===p);return Q.length?`<h2 class="dflab">${t}</h2><div class="dfqs">${Q.map(x=>dfRow(x)).join("")}</div>`:""}).join(""):`<p class="dfsm" style="padding:16px 0">Aucun défi avec ces filtres.</p>`}`}
  if(tab===2)body=dfLeague(C);
  dfPromoCheck(C);
  let sh="";const d=S.dfSheet&&C.L.find(x=>x.id===S.dfSheet);
  if(d)sh=`<div class="pshbg" data-act="dfclose"></div><div class="psheet dfsheet" role="dialog" aria-modal="true" aria-label="${esc(d.n)}"><p class="dfk">${esc(d.c)} · ${esc(d.d)} · ${esc(d.per)}</p><h3 class="dfst3">${esc(d.n)}</h3><div class="dfbar"><i style="width:${Math.round(d.p/d.g*100)}%"></i></div>
  <dl class="dfdl"><dt>Progression</dt><dd>${d.s==="ok"?"terminé":dfPg(d)}</dd><dt>Récompense</dt><dd>+${d.xp} points de ligue</dd><dt>Durée</dt><dd>${d.per}</dd><dt>Échéance</dt><dd>${esc(d.end)}</dd><dt>Validation</dt><dd>${esc(d.rule)} Vérifié automatiquement avec tes séances enregistrées.</dd></dl>
- ${d.s==="ok"?`<button class="btn dfcta done" data-act="dfclose">Défi terminé ✓</button>`:d.s==="on"?`<button class="btn dfcta done dfon" data-act="dfleave" data-v="${d.id}" aria-label="Tu participes. Touche pour annuler ce défi">Tu participes ✓<small>Touche pour annuler</small></button>`:`<button class="btn dfcta" data-act="dfjoin" data-v="${d.id}">Participer</button>`}<button class="dfghost" data-act="dfclose">Fermer</button></div>`;
+ ${d.s==="rdy"?`<button class="btn dfcta dfclaimb" data-act="dfclaim" data-v="${d.id}">Récupérer +${d.xp} points</button>`:d.s==="ok"?`<button class="btn dfcta done" data-act="dfclose">Défi terminé ✓</button>`:d.s==="on"?`<button class="btn dfcta done dfon" data-act="dfleave" data-v="${d.id}" aria-label="Tu participes. Touche pour annuler ce défi">Tu participes ✓<small>Touche pour annuler</small></button>`:`<button class="btn dfcta" data-act="dfjoin" data-v="${d.id}">Participer</button>`}<button class="dfghost" data-act="dfclose">Fermer</button></div>`;
  return`<div class="top"><div><h1 class="h1">Défis</h1></div></div>${seg}<div class="dfx">${body}</div>${sh}`}
 
 function vHist(){
@@ -4955,6 +4974,7 @@ document.addEventListener("click",ev=>{
   case"dfopen":S.dfSheet=el.dataset.v;render();break;
   case"dfclose":S.dfSheet=null;render();break;
   case"dfleave":{const C=dfCalc(),x=C.L.find(y=>y.id===el.dataset.v);if(!x||x.s!=="on")break;const st=C.st;S.profile.defis={...(S.profile.defis||{}),j:st.j.filter(k=>k!==x.k),done:st.done};putDoc("profile");render();toast("Défi annulé");break}
+  case"dfclaim":{const C=dfCalc(),x=C.L.find(y=>y.id===el.dataset.v);if(!x||x.s!=="rdy")break;const st=C.st;S.dfSheet=null;S.profile.defis={...(S.profile.defis||{}),j:st.j.filter(k=>k!==x.k),done:[...st.done,{k:x.k,id:x.id,n:x.n,xp:x.xp,d:today()}]};putDoc("profile");render();dfClaimFx(x);break}
   case"dfjoin":{const C=dfCalc(),x=C.L.find(y=>y.id===el.dataset.v);if(!x||x.s!=="av")break;const st=C.st;S.profile.defis={...(S.profile.defis||{}),j:[...st.j,x.k],done:st.done};putDoc("profile");render();dfJoinFx(x);break}
   case"stab":{const v=+el.dataset.v===1?1:0;if(v!==(S.sTab===1?1:0)){S.sTabAn=v?"stin-r":"stin-l";S.sTab=v;S.hpSheet=null;render();window.scrollTo(0,0)}break}
   case"hpcur":{const sec=el.closest(".sdeck");S.hpSheet=+(sec?.dataset.cur||0);S.confirm=null;render();break}
