@@ -1754,6 +1754,38 @@ body{font-family:var(--f);font-variation-settings:"wdth" 100;font-feature-settin
 .seg.ul button{flex:1;height:auto;min-height:46px;padding:12px 0;border-radius:0;background:none;color:var(--ink3);font-size:14px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;box-shadow:none}
 .seg.ul button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--acc)}
 .ddone .ddnext{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:var(--ink2);font-size:14px}.ddone .ddnext b{color:#fff;font-weight:600}
+/* Défis : Vue d'ensemble en tuiles (rendu 1), Défis et Ligues façon pass (rendu 7) */
+.dfck{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dft{all:unset;box-sizing:border-box;position:relative;overflow:hidden;background:rgba(20,21,24,.85);border-radius:18px;padding:14px;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.dft.w{grid-column:1/-1;cursor:pointer;padding-right:110px}
+.dftk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.dftv{font:700 30px/1.05 var(--fd);font-variation-settings:"wdth" 80;letter-spacing:-.02em;color:var(--ink)}
+.dftv small{font:500 13px var(--f);font-variation-settings:"wdth" 100;color:var(--ink3);margin-left:5px;letter-spacing:0}
+.dftv.acc{color:var(--acc)}
+.dfte{position:absolute;right:6px;top:50%;transform:translateY(-50%);line-height:0}
+.dftb{display:block;margin-top:6px;max-width:220px}
+.dfpl,.dfqs,.dftiers{background:rgba(20,21,24,.85);border-radius:18px;padding:2px 14px}
+.dfpr,.dfq{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.dfpr:last-child,.dfq:last-child,.dftier:last-child{border-bottom:0}
+.dfpr b,.dfq b{flex:1;font-size:14.5px;font-weight:500;color:var(--ink);min-width:0}
+.dfq b small{display:block;font-size:12.5px;font-weight:400;color:var(--ink3);margin-top:2px}
+.dfq.ok b{color:var(--ink2)}
+.dfpts{font-size:13.5px;font-weight:700;color:var(--acc);flex:none}
+.dfring{flex:none;display:block}
+.dfqok{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(63,211,145,.14);color:#3fd391}
+.dfqok svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dfxp{display:flex;align-items:center;gap:14px;background:rgba(20,21,24,.85);border-radius:18px;padding:14px}
+.dfxe,.dftie{line-height:0;flex:none}
+.dfxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dfxt .dfsm,.dfxt .dftk,.dft .dfsm{font-variation-settings:"wdth" 100;letter-spacing:0;font-family:var(--f)}.dfxt .dfsm,.dft .dfsm{font-weight:400}.dfxt .dftk,.dft .dftk{letter-spacing:.1em}
+.dfxn{font:700 28px/1.02 var(--fd);font-variation-settings:"wdth" 80;letter-spacing:-.02em;color:var(--lc)}
+.dftier{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.dftit b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.dftier.cur .dftit b{color:var(--lc)}
+.dftit small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;line-height:1.35}
+.dftis{font-size:13px;font-weight:700;color:var(--acc)}.dftier.ok .dftis{color:#3fd391}
+.dftis svg{width:16px;height:16px;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.anim svg{animation:dfAnimB 3.2s ease-in-out infinite!important}
+@keyframes dfAnimB{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 9px var(--lc,#fff)) brightness(1.12)}}
 .verr{padding:18px}.verr p{margin:0 0 8px}.verrd{font:12px/1.4 ui-monospace,monospace;color:var(--ink3);word-break:break-word}.verr .dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
@@ -3699,10 +3731,13 @@ function htTicket(s,j,i,all,rank,prk){const kg=v=>num(v)?nf(v,2):"PDC";const ex=
   <button type="button" class="hto" data-act="hflip" data-s="${esc(s.id)}">Recto ↻</button></div>
  </div></article>`}
 /* ---------- Onglet Défis (phase 1, personnel) : tout est calculé à partir des vraies séances, rien n'est simulé ---------- */
-const DFI={flame:'<path d="M12 3s5 4.5 5 10a5 5 0 0 1-10 0c0-3 2-4.5 2-4.5S9 11 11 11c0-4 1-8 1-8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'};
+const DFI={flame:'<path d="M12 3s5 4.5 5 10a5 5 0 0 1-10 0c0-3 2-4.5 2-4.5S9 11 11 11c0-4 1-8 1-8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
 const dfIc=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${DFI[k]}</svg>`;
 const DFLV=L=>50*L*(L-1); /* XP pour atteindre le niveau L : 0, 100, 300, 600, 1000, 1500, 2100… */
 const DFMO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+function dfRing(v,sz,sw,on=true){const r=(sz-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,v||0));return`<svg class="dfring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${sw}"/>${p>0?`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${on?"var(--acc)":"var(--ink3)"}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`:""}</svg>`}
+/* Série : semaines d'affilée avec au moins une séance (la semaine en cours compte si elle a déjà une séance) */
+function dfStreak(){const W=new Set(analyze().ss.filter(s=>s.date).map(s=>ymd(monday(pd(s.date)))));let w=monday(new Date());if(!W.has(ymd(w)))w=addDays(w,-7);let n=0;while(W.has(ymd(w))&&n<520){n++;w=addDays(w,-7)}return n}
 function dfState(){const d=S.profile.defis;if(!d||typeof d!=="object")return{j:[],done:[]};
  return{j:(Array.isArray(d.j)?d.j:[]).filter(k=>typeof k==="string"&&k.includes(":")),done:(Array.isArray(d.done)?d.done:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string"&&typeof x.d==="string").map(x=>({...x,n:String(x.n||"Défi"),id:String(x.id||x.k.split(":")[0])}))}}
 function dfCalc(){
@@ -3781,11 +3816,10 @@ function dfEmb(li,dv,sz){const X=LGX[li],m=X.m,gm=X.gm,u="dfe"+(++dfEmbN);
  <radialGradient id="${u}a"><stop offset="0" stop-color="${gm[1]}" stop-opacity=".55"/><stop offset="1" stop-color="${gm[1]}" stop-opacity="0"/></radialGradient></defs>
  ${aura}${wings}<path d="${S}" fill="${metal}" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/><path d="${I}" fill="url(#${u}i)" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
  <path d="M60 24L89 33.5V50C78 44 68 42 60 42C52 42 42 44 31 50V33.5Z" fill="rgba(255,255,255,.07)"/>${studs}${gem}${crown}${rib}${rays}</svg>`}
-function dfLeague(C){const L=dfLg(C.lp),act=C.L.filter(x=>x.s==="on"),pot=act.reduce((a,x)=>a+x.xp,0);
- return`<div class="dflh" style="--lc:${L.g.c}"><div class="dflgw">${dfEmb(L.li,L.dv,150)}</div><p class="dfk">Ta ligue</p><h2 class="dflgn">${L.g.n} <span>${LGDV[L.dv]}</span></h2><p class="dflgt">${L.g.t}</p>
- <p class="dflgp"><b>${C.lp}</b> points de ligue</p>${L.nx!=null?`<div class="dfbar dflgb"><i style="width:${L.pc}%"></i></div><p class="dfsm">${L.nx-C.lp} points avant ${L.nxLab}</p>`:`<p class="dfsm">Tu es au sommet : Diamant I.</p>`}</div>
- <h2 class="dflab">Les ligues</h2><div class="dflad">${LG.map((g,k)=>k).reverse().map(k=>{const g=LG[k],cur=k===L.li,ok=k<L.li;return`<div class="dflr${cur?" cur":ok?" ok":" lock"}" style="--lc:${g.c}">${dfEmb(k,cur?L.dv:ok?2:0,40)}<span class="dflrt"><b>${g.n}</b><small>${g.t} · dès ${g.min} pts</small></span><span class="dflrs">${cur?"Tu es ici":ok?"Atteinte ✓":"À débloquer"}</span></div>`}).join("")}</div>
- <h2 class="dflab">Comment monter</h2><p class="dfsm dflhow">Rejoins un défi avec Participer, puis réussis-le avant la fin de sa période : tu gagnes ses points de ligue. Chaque ligue compte trois divisions, de III à I. Cumule des points pour passer à la division suivante, puis à la ligue d'au-dessus.</p>`}
+function dfLeague(C){const L=dfLg(C.lp);
+ return`<div class="dfxp" style="--lc:${L.g.c}"><span class="dfxe${L.li>=2?" anim":""}">${dfEmb(L.li,L.dv,84)}</span><span class="dfxt"><span class="dftk">Ta ligue</span><b class="dfxn">${L.g.n} ${LGDV[L.dv]}</b><span class="dfsm">Titre « ${L.g.t} » · ${C.lp} points de ligue</span>${L.nx!=null?`<span class="dfbar dftb"><i style="width:${L.pc}%"></i></span><span class="dfsm">${L.nx-C.lp} points avant ${L.nxLab}</span>`:`<span class="dfsm">Tu es au sommet : Diamant I</span>`}</span></div>
+ <h2 class="dflab">Paliers et récompenses</h2><div class="dftiers">${LG.map((g,k)=>{const cur=k===L.li,ok=k<L.li;return`<div class="dftier${cur?" cur":ok?" ok":""}" style="--lc:${g.c}"><span class="dftie${k>=2?" anim":""}">${dfEmb(k,cur?L.dv:2,52)}</span><span class="dftit"><b>${g.n}</b><small>dès ${g.min} pts · débloque le titre « ${g.t} »${k>=2?" + blason animé":""}</small></span><span class="dftis">${cur?"ici":ok?"✓":dfIc("lock")}</span></div>`}).join("")}</div>`}
+
 /* Promotion : animation quand tu passes une division ou une ligue (pas à la première visite) */
 function dfPromoCheck(C){const L=dfLg(C.lp),d=S.profile.defis||{};if(typeof d.lg!=="number"){S.profile.defis={...d,j:dfState().j,done:dfState().done,lg:L.r};putDoc("profile");return}
  if(L.r>d.lg){S.profile.defis={...d,lg:L.r};putDoc("profile");setTimeout(()=>dfPromoFx(L),60)}else if(L.r<d.lg){S.profile.defis={...d,lg:L.r};putDoc("profile")}}
@@ -3802,13 +3836,15 @@ function vComp(){
  const C=dfSync(),tab=[1,2].includes(S.dfTab)?S.dfTab:0,pc=Math.min(100,Math.round((C.xp-C.lo)/(C.nx-C.lo)*100)),act=C.L.filter(x=>x.s==="on");
  const seg=`<div class="seg ul dfseg" role="group" aria-label="Défis"><button data-act="dftab" data-v="0" aria-pressed="${tab===0}">Vue d'ensemble</button><button data-act="dftab" data-v="1" aria-pressed="${tab===1}">Défis</button><button data-act="dftab" data-v="2" aria-pressed="${tab===2}">Ligues</button></div>`;
  let body;
- if(tab===0){const D=[...C.L].sort((a,b)=>({on:0,av:1,ok:2}[a.s])-({on:0,av:1,ok:2}[b.s]));const g=C.B.filter(b=>b[2]).length;
+ if(tab===0){const g=C.B.filter(b=>b[2]).length;
   const LgN=dfLg(C.lp),wd0=ymd(monday(new Date())),wkP=C.st.done.filter(x=>x.d>=wd0).reduce((a,x)=>a+num(x.xp),0),GL=C.st.done.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
-  body=`<button class="dfovl" data-act="dftab" data-v="2" style="--lc:${LgN.g.c}" aria-label="Voir les ligues">${dfEmb(LgN.li,LgN.dv,78)}<span class="dfovt"><span class="dfk">Ta ligue</span><b>${LgN.g.n} <em>${LGDV[LgN.dv]}</em></b><small>${C.lp} points de ligue · ${wkP?"+"+wkP+" cette semaine":"rien encore cette semaine"}</small></span></button>${LgN.nx!=null?`<div class="dfbar dflgb dfovb" style="--lc:${LgN.g.c}"><i style="width:${LgN.pc}%"></i></div><p class="dfsm">${LgN.nx-C.lp} points avant ${LgN.nxLab}</p>`:`<p class="dfsm">Tu es au sommet : Diamant I.</p>`}
-  <h2 class="dflab">Tes défis · ${act.length} en cours</h2><div class="dfdeck">${D.map(x=>`<button class="dfcd ${x.s}" data-act="dfopen" data-v="${x.id}"><span class="dfrar">${esc(x.d.toUpperCase())} · ${esc(x.per.toUpperCase())}</span><span class="dfic">${dfIc(dfIco(x.c))}</span><b>${esc(x.n)}</b><small>${x.p} sur ${x.g} ${esc(x.u)} · +${x.xp} pts</small>${x.s==="on"?`<span class="dfbar"><i style="width:${Math.round(x.p/x.g*100)}%"></i></span>`:`<span class="dftg ${x.s}">${x.s==="ok"?"Terminé ✓":"Disponible"}</span>`}</button>`).join("")}</div>
-  <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="dfshelf">${C.B.map(b=>`<div class="dfbd${b[2]?" got":""}"><span>${dfIc(b[1])}</span><small>${esc(b[0])}</small></div>`).join("")}</div>
-  <h2 class="dflab">Derniers points de ligue</h2>${GL.length?`<div class="dfgl">${GL.slice(0,6).map(x=>`<div class="dfg"><span>${esc(x.n)}</span><small>${fdate(x.d,{day:"numeric",month:"short"})}</small><b>+${num(x.xp)}</b></div>`).join("")}</div>`:`<p class="dfsm">Termine ton premier défi pour gagner tes premiers points de ligue.</p>`}
-  <p class="dfnote">Seuls les défis terminés rapportent des points de ligue. Ils sont vérifiés automatiquement avec tes séances enregistrées.</p>`}
+  const pri=act.slice().sort((a,b)=>b.p/b.g-a.p/a.g),av=C.L.filter(x=>x.s==="av"),strk=dfStreak();
+  body=`<div class="dfck"><button class="dft w" data-act="dftab" data-v="2" aria-label="Voir les ligues"><span class="dftk">Ta ligue</span><span class="dftv">${LgN.g.n} ${LGDV[LgN.dv]}<small>${C.lp} pts</small></span>${LgN.nx!=null?`<span class="dfbar dftb"><i style="width:${LgN.pc}%"></i></span><span class="dfsm">${LgN.nx-C.lp} pts avant ${LgN.nxLab}</span>`:`<span class="dfsm">Tu es au sommet : Diamant I</span>`}<span class="dfte">${dfEmb(LgN.li,LgN.dv,96)}</span></button>
+  <div class="dft"><span class="dftk">Cette semaine</span><span class="dftv acc">+${wkP}<small>pts</small></span></div><div class="dft"><span class="dftk">Série</span><span class="dftv">${strk}<small>${strk>1?"semaines":"semaine"}</small></span></div>
+  <div class="dft"><span class="dftk">Défis en cours</span><span class="dftv">${act.length}</span></div><div class="dft"><span class="dftk">Défis réussis</span><span class="dftv">${C.st.done.length}</span></div></div>
+  <h2 class="dflab">${pri.length?"À finir en priorité":"À lancer"}</h2><div class="dfpl">${(pri.length?pri.slice(0,3):av.slice(0,3)).map(x=>`<button class="dfpr" data-act="dfopen" data-v="${x.id}">${dfRing(x.g?x.p/x.g:0,36,4)}<b>${esc(x.n)}</b><span class="dfpts">+${x.xp}</span></button>`).join("")||`<p class="dfsm">Tous les défis de la période sont réussis.</p>`}</div>
+  <h2 class="dflab">Derniers points de ligue</h2>${GL.length?`<div class="dfgl">${GL.slice(0,4).map(x=>`<div class="dfg"><span>${esc(x.n)}</span><small>${fdate(x.d,{day:"numeric",month:"short"})}</small><b>+${num(x.xp)}</b></div>`).join("")}</div>`:`<p class="dfsm">Termine ton premier défi pour gagner tes premiers points de ligue.</p>`}
+  <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="dfshelf">${C.B.map(b=>`<div class="dfbd${b[2]?" got":""}"><span>${dfIc(b[1])}</span><small>${esc(b[0])}</small></div>`).join("")}</div>`}
  else if(tab===1){const F=S.dfF||{per:"Tout",d:"Tout",c:"Tout"},L=C.L.filter(x=>(F.per==="Tout"||x.per===F.per)&&(F.d==="Tout"||x.d===F.d)&&(F.c==="Tout"||x.c===F.c));
   const on=(k,v)=>F[k]===v,b=(k,v,inner)=>`<button data-act="dfflt" data-k="${k}" data-v="${v}" aria-pressed="${on(k,v)}">${inner}</button>`;
   const DL={Facile:1,"Intermédiaire":2,Expert:3},CI={"Régularité":"flame",Performance:"bolt",Progression:"shield","Variété":"star"},nF=["per","d","c"].filter(k=>F[k]!=="Tout").length;
@@ -3816,7 +3852,7 @@ function vComp(){
   <div class="dfrw"><span class="dfrl">Difficulté</span><div class="dfdf" role="group" aria-label="Difficulté">${Object.keys(DL).map(v=>b("d",v,`<span class="dflvl" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=DL[v]?"f":""}"></i>`).join("")}</span>${v}`)).join("")}</div></div>
   <div class="dfrw"><span class="dfrl">Catégorie</span><div class="dfct" role="group" aria-label="Catégorie">${Object.keys(CI).map(v=>b("c",v,`${dfIc(CI[v])}<span>${v}</span>`)).join("")}</div></div></div>`;
   body=`${ch()}
-  <div class="dfcnt"><span>${dpl(L.length,"défi")}</span>${nF?`<button data-act="dfreset">Tout afficher</button>`:""}</div>${L.length?`<div class="dfrows">${L.map(x=>`<button class="dfrow" data-act="dfopen" data-v="${x.id}"><i style="background:${dfCol(x.per)}"></i><span><b>${esc(x.n)}</b><small>${x.per} · ${x.d} · +${x.xp} pts</small></span>${dfStl(x.s)}</button>`).join("")}</div>`:`<p class="dfsm" style="padding:16px 0">Aucun défi avec ces filtres.</p>`}`}
+  <div class="dfcnt"><span>${dpl(L.length,"défi")}</span>${nF?`<button data-act="dfreset">Tout afficher</button>`:""}</div>${L.length?[["Quotidiens","Jour"],["Hebdomadaires","Semaine"],["Mensuels","Mois"]].map(([t,p])=>{const Q=L.filter(x=>x.per===p);return Q.length?`<h2 class="dflab">${t}</h2><div class="dfqs">${Q.map(x=>`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"En cours":"Disponible"} · ${esc(x.d)} · ${x.p} sur ${x.g} ${esc(x.u)}</small></b><span class="dfpts">+${x.xp}</span></button>`).join("")}</div>`:""}).join(""):`<p class="dfsm" style="padding:16px 0">Aucun défi avec ces filtres.</p>`}`}
  if(tab===2)body=dfLeague(C);
  dfPromoCheck(C);
  let sh="";const d=S.dfSheet&&C.L.find(x=>x.id===S.dfSheet);
