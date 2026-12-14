@@ -1590,6 +1590,12 @@ button.sr:disabled{cursor:default;opacity:.55}
 .dhist{margin-top:54px}
 .dhist .edk{border-left:3px solid var(--acc);padding-left:14px;margin:0 0 4px}
 .dhist .hts{margin-top:10px}
+/* en-tête façon direction 10 (Mat, 14 déc) : titre à gauche, bouton pilule à droite, police de l'interface */
+.dhist .dhhd{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between;align-items:center;gap:12px;border:0!important;padding:0!important}
+.dhist .dhhd .edk{border:0!important;padding:0!important;margin:0!important;font:700 26px/1 var(--fd)!important;font-variation-settings:"wdth" 80!important;letter-spacing:-.03em!important;text-transform:none!important;color:var(--ink)!important}
+.dhist .dhhd .dhall{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--f);color:var(--ink2);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 12px;white-space:nowrap}
+.dhist .dhhd .dhall span{color:var(--acc)}
+.dhist .dhhd::before,.dhist .dhhd::after{display:none!important}
 .dhist .htp{background:#151518;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .dhist .hth{border-bottom-color:rgba(255,255,255,.16);color:var(--ink)}
 .dhist .htd,.dhist .htr span,.dhist .hten em,.dhist .htnt b,.dhist .htcmp,.dhist .htem{color:var(--ink3)}
@@ -3275,7 +3281,7 @@ function dashHist(A){
  /* Accueil : tes dernières séances en tickets (carrousel de l'historique, couleurs de l'accueil) */
  const all=sorted();if(!all.length)return"";const rank=new Map(all.map((s,i)=>[s.id,i+1])),prk=new Set(A.prs.map(p=>p.date+"|"+p.name));
  const ss=all.slice().reverse().slice(0,8),i=Math.max(0,Math.min(ss.length-1,S.hIdx||0));
- return`<section class="dhist" aria-label="Tes dernières séances"><div class="dhhd"><p class="edk">Tes dernières séances</p><a class="dhall" href="#historique">Tout l'historique<span aria-hidden="true">→</span></a></div>
+ return`<section class="dhist" aria-label="Tes dernières séances"><div class="dhhd"><h2 class="edk">Dernières séances</h2><a class="dhall" href="#historique">Tout l'historique<span aria-hidden="true">→</span></a></div>
  <div class="hts" id="hts">${ss.map((s,j)=>htTicket(s,j,i,all,rank,prk)).join("")}</div></section>`}
 function vDash(){
  const A=analyze(),gaps=profileGaps(),nd=nextDay(),h=new Date().getHours();
