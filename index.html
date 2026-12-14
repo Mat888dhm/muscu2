@@ -760,6 +760,7 @@ html:has(.pcw),:root:has(.pcw) body{background:var(--bg)!important}:root:has(.pc
 .swo{color:#0b0b0c;opacity:0;padding-left:0}
 .swipe.done .swo{opacity:1}.swipe.done .swt,.swipe.done .swk{opacity:0}
 .swk{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:64px;height:64px;background:var(--acc);color:#0b0b0c;display:grid;place-items:center;transform:translateX(var(--x,0px));cursor:grab;z-index:2;touch-action:none}
+.swh{position:absolute;left:0;top:0;width:64px;height:64px;margin:0;padding:0;opacity:.011;z-index:3;transform:translateX(var(--x,0px));touch-action:none;cursor:grab}
 .swk:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .swipe.back .swk,.swipe.back .swf{transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1)}
 .edarc{width:100%;max-width:420px;height:auto;aspect-ratio:350/110;display:block;margin-top:6px;overflow:visible}
@@ -3298,7 +3299,9 @@ const edBig=(t,cls="")=>{const w=String(t||"").split(/\s+/),L=String(t||"").leng
 const edk=(t,c="")=>`<p class="edk ${c}">${t}</p>`;
 const ARROW=`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* glisser pour démarrer : le carré porte l'action (clic clavier / lecteur d'écran = démarrer), un simple appui au doigt ne démarre pas */
-const edSwipe=(act,label)=>`<div class="swipe"><div class="swf"></div><span class="swt">${label}</span><span class="swo">C'est parti</span><button class="swk" ${act} aria-label="${esc(label)} (ou appuie sur Entrée)">${ARROW}</button></div>`;
+/* iPhone (expérimental, Mat 14 déc) : un vrai interrupteur natif invisible posé sur la poignée ; quand le doigt le fait basculer, l'iPhone fait lui-même un « tic » */
+const IOSSW=(()=>{try{return"switch" in document.createElement("input")&&navigator.maxTouchPoints>0}catch(_){return false}})();
+const edSwipe=(act,label)=>`<div class="swipe">${IOSSW?`<input type="checkbox" switch class="swh" tabindex="-1" aria-hidden="true">`:""}<div class="swf"></div><span class="swt">${label}</span><span class="swo">C'est parti</span><button class="swk" ${act} aria-label="${esc(label)} (ou appuie sur Entrée)">${ARROW}</button></div>`;
 const dpl=(n,a,b)=>n+" "+(n>1?(b||a+"s"):a);
 /* muscles worked in the last 48 h (at least 3 work sets), for the recovery hint */
 function recentMuscles(){const from=ymd(addDays(new Date(),-1));const o={};for(const s of S.sessions.filter(x=>x.date>=from))for(const e of s.exercises||[]){const n=work(e).length;if(!n)continue;const m=muscleOfEx(e.name,e.muscle);o[m]=(o[m]||0)+n}return Object.keys(o).filter(m=>o[m]>=3&&m!=="Autre")}
@@ -3498,10 +3501,10 @@ function hvUntilLive(){const t0=Date.now();(function w(){if(!HV.on)return;if(rou
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hvStop()});window.addEventListener("pagehide",hvStop);
 function swSet(w,x,max){w.style.setProperty("--x",x+"px");w.style.setProperty("--p",(max?x/max:0).toFixed(3))}
 function swBack(w){w.classList.add("back");swSet(w,0,1);setTimeout(()=>w.classList.remove("back"),400)}
-document.addEventListener("pointerdown",e=>{const k=e.target.closest?.(".swk");if(!k)return;const w=k.closest(".swipe");if(w.classList.contains("done"))return;
- SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth)};w.classList.remove("back");try{k.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener("pointerdown",e=>{const sh=e.target.classList?.contains("swh");const k=sh?e.target.closest(".swipe")?.querySelector(".swk"):e.target.closest?.(".swk");if(!k)return;const w=k.closest(".swipe");if(w.classList.contains("done"))return;
+ SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth),sh};w.classList.remove("back");if(!sh){try{k.setPointerCapture(e.pointerId)}catch(_){}}});
 document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max);if(SWP.t==="touch"||SWP.t==="pen"){if(x>2)hvStart();hvMove(x/SWP.max)}});
-function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
+function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;const sw=w.querySelector(".swh");if(sw)setTimeout(()=>{sw.checked=false},60);k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
  if(x>=max*.85){swSet(w,max,max);w.classList.add("done");if(t==="touch"||t==="pen"){if(!HV.on)haptic();else if(HV.ios)haptic()}setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
 document.addEventListener("pointerup",swUp);document.addEventListener("pointercancel",swUp);
 document.addEventListener("click",e=>{const k=e.target.closest?.(".swk");if(k&&k.dataset.nc){e.stopPropagation();e.preventDefault()}},true);
