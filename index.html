@@ -2,7 +2,7 @@
 <html lang="fr" class="booting">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Coach Muscu</title>
 <meta name="claude:search" content="Application de musculation avec un coach IA au centre : on lui raconte sa séance à l'écrit ou à la voix, il enregistre exercices, séries, répétitions et charges, corrige les erreurs et analyse la progression. Mode séance en cours avec gros boutons et minuteur de repos, performances par exercice, historique modifiable et programmes. Interface sombre minimaliste et premium, police Geist, un seul accent vert. Carnet d'entraînement, gym tracker, coach vocal.">
 <meta name="theme-color" content="#0b0b0c">
@@ -302,7 +302,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
 :root[data-tab=historique]{--acc:#2ec4d6}
 :root[data-tab=coach]{--acc:#b57cff}
 :root[data-tab=live]{--acc:#2b7bff;--accink:#fff}
-body{background:radial-gradient(1100px 480px at 78% -180px,color-mix(in srgb,var(--acc) 17%,transparent),transparent 72%) no-repeat,var(--bg)}
+body{background:var(--bg)}/* halo du haut uniquement dans body::before (fixe à l'écran, ne défile plus) */
 /* iPhone ignore « background-attachment: fixed » : le dégradé du bas se répétait sous la page et laissait un raccord. Il est maintenant sur une couche fixe. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bgfix,radial-gradient(700px 360px at -10% 110%,color-mix(in srgb,var(--acc) 6%,transparent),transparent 70%))}
 .brand i{background:conic-gradient(from 200deg,#ff7a59,#f2c14e,#3fd391,#2ec4d6,#5b8cff,#b57cff,#ff7a59)}
@@ -724,7 +724,7 @@ html:has(.pcw),:root:has(.pcw) body{background:var(--bg)!important}:root:has(.pc
 .dtoday.ed .drec{margin-top:14px}
 .dtoday.ed .dbtns{margin-top:18px}
 .edgo{display:flex;justify-content:space-between;align-items:center;margin-top:22px;background:var(--acc);color:#0b0b0c;font-weight:600;font-size:16px;padding:20px;text-decoration:none}
-.edrest{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;margin-top:6px;padding:14px 0;font-size:15px;color:var(--ink2);border-bottom:1px solid rgba(255,255,255,.14);cursor:pointer}
+.edrest{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;margin-top:6px;padding:14px 0;font-size:15px;color:var(--ink2);cursor:pointer}
 .edrest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover){.edrest:hover{color:var(--ink)}}
 .swipe{position:relative;margin-top:22px;height:64px;background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent);overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -1352,8 +1352,117 @@ body{font-variant-numeric:tabular-nums}
 .htw button[aria-pressed=true]{box-shadow:0 0 18px -2px rgba(46,196,214,.6)}
 .htsb{color:var(--acc);background:rgba(46,196,214,.12)}
 
-/* Halos haut + bas sur chaque onglet, couleur de l'onglet (13 déc., Mat) */
-:root[data-tab]:not([data-tab=bienvenue]){--bgfix:radial-gradient(120% 55% at 50% -12%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 62%),radial-gradient(120% 45% at 50% 104%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 64%),#0b0b0c}
+/* Halo du haut sur chaque onglet (halo du bas retiré à la demande de Mat), couleur de l'onglet (13 déc., Mat) */
+:root[data-tab]:not([data-tab=bienvenue]){--bgfix:radial-gradient(120% 55% at 50% -12%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 62%),#0b0b0c}
+
+/* Paramètres — direction 1 « Minimaliste premium » */
+.st1{gap:0}
+.stlede{margin:-10px 0 6px;font-size:13px;color:var(--ink3)}
+.stsec{margin-top:26px}
+.stl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 4px}
+.stl1{display:flex;flex-direction:column}
+.sr{display:flex;align-items:center;gap:14px;min-height:58px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;color:var(--ink);font:inherit;text-decoration:none;box-sizing:border-box;cursor:default}
+button.sr,a.sr,label.sr{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.sr:active,a.sr:active,label.sr:active{background:rgba(255,255,255,.025)}
+button.sr:disabled{cursor:default;opacity:.55}
+.srt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.srt b{font-size:15px;font-weight:500}
+.srt small{font-size:12px;color:var(--ink3);line-height:1.4;overflow-wrap:anywhere}
+.srv{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);font-size:14px;flex:none;margin-right:-4px}
+.srv svg{color:var(--ink3)}
+.sr .toggle,.sr .chip{flex:none}
+.sr.dz{box-shadow:none;border-bottom:0}.sr.dz .srt b{color:var(--down)}
+.srb{flex-direction:column;align-items:stretch;gap:10px}
+.srb .xfer{display:flex;gap:8px}.srb .xfer input{flex:1;min-width:0}
+.uidc{font-size:12px}
+.st1 .memw,.st1 .diagw{padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.stadv summary{list-style:none}.stadv summary::-webkit-details-marker{display:none}
+.stmore{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--line);cursor:pointer}
+.stmore span{font-size:18px;letter-spacing:0;font-weight:400}
+.stsh .stopt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:rgba(255,255,255,.05);border-radius:14px;padding:13px 14px;margin-top:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.stopt span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.stopt b{font-size:15px;font-weight:600}.stopt small{font-size:12px;color:var(--ink2);line-height:1.4}
+.stck{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.6px #52525b;flex:none;display:grid;place-items:center}
+.stopt[aria-pressed=true]{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.stopt[aria-pressed=true] .stck{background:var(--acc);box-shadow:none}
+.stopt[aria-pressed=true] .stck::after{content:"";width:9px;height:5px;border:2px solid #0b0b0c;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.stshn{margin:12px 2px 0;line-height:1.45}
+.strs .rstb{margin-top:16px;justify-content:stretch!important}.strs .rstb .btn{flex:1}
+.stmod{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100vw - 36px));z-index:81;background:#18181b;border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pcfi .2s;box-sizing:border-box}
+.stmi{width:44px;height:44px;border-radius:14px;background:rgba(248,113,113,.14);color:var(--down);display:grid;place-items:center;margin-bottom:12px}.stmi svg{width:20px;height:20px}
+.stmod h3{margin:0;font-size:18px;font-weight:600}.stmod p{color:var(--ink2);font-size:14px;margin:8px 0 18px;line-height:1.45}
+.stmb .danger{background:#dc2626;color:#fff}.stmb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stmb .btn{height:46px;justify-content:center}
+:root:has(.stmod) .bnav{visibility:hidden}
+
+/* Téléphone : champs à 16 px minimum, sinon iOS zoome quand on touche un champ */
+@media(max-width:820px){.pnum input,input.dname,.htq input,.xfer input,.seli{font-size:16px}}
+
+/* tableau de bord : bulle « Prochaines mises à jour » */
+.dnext{display:flex;align-items:center;gap:14px;margin:34px 0 8px;padding:16px 18px;border-radius:22px;background:rgba(242,193,78,.07);box-shadow:inset 0 0 0 1px rgba(242,193,78,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dnxi{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(242,193,78,.14);color:#f2c14e}
+.dnxl{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f2c14e}
+.dnxt{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--ink2)}.dnxt b{color:var(--ink);font-weight:600}
+
+/* Accueil, téléphone : plus de mot TENSA ; Bonsoir puis la date, avatar aligné sur ce bloc */
+@media(max-width:900px){.edwm{display:none!important}.eddl{flex-direction:column;align-items:flex-start;gap:2px;border-top:0;padding-top:0;padding-right:56px;min-height:40px;justify-content:center}.edhi{font-size:17px}:root[data-tab=tableau] .mprof{top:23px}:root.syncon[data-tab=tableau] .mprof{top:95px}}
+
+/* Accueil : plus de lignes entre les blocs ; respiration + rail de couleur à gauche de chaque bloc (variante F) */
+.dash.ed .dg2{border-top:0!important;margin-top:54px}
+.dash.ed .dg1>.dweek{border-top:0!important;margin-top:54px}
+.dash.ed .dtoday+.dweek{margin-top:54px!important}
+.dash.ed .dtoday,.dash.ed .dweek,.dash.ed .dgoal{border-left:3px solid var(--acc);padding-left:14px!important;border-radius:0}
+.dash.ed .dtoday,.dash.ed .dweek,.dash.ed .dgoal{padding-top:0!important}.dash.ed .dtoday>.edk:first-child,.dash.ed .dweek>.edk:first-child,.dash.ed .dgoal>.edk:first-child{margin-top:0!important;padding-top:0;line-height:1}.dash.ed .dtoday{margin-top:22px}
+
+/* Titres des onglets : même police que le titre de la séance du jour (Barlow Condensed 700 en majuscules), taille inchangée */
+.h1,.pch1{font-family:var(--fd);font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+
+/* Historique : loupe sur la rangée des semaines, à droite, toujours visible */
+.htwr{display:flex;align-items:center;gap:8px}.htwr .htw{flex:1;min-width:0;margin-right:0!important;padding-right:0!important}.htwr .htsb{order:2;width:46px;height:46px}
+
+/* Coach IA : bouton ⋯ à gauche, menu ouvert depuis la gauche */
+.cimm{right:auto!important;left:0}.cimh.home .cimb{right:auto!important;left:0}
+
+/* ===== Mes séances : onglets Mon Split / Hors programme (13 déc.) ===== */
+.stabs{display:flex;gap:26px;position:relative;border-bottom:1px solid var(--line);margin:4px 0 6px;max-width:760px}
+.stabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:0 0 12px;font-size:15px;font-weight:500;color:var(--ink3);transition:color .3s;display:inline-flex;align-items:center;min-height:36px}
+.stabs button[aria-selected=true]{color:var(--ink)}
+.stabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.stcnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--s2);font-size:11px;color:var(--ink2)}
+.stind{position:absolute;bottom:-1px;left:0;height:3px;border-radius:2px;background:var(--acc);box-shadow:0 0 12px rgba(91,140,255,.7);width:72px;transform:translateX(calc(var(--i)*98px));transition:transform .42s cubic-bezier(.2,.8,.2,1),width .42s}
+.stind{display:none}.stabs button[aria-selected=true]{position:relative}.stabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--acc);box-shadow:0 0 12px rgba(91,140,255,.7);transform-origin:left;animation:stgrow .38s cubic-bezier(.2,.8,.2,1)}@keyframes stgrow{from{transform:scaleX(.2);opacity:.3}}
+.stpane.stin-r{animation:stinr .38s cubic-bezier(.2,.8,.2,1) both}.stpane.stin-l{animation:stinl .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stinr{from{opacity:0;transform:translateX(36px)}}@keyframes stinl{from{opacity:0;transform:translateX(-36px)}}
+/* pile agrandie + carte du jour « Lumineux » */
+.dstack{height:520px}
+.dk{width:min(320px,82vw);height:490px;margin-left:calc(min(320px,82vw)/-2);border-radius:30px;padding:24px}
+.dk::before{font-size:280px;top:-40px;right:-8px}
+.dk.b{transform:translateX(min(170px,44vw)) rotateY(-28deg) scale(.84)}
+.dk.c{transform:translateX(max(-170px,-44vw)) rotateY(28deg) scale(.84)}
+.dk small{font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.dkn .dayn{font-size:60px}
+.dkmu{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative}
+.dkmu span{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff}
+.dkm{display:flex;gap:14px;font-size:14px;margin-top:12px}
+.dkm b{font:700 22px/1 var(--fd);color:#fff;margin-right:2px}
+.dkgo,.dkadj{padding:0 18px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:15px;font-size:15px}
+.dk:not(.a) .dkmu{display:none}
+.dk.a{background:#0d1530}
+.dkau,.dkcp,.dkgl{position:absolute;pointer-events:none;display:none}
+.dk.a .dkau{display:block;inset:-40%;background:conic-gradient(from 0deg,#3b63d6,#16224a,#5b8cff,#0b0f1d,#3b63d6);filter:blur(40px);opacity:.9;animation:dkspin 14s linear infinite!important}
+.dk.a .dkgl{display:block;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,8,20,.75))}
+.dk.a .dkcp{display:block;inset:0;overflow:hidden}
+.dkcp i{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#cfe0ff;box-shadow:0 0 8px #8fb0ff;animation-name:dkrise!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+@keyframes dkspin{to{transform:rotate(360deg)}}@keyframes dkrise{to{transform:translateY(-560px);opacity:0}}
+.dk.a .dkgo{box-shadow:0 0 30px rgba(143,176,255,.7)}
+.dk>small,.dk>.dkn,.dk>.dkmu,.dk>.dkm,.dk>.dkb{position:relative;z-index:1}
+/* Hors programme (rendu 2) */
+.hp1{margin-top:22px}
+.hp1 .shk{color:var(--acc)}
+.hp1 .shempty{margin-top:8px}
+.hpcreate{all:unset;box-sizing:border-box;cursor:pointer;margin-top:18px;width:100%;height:56px;border-radius:15px;background:var(--acc);color:#0b0b0c;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 30px -12px rgba(91,140,255,.8)}
+.hpcreate:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.shcols.hplist{grid-template-columns:minmax(0,1fr)!important;margin-top:18px}
+.hplist .dayr{padding:16px 0}.hplist .dayn{font-size:22px}
+.hpacts{display:flex;flex-direction:column}.hpacts .sr{min-height:52px}
 </style>
 </head>
 <body>
@@ -2729,7 +2838,8 @@ function vDash(){
  <div class="dash ed">
   <div class="dg1">${dashToday(A,nd)}${dashWeek(A)}</div>
   <div class="dg2">${dashGoal(A)}${dashCoach(A,nd)}</div>
- </div>`;
+ </div>
+ <aside class="dnext" aria-label="Prochaines mises à jour"><span class="dnxi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="dnxl">Prochaines mises à jour</p><p class="dnxt">Un onglet <b>Compétition</b> arrive, avec un système de récompenses.</p></div></aside>`;
 }
 const dlab=t=>`<span class="dlab">${t}</span>`;
 /* tableau de bord « Éditorial » : titre géant ajusté pour tenir en 2 lignes au plus */
@@ -2846,19 +2956,31 @@ function vSeances(){
   else prog=deckHtml(ap,nd);
  }else prog=`<section class="sgrp"><h2 class="sgt">Mon programme</h2><div class="card nxempty"><h2 class="h2">Aucun programme pour l'instant</h2><p class="meta">Un programme regroupe tes séances dans l'ordre où tu les enchaînes (ton split). Prends celui qu'on te propose d'après ton profil, ou crée le tien.</p>${genProgCard()}<div class="btns"><button class="btn pri" data-act="genprog">Utiliser ce programme</button><button class="btn" data-act="newprog">Créer mon programme</button><button class="btn" data-act="ask" data-q="Aide-moi à construire mon programme d'entraînement (split, séances, exercices) à partir de mon profil. Pose-moi les questions nécessaires et ne crée rien sans mon accord.">Créer avec le coach</button></div></div></section>`;
  /* hors-série (style Éditorial) : séances enregistrées en deux colonnes, filets fins */
- const saved=`<section class="shs"><p class="shk">Hors programme</p><h2 class="sht">Séances enregistrées</h2>${L.length?"":`<p class="meta shempty">Des séances prêtes à l'emploi, hors de ton programme : séance bras, rattrapage, essai…</p>`}
-  <div class="shcols pdays">${L.map((d,i)=>{const I=dayInfo(d);return`<button class="dayr" data-act="fiche" data-p="${esc(lib.id)}" data-d="${i}"><b class="dayn">${esc(d.name)}</b><span>${dpl(d.exercises.length,"exercice")} · ~${I.min} min</span></button>`}).join("")}<button class="shadd" data-act="dnew" data-p="${esc(LIBID)}">+ Créer une séance</button></div></section>`;
+ /* Hors programme (rendu 2) : gros bouton Créer, une séance par ligne, feuille d'actions */
+ const saved=`<section class="shs hp1"><p class="shk">Hors programme</p><h2 class="sht">Séances enregistrées</h2><p class="meta shempty">Tes séances à toi, à côté de ton split : séance bras, rattrapage, à la maison… Elles ne changent jamais ton programme.</p>
+  <button class="hpcreate" data-act="dnew" data-p="${esc(LIBID)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Créer une séance</button>
+  <div class="shcols hplist pdays">${L.map((d,i)=>{const I=dayInfo(d);return`<button class="dayr" data-act="hpopen" data-d="${i}"><b class="dayn">${esc(d.name)}</b><span>${esc([I.ms.join(" · "),d.exercises.length?`~${I.min} min`:"aucun exercice"].filter(Boolean).join(" · "))}</span></button>`}).join("")}</div></section>`;
+ let hpsh="";const hd=S.hpSheet!=null&&L[S.hpSheet];
+ if(hd){const i=S.hpSheet,I=dayInfo(hd),del=S.confirm==="hpdel";
+  hpsh=`<div class="pshbg" data-act="hpclose"></div><div class="psheet hpsh" role="dialog" aria-modal="true" aria-label="${esc(hd.name)}"><div class="pshh"><h3>${esc(hd.name)}<small>${esc([I.ms.join(" · "),dpl(hd.exercises.length,"exercice"),hd.exercises.length?`~${I.min} min`:""].filter(Boolean).join(" · "))}</small></h3></div>
+  ${del?`<p class="meta" style="margin:4px 2px 14px">« ${esc(hd.name)} » sera supprimée. Ton historique et ton split ne changent pas.</p><div class="stmb"><button class="btn" data-act="hpno">Annuler</button><button class="btn danger" data-act="hpdel" data-d="${i}">Supprimer</button></div>`
+  :`<div class="hpacts">${S.draft?`<a class="sr" href="#live"><span class="srt"><b>Reprendre la séance en cours</b></span></a>`:`<button class="sr" data-act="startday" data-p="${esc(LIBID)}" data-d="${i}"${hd.exercises.length?"":" disabled"}><span class="srt"><b>Démarrer</b></span></button>`}<button class="sr" data-act="fiche" data-p="${esc(LIBID)}" data-d="${i}"><span class="srt"><b>Consulter</b></span></button><button class="sr" data-act="dadj" data-p="${esc(LIBID)}" data-d="${i}"><span class="srt"><b>Modifier</b></span></button><button class="sr" data-act="hpdup" data-d="${i}"><span class="srt"><b>Dupliquer</b></span></button><button class="sr dz" data-act="hpdel" data-d="${i}"><span class="srt"><b>Supprimer</b></span></button></div>`}</div>`}
  const more=`<section class="sgrp"><h2 class="sgt">Plus</h2><div class="card plist"><a class="prh" href="#programmes"><span class="prl">${ap?"Autres programmes":"Programmes"}</span><span class="prv">${others}</span>${CHEV}</a><a class="prh" href="#exos"><span class="prl">Mes exercices perso</span><span class="prv">${nCus}</span>${CHEV}</a></div></section>`;
- return`<div class="top"><div><h1 class="h1">Mes séances</h1></div></div><div class="sstack">${prog}${saved}</div>`;
+ const tab=S.sTab===1?1:0,an=S.sTabAn||"";S.sTabAn="";
+ return`<div class="top"><div><h1 class="h1">Mes séances</h1></div></div>
+ <nav class="stabs" role="tablist" aria-label="Mes séances"><button role="tab" aria-selected="${tab===0}" data-act="stab" data-v="0">Mon Split</button><button role="tab" aria-selected="${tab===1}" data-act="stab" data-v="1">Hors programme<span class="stcnt">${L.length}</span></button><i class="stind" style="--i:${tab}"></i></nav>
+ <div class="sstack stpane${an?" "+an:""}" role="tabpanel">${tab===0?prog:saved}</div>${tab===1?hpsh:""}`;
 }
 /* programme en pile de cartes (style Immersif) : la séance devant = la prochaine ; on fait tourner en glissant ou en touchant une carte de côté */
+/* points qui montent dans la carte de devant (rendu « Lumineux ») : positions fixes, pas de hasard à chaque rendu */
+const DKCP=Array.from({length:12},(_,k)=>`<i style="left:${(k*37+11)%100}%;animation-duration:${6+(k*5)%7}s;animation-delay:-${(k*3)%10}s;opacity:${(.4+((k*7)%5)/10).toFixed(2)}"></i>`).join("");
 function deckHtml(ap,nd){
  const n=ap.days.length,nx=nd&&nd.p.id===ap.id?nd.i:0;let cur=S.deck&&S.deck.p===ap.id&&S.deck.i<n?S.deck.i:nx;
  const cls=i=>{const k=(i-cur+n)%n;return k===0?"a":k===1?"b":k===n-1?"c":"h"};
  const cards=ap.days.map((d,i)=>{const I=dayInfo(d),isN=i===nx;
-  return`<div class="dk dayr ${cls(i)}${isN?" nx":""}" data-i="${i}" data-n="${i+1}"><small>${isN?"À suivre · ":""}séance ${i+1}</small>
+  return`<div class="dk dayr ${cls(i)}${isN?" nx":""}" data-i="${i}" data-n="${i+1}"><span class="dkau" aria-hidden="true"></span><span class="dkcp" aria-hidden="true">${DKCP}</span><span class="dkgl" aria-hidden="true"></span><small>${isN?"À suivre · ":""}séance ${i+1}</small>
    <button class="dkn" data-act="fiche" data-p="${esc(ap.id)}" data-d="${i}"><span class="dayn">${esc(d.name)}</span></button>
-   <p class="dkm">${esc([I.ms.join(" · "),d.exercises.length?`~${I.min} min`:""].filter(Boolean).join(" · ")||"Aucun exercice pour l'instant")}</p>
+   ${I.ms.length?`<div class="dkmu">${I.ms.slice(0,4).map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}<p class="dkm">${d.exercises.length?`<span><b>~${I.min}</b> min</span><span><b>${d.exercises.length}</b> exercice${d.exercises.length>1?"s":""}</span>`:"Aucun exercice pour l'instant"}</p>
    <div class="dkb">${S.draft?`<a class="dkgo" href="#live">Reprendre</a>`:`<button class="dkgo" data-act="startday" data-p="${esc(ap.id)}" data-d="${i}"${d.exercises.length?"":" disabled"}>Démarrer</button>`}<button class="dkadj" data-act="dadj" data-p="${esc(ap.id)}" data-d="${i}">Ajuster</button></div></div>`}).join("");
  return`<section class="sdeck" data-p="${esc(ap.id)}" data-n="${n}" data-cur="${cur}"><h2 class="dkvh">Mon programme : ${esc(ap.name)}</h2>
   <div class="dstack pdays">${cards}</div>
@@ -2893,13 +3015,41 @@ function fRename(t){const f=S.fiche,p=f&&S.programs.find(x=>x.id===f.p),d=p?.day
  if(!v){t.value=d.name;toast("Le nom ne peut pas être vide");return}if(v===d.name){t.value=v;return}d.name=v;putDoc("program",p);bump();t.value=v;toast("Séance renommée",1)}
 /* tableau de bord : glisser pour démarrer (le doigt doit amener le carré au bout ; Entrée / lecteur d'écran = clic normal) */
 let SWP=null;
+/* Retour haptique court, une seule fois, uniquement au doigt (rien sur ordinateur).
+   Android : API Vibration (15 ms). iPhone : Safari n'a pas cette API ; depuis iOS 18, basculer un interrupteur natif
+   (<input type=checkbox switch>) via son label produit un léger « tic » haptique : on l'utilise s'il est pris en charge.
+   Sinon (ancien iOS, cadre qui bloque l'API) : rien, aucune simulation. */
+let HAPL=null;
+function haptic(){
+ try{if(typeof navigator.vibrate==="function"&&navigator.vibrate(15))return}catch(_){}
+ try{const i0=document.createElement("input");if(!("switch" in i0))return;
+  /* même méthode que la bibliothèque ios-haptics : label caché dans <head>, cliqué puis retiré */
+  const l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);
+  document.head.appendChild(l);HAPL=l;l.click();document.head.removeChild(l)}catch(_){}
+}
+/* Vibration continue du glissé (doigt seulement) : du 1er mouvement jusqu'à l'ouverture de la séance.
+   Android : motif léger 24 ms / 16 ms réarmé toutes les 1,8 s (Chrome limite la longueur d'un motif), arrêt par vibrate(0).
+   iPhone : pas de vibration continue possible sur le web ; meilleur équivalent = petits « tics » de l'interrupteur natif
+   (iOS 18+) au départ, à 1/3, 2/3 et à la validation. Sécurités : arrêt si annulé, page cachée, ou au bout de 8 s. */
+const HV={on:false,ios:false,t:null,cap:null,step:0};
+const HVPAT=(()=>{const a=[];for(let i=0;i<49;i++)a.push(24,16);return a})();
+function hvArm(){try{navigator.vibrate(HVPAT)}catch(_){}}
+function hvStart(){if(HV.on)return;HV.on=true;HV.step=0;HV.ios=false;
+ let ok=false;try{ok=typeof navigator.vibrate==="function"&&navigator.vibrate(HVPAT)}catch(_){}
+ if(ok)HV.t=setInterval(hvArm,1800);else{HV.ios=true;haptic()}
+ HV.cap=setTimeout(hvStop,8000)}
+function hvMove(p){if(!HV.on||!HV.ios)return;const st=p>=.66?2:p>=.33?1:0;if(st>HV.step){HV.step=st;haptic()}}
+function hvStop(){if(!HV.on)return;HV.on=false;clearInterval(HV.t);clearTimeout(HV.cap);HV.t=HV.cap=null;if(!HV.ios){try{navigator.vibrate(0)}catch(_){}}}
+/* arrêt quand la page de séance est entièrement ouverte (route live affichée + fin de son entrée) */
+function hvUntilLive(){const t0=Date.now();(function w(){if(!HV.on)return;if(route()==="live"&&document.querySelector(".lvwrap,.live")){setTimeout(hvStop,450);return}if(Date.now()-t0>5000){hvStop();return}requestAnimationFrame(w)})()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hvStop()});window.addEventListener("pagehide",hvStop);
 function swSet(w,x,max){w.style.setProperty("--x",x+"px");w.style.setProperty("--p",(max?x/max:0).toFixed(3))}
 function swBack(w){w.classList.add("back");swSet(w,0,1);setTimeout(()=>w.classList.remove("back"),400)}
 document.addEventListener("pointerdown",e=>{const k=e.target.closest?.(".swk");if(!k)return;const w=k.closest(".swipe");if(w.classList.contains("done"))return;
- SWP={k,w,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth)};w.classList.remove("back");try{k.setPointerCapture(e.pointerId)}catch(_){}});
-document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max)});
-function swUp(){if(!SWP)return;const{k,w,x,max}=SWP;SWP=null;k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
- if(x>=max*.85){swSet(w,max,max);w.classList.add("done");try{navigator.vibrate?.(15)}catch(_){}setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click()},380)}else swBack(w)}
+ SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth)};w.classList.remove("back");try{k.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max);if(SWP.t==="touch"||SWP.t==="pen"){if(x>2)hvStart();hvMove(x/SWP.max)}});
+function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
+ if(x>=max*.85){swSet(w,max,max);w.classList.add("done");if(t==="touch"||t==="pen"){if(!HV.on)haptic();else if(HV.ios)haptic()}setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
 document.addEventListener("pointerup",swUp);document.addEventListener("pointercancel",swUp);
 document.addEventListener("click",e=>{const k=e.target.closest?.(".swk");if(k&&k.dataset.nc){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="fname"){ev.preventDefault();ev.target.blur()}if(ev.key==="Escape"&&ev.target.id==="fname"){const f=S.fiche,d=f&&S.programs.find(x=>x.id===f.p)?.days[f.i];if(d)ev.target.value=d.name;ev.target.blur()}});
@@ -3186,6 +3336,7 @@ function vPerf(){
  return`<div class="top"><div><h1 class="h1">Performances</h1></div></div>${seg}${body}`;
 }
 
+const HSB=()=>`<button type="button" class="htsb${S.histS||S.histQ?" on":""}" data-act="hsrch" aria-label="Rechercher" aria-expanded="${!!(S.histS||S.histQ)}">${svg("search",20)}</button>`;
 function vHist(){
  /* Historique en tickets (direction 7) : un ticket par séance, le détail au verso */
  const q=norm(S.histQ),m="";const all=sorted(),rank=new Map(all.map((s,i)=>[s.id,i+1]));
@@ -3222,9 +3373,9 @@ function vHist(){
   <button type="button" class="hto" data-act="hflip" data-s="${esc(s.id)}">Recto ↻</button></div>
  </div></article>`};
  const cur=ss[i];
- return`<div class="top htop"><div><h1 class="h1">Historique</h1><p class="meta">${S.sessions.length} séance${S.sessions.length>1?"s":""}, le détail au verso</p></div><button type="button" class="htsb${S.histS||S.histQ?" on":""}" data-act="hsrch" aria-label="Rechercher" aria-expanded="${!!(S.histS||S.histQ)}">${svg("search",20)}</button></div>
+ return`<div class="top htop"><div><h1 class="h1">Historique</h1><p class="meta">${S.sessions.length} séance${S.sessions.length>1?"s":""}, le détail au verso</p></div>${ss.length?"":HSB()}</div>
  ${S.histS||S.histQ?`<label class="htq">${svg("search",18)}<input id="hq" type="search" value="${esc(S.histQ)}" placeholder="Exercice, séance, commentaire…" aria-label="Rechercher une séance"></label>`:""}
- ${ss.length?`<div class="htw" role="group" aria-label="Semaines">${wk.map(x=>`<button type="button" data-act="hgo" data-i="${x.j}" aria-pressed="${cur&&ymd(monday(pd(cur.date)))===x.w}"><small>Sem.</small><b>${isoW(pd(x.w))}</b></button>`).join("")}${rest?`<button type="button" class="htwm" data-act="histmore">Plus<small>anciennes</small></button>`:""}</div>`:""}
+ ${ss.length?`<div class="htwr">${HSB()}<div class="htw" role="group" aria-label="Semaines">${wk.map(x=>`<button type="button" data-act="hgo" data-i="${x.j}" aria-pressed="${cur&&ymd(monday(pd(cur.date)))===x.w}"><small>Sem.</small><b>${isoW(pd(x.w))}</b></button>`).join("")}${rest?`<button type="button" class="htwm" data-act="histmore">Plus<small>anciennes</small></button>`:""}</div></div>`:""}
  ${q||m?`<p class="meta htres">${ss.length} séance${ss.length>1?"s":""} trouvée${ss.length>1?"s":""}</p>`:""}
  ${ss.length?`<div class="hts" id="hts">${shown.map(tk).join("")}${rest?`<div class="htk htmore"><button type="button" class="btn ghost" data-act="histmore">Afficher ${Math.min(30,rest)} séance${Math.min(30,rest)>1?"s":""} plus anciennes</button></div>`:""}</div>
 `:`<p class="empty">${q||m?"Aucune séance ne correspond.":"Aucune séance enregistrée."}</p>`}`;
@@ -3298,7 +3449,7 @@ function msgHtml(m){
 }
 function vCoach(){
  const st=REC&&REC.p==="c"&&REC.ph!=="err"?"listen":busy?"think":"idle",home=!S.chat.length;
- return`<div class="cimh${home?" home":""}">${cimOrb("sm "+st)}<div class="cimt"><h1>Coach IA</h1><p>${st==="listen"?"t'écoute…":st==="think"?"réfléchit…":"à ton écoute"}</p></div><button class="cimb" data-act="cmenu" aria-label="Options du coach" aria-expanded="${!!S.cmenu}">${CMORE}</button>${S.cmenu?`<button class="cimbg" data-act="cmenu" aria-label="Fermer le menu"></button><div class="cimm" role="menu">${TTS?`<button class="toggle" data-act="tvoice" aria-pressed="${S.voice}"><span>Réponse vocale<small>Le coach lit ses réponses</small></span><i></i></button>`:""}${DICT?`<button class="toggle" data-act="thf" aria-pressed="${S.handsfree}"><span>Envoi auto<small>Envoie dès que tu arrêtes la dictée</small></span><i></i></button>`:""}<a href="#parametres" data-act="memgo"><span>Mémoire du coach<small>${(S.profile.coachMem||[]).length} note${(S.profile.coachMem||[]).length>1?"s":""}</small></span></a>${S.chat.length?`<button data-act="clearchat"><span>${S.confirm==="chat"?"Confirmer : effacer la conversation ?":"Nouvelle conversation"}</span></button>`:""}</div>`:""}</div>${coachPanel("c",false)}`;
+ return`<div class="cimh${home?" home":""}"><button class="cimb" data-act="cmenu" aria-label="Options du coach" aria-expanded="${!!S.cmenu}">${CMORE}</button>${cimOrb("sm "+st)}<div class="cimt"><h1>Coach IA</h1><p>${st==="listen"?"t'écoute…":st==="think"?"réfléchit…":"à ton écoute"}</p></div>${S.cmenu?`<button class="cimbg" data-act="cmenu" aria-label="Fermer le menu"></button><div class="cimm" role="menu">${TTS?`<button class="toggle" data-act="tvoice" aria-pressed="${S.voice}"><span>Réponse vocale<small>Le coach lit ses réponses</small></span><i></i></button>`:""}${DICT?`<button class="toggle" data-act="thf" aria-pressed="${S.handsfree}"><span>Envoi auto<small>Envoie dès que tu arrêtes la dictée</small></span><i></i></button>`:""}<a href="#parametres" data-act="memgo"><span>Mémoire du coach<small>${(S.profile.coachMem||[]).length} note${(S.profile.coachMem||[]).length>1?"s":""}</small></span></a>${S.chat.length?`<button data-act="clearchat"><span>${S.confirm==="chat"?"Confirmer : effacer la conversation ?":"Nouvelle conversation"}</span></button>`:""}</div>`:""}</div>${coachPanel("c",false)}`;
 }
 const CMORE=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>`;
 const cimOrb=c=>`<div class="orb ${c}" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span></span><b></b><b></b><b></b></div>`;
@@ -3326,7 +3477,7 @@ function render(){
  const tab=["live","nouvelle","fiche","programmes","exos"].includes(cur)?"seances":cur==="jury"?"coach":cur;
  document.documentElement.dataset.tab=cur==="live"?"live":tab;document.documentElement.classList.toggle("onb",cur==="bienvenue");if(cur==="bienvenue"&&location.hash!=="#bienvenue")try{history.replaceState(null,"","#bienvenue")}catch(e){}document.documentElement.classList.toggle("lvc",cur==="live"&&!!S.lvCoach&&!!S.draft);
  $("#setlink").toggleAttribute("aria-current",cur==="parametres");if(cur==="parametres")$("#setlink").setAttribute("aria-current","page");
- $("#mgear").hidden=true;$("#mprof").hidden=cur!=="tableau";
+ $("#mgear").hidden=true;$("#mprof").hidden=["live","profil","nouvelle","jury"].includes(cur);
  $("#proflink").toggleAttribute("aria-current",cur==="profil");if(cur==="profil")$("#proflink").setAttribute("aria-current","page");
  const ini=(S.profile.name||"?").trim().charAt(0).toUpperCase()||"?";$("#mprof").textContent=ini;$("#profini").textContent=ini;
  $("#nav").innerHTML=TABS.map(t=>`<a href="#${t[0]}" style="--c:${TABC[t[0]]}"${t[0]===tab?' aria-current="page"':""}>${svg(t[3])}<span>${t[1]}</span></a>`).join("");
@@ -3348,15 +3499,16 @@ function render(){
  const A=analyze();const lab=w=>w.start.toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"}),tt=w=>"Semaine du "+w.start.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
  chart("cVol",(W,H)=>bars(W,H,A.weeks.map(w=>({v:w.vol,l:lab(w),t:tt(w)})),kfmt));
  chart("cFreq",(W,H)=>bars(W,H,A.weeks.map(w=>({v:w.n,l:lab(w),t:tt(w)})),x=>nf(x,0)));
- document.querySelectorAll("body>.pshbg,body>.psheet,body>.cimrec").forEach(x=>x.remove());
+ document.querySelectorAll("body>.pshbg,body>.psheet,body>.cimrec,body>.stmod").forEach(x=>x.remove());
  if(cur==="coach"){const o=document.querySelector("main .cimrec");if(o)document.body.appendChild(o)}
  if(cur==="historique"){hslEq();hslCenter(false)}
+ if(cur==="parametres"||cur==="seances"){document.querySelectorAll("main .pshbg,main .psheet,main .stmod").forEach(x=>document.body.appendChild(x));const f=document.querySelector("body>.stmod [data-act=stno],body>.psheet .stopt[aria-pressed=true],body>.psheet .btn");if(f&&!document.querySelector("body>.psheet,body>.stmod").contains(document.activeElement))f.focus({preventScroll:true})}
  if(cur==="profil"){drawWeightChart();if(S.goW){S.goW=0;setTimeout(()=>{const w=$("#wk"),sec=w&&w.closest("section");if(sec){sec.scrollIntoView({block:"start"});window.scrollBy(0,-12)}},40)}const sh=document.querySelectorAll("main .pshbg,main .psheet");sh.forEach(x=>document.body.appendChild(x));const f=document.querySelector("body>.psheet input,body>.psheet button.on,body>.psheet .btn");if(f&&!document.querySelector("body>.psheet").contains(document.activeElement))f.focus({preventScroll:true})}
  if(cur==="performances"&&S.exSel&&A.ex[S.exSel]){const x=A.ex[S.exSel];const prs=new Set(A.prs.filter(p=>p.name===x.name).map(p=>p.date));{const M=perfM(x);const pts=x.hist.filter(p=>num(p[M])>0).map(p=>({d:p.date,v:num(p[M])}));if(pts.length>1)chart("cEx",(W,H)=>line(W,H,pts,M==="vol"||M==="reps"?new Set():prs,M==="topR"||M==="reps"?"reps":"kg"))}}
  for(const p of["c","l"]){const b=$("#"+p+"-msgs");if(b&&!b.querySelector(".cimhome"))b.scrollTop=b.scrollHeight}
  tickElapsed();
 }
-window.addEventListener("hashchange",()=>{S.confirm=null;S.cmenu=false;if(route()!=="live"){S.lvView=false;S.lvMenu=false}if(!["seances","fiche","nouvelle"].includes(route()))S.deck=null;render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{S.confirm=null;S.cmenu=false;S.hpSheet=null;if(route()!=="live"){S.lvView=false;S.lvMenu=false}if(!["seances","fiche","nouvelle"].includes(route())){S.deck=null;S.sTab=0}render();window.scrollTo(0,0)});
 const TCK=`<svg class="tck" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;let toastT;function toast(t,ok){const e=$("#toast");if(ok){e.innerHTML=TCK+"<span>"+esc(t)+"</span>";e.classList.add("ok")}else{e.textContent=t;e.classList.remove("ok")}e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2600)}
 function autosize(t){t.style.height="auto";t.style.height=Math.min(160,t.scrollHeight+2)+"px"}
 function tickElapsed(){if(!S.draft)return;const els=document.querySelectorAll("#elapsed,.lvel");if(!els.length)return;const s=liveSec(S.draft),t=(s>=3600?Math.floor(s/3600)+" h "+pad(Math.floor(s%3600/60)):Math.floor(s/60))+":"+pad(s%60);els.forEach(el=>{el.textContent=t})}
@@ -4104,7 +4256,7 @@ document.addEventListener("click",ev=>{
  if(obGate()&&!OB_OK_ACTS.has(a))return;
  if(a[0]==="j"&&juryAct(a,el))return;
  if(SANDBOX)return;
- if(!["delses","delprog","cancellive","clearchat","wipe","exdel","ddel","bcancel","libdel"].includes(a))S.confirm=null;
+ if(!["delses","delprog","cancellive","clearchat","wipe","exdel","ddel","bcancel","libdel","hpdel"].includes(a))S.confirm=null;
  ensureAudio();
  if(BACTS.has(a)){onBuildAct(a,el);return}
  switch(a){
@@ -4259,6 +4411,11 @@ document.addEventListener("click",ev=>{
   case"dnew":newDay(el.dataset.p);window.scrollTo(0,0);break;
   case"dedit":if(S.fiche)editDay(S.fiche.p,S.fiche.i);window.scrollTo(0,0);break;
   case"fback":S.fiche=null;S.fmenu=false;location.hash="#seances";window.scrollTo(0,0);break;
+  case"stab":{const v=+el.dataset.v===1?1:0;if(v!==(S.sTab===1?1:0)){S.sTabAn=v?"stin-r":"stin-l";S.sTab=v;S.hpSheet=null;render();window.scrollTo(0,0)}break}
+  case"hpopen":S.hpSheet=+el.dataset.d;S.confirm=null;render();break;
+  case"hpclose":case"hpno":if(a==="hpclose")S.hpSheet=null;S.confirm=null;render();break;
+  case"hpdup":{const pg=libProg(),i=+el.dataset.d,d=pg?.days[i];if(!d)break;const c=clone(d);c.name=(d.name+" (copie)").slice(0,40);pg.days.splice(i+1,0,c);putDoc("program",pg);bump();S.hpSheet=null;render();toast("Séance dupliquée",1);break}
+  case"hpdel":{const pg=libProg(),i=+el.dataset.d;if(!pg?.days[i])break;if(S.confirm!=="hpdel"){S.confirm="hpdel";render();break}pg.days.splice(i,1);putDoc("program",pg);bump();S.confirm=null;S.hpSheet=null;render();toast("Séance supprimée");break}
   case"dadj":S.fiche={p:el.dataset.p,i:+el.dataset.d};S.fmenu=false;editDay(el.dataset.p,+el.dataset.d);window.scrollTo(0,0);break;
   case"ddup":{const f=S.fiche,pg=f&&S.programs.find(x=>x.id===f.p),d=pg?.days[f.i];if(!d)break;const c=clone(d);c.name=(d.name+" (copie)").slice(0,40);pg.days.splice(f.i+1,0,c);putDoc("program",pg);bump();S.fiche={p:pg.id,i:f.i+1};S.fmenu=false;S.build=null;location.hash="#fiche";render();toast("Séance dupliquée",1);break}
   case"dmove":{const f=S.fiche,pg=f&&S.programs.find(x=>x.id===f.p),d=pg?.days[f.i];if(!d)break;const to=pg.kind==="lib"?activeProg():libProg(true);if(!to||to.id===pg.id)break;pg.days.splice(f.i,1);to.days.push(d);putDoc("program",pg);putDoc("program",to);bump();S.fiche={p:to.id,i:to.days.length-1};S.fmenu=false;S.build=null;location.hash="#fiche";render();toast(to.kind==="lib"?"Déplacée vers Séances enregistrées":`Ajoutée à « ${to.name} »`);break}
@@ -4290,6 +4447,9 @@ document.addEventListener("click",ev=>{
   case"rstrep":restoreApply("replace");break;
   case"rstno":S.restore=null;render();break;
   case"wipe":if(S.confirm!=="wipe"){S.confirm="wipe";render();break}wipeAll();break;
+  case"stsheet":S.stSheet=el.dataset.k&&STSET[el.dataset.k]?el.dataset.k:null;render();break;
+  case"stset":{const k=el.dataset.k;if(STSET[k]&&STSET[k].o.some(o=>o[0]===el.dataset.v)){const er=setPath("set",k,el.dataset.v);if(er)toast(er)}S.stSheet=null;render();break}
+  case"stno":S.confirm=null;render();break;
  }
 });
 document.addEventListener("input",ev=>{if(SANDBOX)return;
@@ -4305,62 +4465,80 @@ document.addEventListener("input",ev=>{if(SANDBOX)return;
 });
 document.addEventListener("focusout",ev=>{const t=ev.target;if(t.classList?.contains("pcnin")){t.readOnly=true;t.tabIndex=-1;t.classList.remove("on")}});
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.classList?.contains("pcnin")){ev.preventDefault();ev.target.blur()}});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.pOpen&&document.querySelector(".psheet")){S.pOpen="";render()}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.pOpen&&document.querySelector(".psheet")){S.pOpen="";render()}if(ev.key==="Escape"&&route()==="seances"&&S.hpSheet!=null){S.hpSheet=null;S.confirm=null;render()}if(ev.key==="Escape"&&route()==="parametres"&&(S.stSheet||S.restore||S.confirm==="chat"||S.confirm==="wipe")){if(S.restore)S.restore=null;S.stSheet=null;if(S.confirm==="chat"||S.confirm==="wipe")S.confirm=null;render()}});
 document.addEventListener("change",ev=>{if(SANDBOX)return;const t=ev.target;if(t.id==="fname"){fRename(t);return}if(t.id==="attf"&&t.files?.length){addAtt(t.files);t.value="";return}if(t.id==="jscope"){J.scope=t.value;render();return}if(t.id==="impf"&&t.files?.[0]){importData(t.files[0]);t.value="";return}if(t.id==="exsel"){S.exSel=t.value;render()}if(t.dataset.b&&t.tagName==="SELECT"){const[r,path]=t.dataset.b.split("|");const er=setPath(r,path,t.value);if(er)toast(er);if(r==="set"||r==="exf")render()}});
 document.addEventListener("submit",ev=>{ev.preventDefault();if(ev.target.dataset.x){importCode($("#xcode")?.value);return}const p=ev.target.dataset.p;if(!p)return;const el=$("#"+p+"-in");let q=el.value;if(REC&&REC.p===p&&REC.ph!=="err")return;RECOK=null;if(p==="c"&&ATT.length&&!q.trim())q="Voici des séances passées (pièces jointes).";if(!q.trim()||busy)return;el.value="";ask(q,p,p==="c"?ATT.splice(0):null)});
 document.addEventListener("focusout",ev=>{const t=ev.target;if(!t.dataset?.o)return;const k=t.dataset.o,e=OBV[k](t.value);if(!e&&!S.obErr?.[k])return;if(e&&String(t.value).trim()===""&&!S.obErr?.[k])return;S.obErr=S.obErr||{};if(e)S.obErr[k]=e;else delete S.obErr[k];obPaint(k,e)});
 document.addEventListener("keydown",ev=>{const t=ev.target;if(t.dataset?.o&&ev.key==="Enter"){ev.preventDefault();const L=[...document.querySelectorAll("input[data-o]")],n=L[L.indexOf(t)+1];if(n)n.focus();else document.querySelector('.obgo[data-act="obnext"]')?.click();return}if(/-in$/.test(t.id||"")&&ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();t.closest("form").requestSubmit()}if(t.classList?.contains("exrow")&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();t.click()}if(t.id==="newex"&&ev.key==="Enter"){ev.preventDefault();document.querySelector('[data-act="addexlive"]').click()}});
-document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList?.contains("hist")){if(d.open)S.openHist=d.dataset.sid;else if(S.openHist===d.dataset.sid)S.openHist=null}},true);
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList?.contains("stadv")){S.stAdv=d.open;const m=d.querySelector(".stmore span");if(m)m.textContent=d.open?"−":"+";return}if(d.classList?.contains("hist")){if(d.open)S.openHist=d.dataset.sid;else if(S.openHist===d.dataset.sid)S.openHist=null}},true);
 
 
 /* ============ settings ============ */
+const STCHEV='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const STV=(v="")=>`<span class="srv">${v}${STCHEV}</span>`;
+/* ligne de réglage : bouton si une action est donnée, sinon simple ligne */
+const SR=(t,d,ctl="",a="",cls="")=>{const tag=a?(a.startsWith("label")?"label":a.startsWith("href")?"a":"button"):"div",at=a.replace(/^label ?/,"");return`<${tag} class="sr${cls?" "+cls:""}"${tag==="button"?' type="button"':""}${at?" "+at:""}><span class="srt"><b>${t}</b>${d?`<small>${d}</small>`:""}</span>${ctl}</${tag}>`};
+/* version affichée dans Paramètres › Application : à mettre à jour à chaque publication */
+const APP_VER="13 déc. 2026";
 function memRows(){
  const L=S.profile.coachMem||[];const open=S.memOpen;
- return`<div class="setrow"><div><p>Mémoire du coach</p><p class="meta">${L.length?pl0(L.length,"fait retenu","faits retenus")+" des conversations, utilisés pour personnaliser ses réponses":"Ce que le coach retient de vos échanges (objectifs, préférences, contraintes) apparaîtra ici"}</p></div><button class="btn sm" data-act="memopen" aria-expanded="${!!open}">${open?"Fermer":"Voir"}</button></div>
- ${open?`<div class="memw">${L.map(m=>`<div class="memi"><span>${esc(m.txt)}<small>${fdate(new Date(m.t).toISOString().slice(0,10),{day:"numeric",month:"short"})}</small></span><button class="btn sm ghost" data-act="memdel" data-id="${esc(m.id)}" aria-label="Oublier">Oublier</button></div>`).join("")}<form class="memadd" data-act-form="memadd"><input id="memin" maxlength="240" placeholder="Ajouter un fait (ex. épaule droite sensible au développé militaire)" aria-label="Ajouter à la mémoire"><button class="btn sm pri" type="submit">Ajouter</button></form></div>`:""}`;
+ return SR("Mémoire du coach",L.length?pl0(L.length,"fait retenu","faits retenus"):"Ce que le coach retient de vos échanges",STV(open?"Fermer":"Voir"),`data-act="memopen" aria-expanded="${!!open}"`)+
+ (open?`<div class="memw">${L.length?"":`<p class="meta" style="margin:4px 2px 6px">Rien pour l'instant : objectifs, préférences et contraintes apparaîtront ici.</p>`}${L.map(m=>`<div class="memi"><span>${esc(m.txt)}<small>${fdate(new Date(m.t).toISOString().slice(0,10),{day:"numeric",month:"short"})}</small></span><button class="btn sm ghost" data-act="memdel" data-id="${esc(m.id)}" aria-label="Oublier">Oublier</button></div>`).join("")}<form class="memadd" data-act-form="memadd"><input id="memin" maxlength="240" placeholder="Ajouter un fait (ex. épaule droite sensible au développé militaire)" aria-label="Ajouter à la mémoire"><button class="btn sm pri" type="submit">Ajouter</button></form></div>`:"");
 }
 function diagRows(){
  const D=S.diag;
- return`<div class="setrow"><div><p>Tester le coach</p><p class="meta">Vérifie l'accès au modèle, une réponse simple et une réponse avec tes données${S.coachDiag?` · dernier échange ${S.coachDiag.ok?"réussi":"en échec"} à ${new Date(S.coachDiag.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:""}</p></div><button class="btn sm" data-act="diag"${D?.running?" disabled":""}>${D?.running?"Test en cours…":"Lancer le test"}</button></div>
- ${S.isOwner?`<div class="setrow"><div><p>Jury de test</p><p class="meta">Outil interne : teste le vrai coach sur des profils fictifs et note ses réponses, sans toucher à tes données</p></div><a class="btn sm" href="#jury">Ouvrir</a></div>`:""}
- ${D?`<div class="diagw">${D.steps.map(x=>`<div class="diagi ${x.ok?"ok":"ko"}"><b>${x.ok?"✓":"✕"}</b><span>${esc(x.label)}<small>${esc(String(x.d))} · ${x.ms} ms</small></span></div>`).join("")}${D.running?`<div class="diagi"><b>…</b><span>En cours</span></div>`:""}</div>`:""}`;
+ return SR("Tester le coach","Vérifie l'accès au modèle et une réponse avec tes données"+(S.coachDiag?` · dernier test ${S.coachDiag.ok?"réussi":"en échec"} à ${new Date(S.coachDiag.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:""),STV(D?.running?"En cours…":"Lancer"),`data-act="diag"${D?.running?" disabled":""}`)+
+ (S.isOwner?SR("Jury de test","Outil interne : teste le coach sur des profils fictifs",STV("Ouvrir"),'href="#jury"'):"")+
+ (D?`<div class="diagw">${D.steps.map(x=>`<div class="diagi ${x.ok?"ok":"ko"}"><b>${x.ok?"✓":"✕"}</b><span>${esc(x.label)}<small>${esc(String(x.d))} · ${x.ms} ms</small></span></div>`).join("")}${D.running?`<div class="diagi"><b>…</b><span>En cours</span></div>`:""}</div>`:"");
 }
 const pl0=(n,a,b)=>n+" "+(n>1?b:a);
 const PTABS=c=>`<nav class="ptabs" aria-label="Profil et paramètres"><a href="#profil"${c==="profil"?' aria-current="page"':""}>Profil</a><a href="#parametres"${c==="parametres"?' aria-current="page"':""}>Paramètres</a></nav>`;
 function vSettings(){
- const p=S.profile;
- const sel=(k,opts,lab)=>`<label class="f">${lab}<select data-b="set|${k}">${opts.map(([v,t])=>`<option value="${esc(v)}"${String(cfg(k)??"")===String(v)?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
- const row=(t,d,ctl)=>`<div class="setrow"><div><p>${t}</p>${d?`<p class="meta">${d}</p>`:""}</div>${ctl}</div>`;
- const tg=(act,on,lab,k="")=>`<button class="toggle" data-act="${act}"${k?` data-k="${k}"`:""} aria-pressed="${!!on}" aria-label="${esc(lab)}"><i></i></button>`;
- const st=(ok,t,d,off="Indisponible ici")=>row(t,d,`<span class="chip ${ok?"up":"flat"}">${ok?"Actif":off}</span>`);
+ const tg=(act,on,lab)=>`<button class="toggle" data-act="${act}" aria-pressed="${!!on}" aria-label="${esc(lab)}"><i></i></button>`;
  const nSets=S.sessions.reduce((a,s)=>a+s.exercises.reduce((b,e)=>b+e.sets.length,0),0);
- const seli=(k,opts,lab)=>`<select class="seli" data-b="set|${k}" aria-label="${esc(lab)}">${opts.map(([v,t])=>`<option value="${esc(v)}"${String(cfg(k)??"")===String(v)?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
  const pl=(n,w)=>n+" "+w+(n>1?"s":"");
- const grp=(t,inner,cls="")=>`<section class="sgrp${cls}"><h2 class="sgt">${t}</h2><div class="card"><div class="rows">${inner}</div></div></section>`;
+ const sec=(t,inner,cls="")=>`<section class="stsec${cls}">${t?`<h2 class="stl">${t}</h2>`:""}<div class="stl1">${inner}</div></section>`;
+ const db=S.mode==="db",canDl=DL||outClaude();
+ const nChat=S.chat.length;
+ const adv=S.stAdv||S.diag||S.xferBusy;
+ /* panneau de choix (bas de l'écran) et fenêtres de confirmation, déplacés dans <body> après le rendu */
+ let ov="";
+ const SH=STSET[S.stSheet];
+ if(SH)ov=`<div class="pshbg" data-act="stsheet"></div><div class="psheet stsh" role="dialog" aria-modal="true" aria-label="${esc(SH.t)}"><div class="pshh"><h3>${SH.t}<small>${SH.h}</small></h3></div>${SH.o.map(([v,t,d])=>{const on=String(cfg(S.stSheet)??"")===v;return`<button class="stopt" data-act="stset" data-k="${S.stSheet}" data-v="${v}" aria-pressed="${on}"><span><b>${t}</b><small>${d}</small></span><i class="stck"></i></button>`}).join("")}${S.stSheet==="progStyle"?`<p class="meta stshn">Une stagnation garde toujours la charge. S'applique aux charges proposées en séance et aux conseils du coach.</p>`:""}</div>`;
+ else if(S.restore)ov=`<div class="pshbg" data-act="rstno"></div><div class="psheet stsh strs" role="dialog" aria-modal="true" aria-label="Restaurer une sauvegarde">${restoreBox((t,d,c)=>`<div class="pshh"><h3>${t}</h3></div><p class="meta stshn">${d}</p>${c}`)}</div>`;
+ else if(S.confirm==="chat"||S.confirm==="wipe"){const w=S.confirm==="wipe";
+  ov=`<div class="pshbg stmbg" data-act="stno"></div><div class="stmod" role="alertdialog" aria-modal="true" aria-labelledby="stmt"><span class="stmi"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.trash}</svg></span><h3 id="stmt">${w?"Tout supprimer ?":"Effacer la conversation ?"}</h3><p>${w?"Séances, programmes, pesées, conversation et profil seront supprimés. C'est irréversible : fais une sauvegarde avant.":`${pl(nChat,"message")} avec le coach seront effacés. Sa mémoire et tes données restent.`}</p><div class="stmb"><button class="btn" data-act="stno">Annuler</button><button class="btn danger" data-act="${w?"wipe":"clearchat"}">${w?"Tout supprimer":"Effacer"}</button></div></div>`}
  return`<div class="ptset"><h1 class="pch1">Mon profil</h1>${PTABS("parametres")}</div>
- <div class="setw">
- ${grp("Coach IA",
-  row("Style des réponses",cfg("coachStyle")==="detaille"?"Le coach explique le pourquoi de ses conseils":"Réponses courtes, 2 à 6 lignes",seli("coachStyle",[["concis","Concis"],["detaille","Détaillé"]],"Style des réponses"))+
-  (TTS?row("Réponse vocale","Le coach lit ses réponses à voix haute",tg("tvoice",S.voice,"Réponse vocale")):"")+
-  (DICT?row("Mains libres","Le micro se relance après chaque réponse",tg("thf",S.handsfree,"Mains libres")):"")+
-  row("Conversation",pl(S.chat.length,"message")+" enregistré"+(S.chat.length>1?"s":""),`<button class="btn sm${S.confirm==="chat"?" danger":""}" data-act="clearchat">${S.confirm==="chat"?"Confirmer":"Effacer"}</button>`)+
-  memRows()+diagRows())}
- ${grp("Progression",
-  row("Suggestions de charge",cfg("progStyle")==="standard"?"+1 palier dès que l'objectif de reps est atteint.":"+1 palier seulement si l'objectif de reps est atteint et que ton RIR noté le permet. Sans RIR, la charge est gardée.",seli("progStyle",[["prudente","Prudente"],["standard","Standard"]],"Suggestions de charge"))+
-  `<p class="meta sfoot">Une stagnation garde toujours la charge. S'applique aux charges proposées en séance et aux conseils du coach.</p>`)}
- ${grp("Mes données",
-  row("Stockage",S.mode==="db"?"Sur ton compte Claude, privé, synchronisé entre tes appareils":"Dans ce navigateur uniquement : ouvre l'appli depuis claude.ai, connecté, pour synchroniser",`<span class="chip ${S.mode==="db"?"up":"flat"}">${S.mode==="db"?"Synchronisé":"Local"}</span>`)+
-  (S.mode==="db"&&UID?row("Identifiant du compte",`À envoyer à Claude pour qu'il ajoute tes anciennes séances directement.<br><code class="uidc">${esc(UID)}</code>`,`<button class="btn sm" data-act="copyuid">Copier</button>`):"")+
-  row("Contenu",[pl(S.sessions.length,"séance"),pl(nSets,"série"),pl(progs().length,"programme"),pl(S.weights.length,"pesée")].join(" · "),"")+
-  row("Sauvegarde complète","Fichier JSON à garder ou à restaurer plus tard",(DL||outClaude())?`<button class="btn sm" data-act="export" data-k="json">Sauvegarder</button>`:`<span class="chip flat">Indisponible</span>`)+
-  row("Export des séries","Tableau CSV lisible dans Excel ou Sheets",(DL||outClaude())?`<button class="btn sm" data-act="export" data-k="csv">Exporter</button>`:`<span class="chip flat">Indisponible</span>`)+
-  (S.mode==="db"?row("Récupérer avec un code","Code donné par Claude pour ajouter tes anciennes séances, sans fichier. Les séances déjà présentes (même date et même nom) ne sont pas doublées.",`<form class="xfer" data-x="1"><input id="xcode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" maxlength="40"><button class="btn sm"${S.xferBusy?" disabled":""}>${S.xferBusy?"…":"Récupérer"}</button></form>`):"")+
-  (S.restore?restoreBox(row):row("Restaurer une sauvegarde","Fichier JSON de « Sauvegarde complète » (version Claude ou iPhone). Tu choisis ensuite : ajouter ou tout remplacer.",`<label class="btn sm" style="cursor:pointer">Choisir un fichier<input type="file" id="impf" accept=".json,application/json" hidden></label>`)))}
- ${grp("Accueil",row("Revoir l'accueil","Rejoue l'écran d'accueil, les 6 étapes et l'animation de lancement. Tes réponses sont déjà remplies, tes séances et tes réglages sont gardés.",`<button class="btn sm" data-act="obreplay">Revoir</button>`))}
- ${grp("Zone sensible",
-  row("Tout supprimer","Séances, programmes, pesées, conversation et profil. Irréversible : fais une sauvegarde avant.",`<button class="btn sm danger" data-act="wipe">${S.confirm==="wipe"?"Confirmer":"Supprimer"}</button>`)," dz2")}
- </div>`;
+ <div class="setw st1">
+ <p class="stlede">${db?"Synchronisé avec ton compte Claude":"Enregistré dans ce navigateur"}</p>
+ ${sec("Coach IA",
+  SR("Style des réponses",cfg("coachStyle")==="detaille"?"Le coach explique le pourquoi de ses conseils":"Réponses courtes, 2 à 6 lignes",STV(cfg("coachStyle")==="detaille"?"Détaillé":"Concis"),'data-act="stsheet" data-k="coachStyle"')+
+  (TTS?SR("Réponse vocale","Le coach lit ses réponses à voix haute",tg("tvoice",S.voice,"Réponse vocale")):"")+
+  (DICT?SR("Mains libres","Le micro se relance après chaque réponse",tg("thf",S.handsfree,"Mains libres")):"")+
+  memRows()+
+  SR("Effacer la conversation",pl(nChat,"message")+" enregistré"+(nChat>1?"s":""),STV(),`data-act="clearchat"${nChat?"":" disabled"}`))}
+ ${sec("Entraînement",
+  SR("Suggestions de charge",cfg("progStyle")==="standard"?"+1 palier dès que l'objectif de reps est atteint":"+1 palier si l'objectif de reps est atteint et que ton RIR le permet",STV(cfg("progStyle")==="standard"?"Standard":"Prudente"),'data-act="stsheet" data-k="progStyle"'))}
+ ${sec("Mes données",
+  SR("Synchronisation",db?[pl(S.sessions.length,"séance"),pl(nSets,"série"),pl(progs().length,"programme"),pl(S.weights.length,"pesée")].join(" · "):"Dans ce navigateur uniquement : ouvre l'appli depuis claude.ai, connecté, pour synchroniser. "+[pl(S.sessions.length,"séance"),pl(S.weights.length,"pesée")].join(" · "),`<span class="chip ${db?"up":"flat"}">${db?"Synchronisé":"Local"}</span>`)+
+  (canDl?SR("Sauvegarder","Fichier complet, à garder ou à restaurer plus tard",STV(),'data-act="export" data-k="json"')+SR("Exporter les séries","Tableau pour Excel ou Sheets",STV(),'data-act="export" data-k="csv"')
+   :SR("Sauvegarder","Fichier complet",`<span class="chip flat">Indisponible</span>`)+SR("Exporter les séries","Tableau pour Excel ou Sheets",`<span class="chip flat">Indisponible</span>`))+
+  SR("Restaurer une sauvegarde","Ajouter ou tout remplacer, à partir d'un fichier de sauvegarde",STV()+`<input type="file" id="impf" accept=".json,application/json" hidden>`,"label"))}
+ ${sec("Application",
+  SR("Revoir l'accueil","Tes réponses restent remplies, rien n'est effacé",STV(),'data-act="obreplay"')+
+  SR("Version","TENSA · "+APP_VER))}
+ <section class="stsec"><details class="stadv"${adv?" open":""}><summary class="stmore">Avancé<span aria-hidden="true">${adv?"−":"+"}</span></summary><div class="stl1">
+  ${diagRows()}
+  ${db&&UID?SR("Identifiant du compte",`<code class="uidc">${esc(UID)}</code>`,STV("Copier"),'data-act="copyuid"'):""}
+  ${db?`<div class="sr srb"><span class="srt"><b>Récupérer avec un code</b><small>Code donné par Claude pour ajouter tes anciennes séances, sans fichier. Les séances déjà présentes ne sont pas doublées.</small></span><form class="xfer" data-x="1"><input id="xcode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" maxlength="40"><button class="btn sm"${S.xferBusy?" disabled":""}>${S.xferBusy?"…":"Récupérer"}</button></form></div>`:""}
+ </div></details></section>
+ ${sec("",SR("Tout supprimer","Séances, programmes, pesées, conversation et profil. Irréversible.","",'data-act="wipe"',"dz"))}
+ </div>${ov}`;
 }
+const STSET={
+ coachStyle:{t:"Style des réponses",h:"Comment le coach te répond",o:[["concis","Concis","Réponses courtes, 2 à 6 lignes"],["detaille","Détaillé","Le coach explique le pourquoi de ses conseils"]]},
+ progStyle:{t:"Suggestions de charge",h:"Quand l'appli propose d'augmenter",o:[["prudente","Prudente","+1 palier seulement si l'objectif de reps est atteint et que ton RIR noté le permet. Sans RIR, la charge est gardée."],["standard","Standard","+1 palier dès que l'objectif de reps est atteint."]]}
+};
 /* Hors de Claude (GitHub Pages / iPhone) : window.claude absent. Dans Claude, rien ne change. */
 function outClaude(){return!window.claude}
 const plr=(n,w)=>n+" "+w+(n>1?"s":"");
@@ -4479,6 +4657,10 @@ boot();
 }
 </script>
 <script>
+/* Pas de zoom (double appui, pincement), dans Claude comme hors de Claude. Les appuis rapides restent des clics normaux. */
+(function(){try{document.documentElement.style.touchAction="manipulation";
+ var no=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false})});
+ document.addEventListener("touchmove",function(e){if((e.touches&&e.touches.length>1)||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false})}catch(e){}})();
 /* Hors connexion : service worker enregistré UNIQUEMENT hors de Claude (page principale, https ou localhost) */
 (function(){try{if(window.claude||window.top!==window||!("serviceWorker" in navigator))return;if(location.protocol!=="https:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}})();
