@@ -1751,6 +1751,7 @@ body{font-family:var(--f);font-variation-settings:"wdth" 100;font-feature-settin
 .seg.ul{display:flex;width:100%;max-width:none;background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--line);overflow:visible}
 .seg.ul button{flex:1;height:auto;min-height:46px;padding:12px 0;border-radius:0;background:none;color:var(--ink3);font-size:14px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;box-shadow:none}
 .seg.ul button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--acc)}
+.verr{padding:18px}.verr p{margin:0 0 8px}.verrd{font:12px/1.4 ui-monospace,monospace;color:var(--ink3);word-break:break-word}.verr .dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
 <body>
@@ -3699,14 +3700,15 @@ const DFI={flame:'<path d="M12 3s5 4.5 5 10a5 5 0 0 1-10 0c0-3 2-4.5 2-4.5S9 11 
 const dfIc=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${DFI[k]}</svg>`;
 const DFLV=L=>50*L*(L-1); /* XP pour atteindre le niveau L : 0, 100, 300, 600, 1000, 1500, 2100… */
 const DFMO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-function dfState(){const d=S.profile.defis;return d&&typeof d==="object"?{j:Array.isArray(d.j)?d.j:[],done:Array.isArray(d.done)?d.done:[]}:{j:[],done:[]}}
+function dfState(){const d=S.profile.defis;if(!d||typeof d!=="object")return{j:[],done:[]};
+ return{j:(Array.isArray(d.j)?d.j:[]).filter(k=>typeof k==="string"&&k.includes(":")),done:(Array.isArray(d.done)?d.done:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string"&&typeof x.d==="string").map(x=>({...x,n:String(x.n||"Défi"),id:String(x.id||x.k.split(":")[0])}))}}
 function dfCalc(){
  const A=analyze(),ss=A.ss,ap=activeProg(),now=new Date(),td=today(),wk0=ymd(monday(now)),mo0=td.slice(0,8)+"01";
  const st=dfState();
  /* barème : séance 20 (1 par jour), séance du programme +10, 3 jours dans la semaine +30 ou 4 jours +50, record +25 (3 par jour max), défi terminé selon le défi */
  const ev=[],seen=new Set(),wd={},prd={};
  for(const s of ss){if(!s.date||seen.has(s.date))continue;seen.add(s.date);
-  const inP=!!(ap&&(s.programId===ap.id||(ap.days||[]).some(d=>d.name===s.name)));
+  const inP=!!(ap&&(s.programId===ap.id||(ap.days||[]).some(d=>d&&d.name===s.name)));
   ev.push({date:s.date,t:"Séance · "+(s.name||"libre"),xp:20+(inP?10:0)});
   const w=ymd(monday(pd(s.date)));(wd[w]=wd[w]||[]).push(s.date)}
  for(const[w,D]of Object.entries(wd)){if(D.length>=4)ev.push({date:D[3],t:"Bonus · 4 jours d'entraînement",xp:50});else if(D.length===3)ev.push({date:D[2],t:"Bonus · 3 jours d'entraînement",xp:30})}
@@ -3716,7 +3718,7 @@ function dfCalc(){
  const xp=ev.reduce((a,x)=>a+x.xp,0);let lv=1;while(DFLV(lv+1)<=xp)lv++;
  const days=f=>new Set(ss.filter(s=>s.date>=f&&s.date<=td).map(s=>s.date)).size;
  const prs=f=>A.prs.filter(p=>p.date>=f&&p.date<=td);
- const mus=f=>{const o=new Set();for(const s of ss)if(s.date>=f&&s.date<=td)for(const e of s.exercises||[])if(work(e).length){const m=muscleOfEx(e.name,e.muscle);if(m&&m!=="Autre")o.add(m)}return o.size};
+ const mus=f=>{const o=new Set();for(const s of ss)if(s.date>=f&&s.date<=td)for(const e of s.exercises||[])if(e&&work(e).length){const m=muscleOfEx(e.name,e.muscle);if(m&&m!=="Autre")o.add(m)}return o.size};
  const sun=addDays(monday(now),6),eom=new Date(now.getFullYear(),now.getMonth()+1,0);
  const endW="dim. "+sun.getDate()+" "+DFMO[sun.getMonth()],endM=eom.getDate()+" "+DFMO[eom.getMonth()];
  const L=[
@@ -3729,7 +3731,7 @@ function dfCalc(){
   {id:"m12",n:"Douze séances ce mois",c:"Régularité",d:"Intermédiaire",per:"Mois",xp:100,g:12,u:"jours",p:days(mo0),rule:"Douze jours d'entraînement dans le mois (une séance comptée par jour)."},
   {id:"mprg",n:"Progresser sur trois exercices",c:"Progression",d:"Expert",per:"Mois",xp:80,g:3,u:"exercices",p:new Set(prs(mo0).map(p=>p.name)).size,rule:"Battre un record sur trois exercices différents dans le mois."},
   {id:"mmus",n:"Huit groupes musculaires ce mois",c:"Variété",d:"Intermédiaire",per:"Mois",xp:60,g:8,u:"groupes",p:mus(mo0),rule:"Faire des séries de travail sur au moins huit groupes musculaires différents dans le mois."}];
- if(ap&&ap.days?.length>=2&&ap.days.length<=7){const N=new Set(ss.filter(s=>s.date>=wk0&&s.date<=td).map(s=>s.name));L.splice(4,0,{id:"sspl",n:"Faire tout ton split",c:"Régularité",d:"Intermédiaire",per:"Semaine",xp:50,g:ap.days.length,u:"séances",p:ap.days.filter(d=>N.has(d.name)).length,rule:"Faire chaque séance de ton programme « "+ap.name+" » cette semaine."})}
+ if(ap&&ap.days?.length>=2&&ap.days.length<=7){const N=new Set(ss.filter(s=>s.date>=wk0&&s.date<=td).map(s=>s.name));L.splice(4,0,{id:"sspl",n:"Faire tout ton split",c:"Régularité",d:"Intermédiaire",per:"Semaine",xp:50,g:ap.days.length,u:"séances",p:ap.days.filter(d=>d&&N.has(d.name)).length,rule:"Faire chaque séance de ton programme « "+ap.name+" » cette semaine."})}
  for(const x of L){x.k=x.id+":"+(x.per==="Jour"?td:x.per==="Semaine"?wk0:mo0);x.end=x.per==="Jour"?"ce soir":x.per==="Semaine"?endW:endM;x.p=Math.min(x.p,x.g);
   x.s=st.done.some(d=>d.k===x.k)?"ok":st.j.includes(x.k)?"on":"av"}
  const wkXp=ev.filter(x=>x.date>=wk0).reduce((a,x)=>a+x.xp,0);
@@ -3923,7 +3925,16 @@ function cimRec(r){const st=r.ph==="stop";
 
 /* ============ render & routing ============ */
 function route(){const r=route0();if(obGate()){S.obActive=true;return"bienvenue"}return r==="bienvenue"?"tableau":r}
-function route0(){const h=(location.hash||"#tableau").slice(1);const map={progression:"performances",programme:"seances"};return map[h]||((h==="jury"&&!S.isOwner)?"parametres":["tableau","seances","performances","historique","competition","coach","live","parametres","nouvelle","profil","bienvenue","fiche","programmes","exos","jury"].includes(h)?h:"tableau")}
+/* Navigation centralisée : chaque route a UNE vue (ROUTES), chaque onglet du bas pointe sur une route (TABS), l'onglet allumé = celui de la vue affichée */
+const ROUTES={tableau:()=>vDash(),seances:()=>vSeances(),performances:()=>vPerf(),historique:()=>vHist(),competition:()=>vComp(),coach:()=>vCoach(),live:()=>vLive(),parametres:()=>vSettings(),nouvelle:()=>vBuild(),profil:()=>vProfile(),bienvenue:()=>vOnboard(),fiche:()=>vFiche(),programmes:()=>vProgs(),exos:()=>vExosPage(),jury:()=>vJury()};
+const RALIAS={progression:"performances",programme:"seances",defis:"competition","défis":"competition",accueil:"tableau"};
+const routeTab=r=>["live","nouvelle","fiche","programmes","exos"].includes(r)?"seances":r==="jury"?"coach":r;
+/* Si une page plante, on affiche une carte d'erreur À SA PLACE (jamais la page précédente) avec le détail technique */
+function viewErrHtml(cur,err){const t=TABS.find(x=>x[0]===routeTab(cur));const msg=String(err&&err.message||err||"erreur").slice(0,160);const at=String(err&&err.stack||"").split("\n").slice(0,2).join(" ").replace(/https?:\/\/[^\s)]+/g,"").slice(0,200);
+ S.viewErr={r:cur,m:msg,t:Date.now()};try{console.error("[TENSA] vue",cur,err)}catch(e){}
+ return`<div class="top"><div><h1 class="h1">${esc(t?t[1]:"Page")}</h1></div></div><section class="card verr" role="alert"><p><b>Cette page n'a pas pu s'afficher.</b></p><p class="meta">Tes données ne sont pas touchées. Fais une capture de cet écran pour qu'on corrige.</p><p class="verrd">Détail technique : ${esc(cur)} · ${esc(msg)}${at?" · "+esc(at):""}</p><div class="dbtns"><button class="btn pri" data-act="verretry">Réessayer</button><a class="btn" href="#tableau">Retour à l'accueil</a></div></section>`}
+function hashRoute(raw){let h=String(raw||"").replace(/^#+/,"");try{h=decodeURIComponent(h)}catch(e){}h=h.split(/[?&\/=]/)[0].trim().toLowerCase();return RALIAS[h]||h}
+function route0(){const h=hashRoute(location.hash)||"tableau";return(h==="jury"&&!S.isOwner)?"parametres":Object.prototype.hasOwnProperty.call(ROUTES,h)?h:"tableau"}
 function dashBg(){/* fond animé : particules qui montent + tracé de pouls (créées une seule fois) */
  const el=$("#dbg");if(!el||el.dataset.on)return;el.dataset.on=1;let h="";
  const n=innerWidth>900?44:26;
@@ -3936,7 +3947,7 @@ let LASTR="",LASTD=null,SLT;
 function render(){
  if(SANDBOX){SB_NR=true;return}
  const cur=route();{const ent=LASTR&&((cur==="tableau"&&LASTR!=="tableau")||(cur==="live"&&S.done&&LASTD!==S.done));const rt=document.documentElement;if(ent&&!rt.classList.contains("dashin")){rt.classList.add("slidein");clearTimeout(SLT);SLT=setTimeout(()=>rt.classList.remove("slidein"),900)}LASTR=cur;LASTD=S.done||null}
- const tab=["live","nouvelle","fiche","programmes","exos"].includes(cur)?"seances":cur==="jury"?"coach":cur;
+ const tab=routeTab(cur);
  document.documentElement.dataset.tab=cur==="live"?"live":tab;document.documentElement.classList.toggle("onb",cur==="bienvenue");if(cur==="bienvenue"&&location.hash!=="#bienvenue")try{history.replaceState(null,"","#bienvenue")}catch(e){}document.documentElement.classList.toggle("lvc",cur==="live"&&!!S.lvCoach&&!!S.draft);
  $("#setlink").toggleAttribute("aria-current",cur==="parametres");if(cur==="parametres")$("#setlink").setAttribute("aria-current","page");
  $("#mgear").hidden=true;$("#mprof").hidden=["live","profil","nouvelle","jury"].includes(cur);
@@ -3953,7 +3964,7 @@ function render(){
  const ae=document.activeElement;const keep=ae&&ae.id&&v.contains(ae)?{id:ae.id,s:ae.selectionStart}:null;
  const ins={c:$("#c-in")?.value,l:$("#l-in")?.value};
  if(cur!=="live"&&S.done){S.done=null;S.shImg=null}if(cur!=="live")S.finAsk=null;if(cur!=="performances")S.pfind=null;
- const html={tableau:vDash,seances:vSeances,performances:vPerf,historique:vHist,competition:vComp,coach:vCoach,live:vLive,parametres:vSettings,nouvelle:vBuild,profil:vProfile,bienvenue:vOnboard,fiche:vFiche,programmes:vProgs,exos:vExosPage,jury:vJury}[cur]();
+ let html;try{html=ROUTES[cur]();S.viewErr=null}catch(err){html=viewErrHtml(cur,err)}
  const same=v.dataset.cur===cur;
  v.innerHTML=`<div class="view"${same?' style="animation:none"':""}>${html}</div>`;v.dataset.cur=cur;
  for(const p of["c","l"]){const el=$("#"+p+"-in");if(el&&ins[p])el.value=ins[p];if(el)autosize(el)}
@@ -4757,6 +4768,7 @@ document.addEventListener("click",ev=>{
   case"lretry":lchRun();break;
   case"newbuild":if(S.draft){location.hash="#live";break}S.build=newBuild();location.hash="#nouvelle";render();break;
   case"ririnfo":S.rirInfo=!S.rirInfo;render();break;
+  case"verretry":analyze&&bump&&bump();render();break;
   case"rir":{const t=S.draft.exercises[i].sets[j];const v=+el.dataset.v;t.rir=t.rir!==""&&t.rir!=null&&num(t.rir)===v?"":v;putDoc("draft");render();break}
   case"restadj":{const e=S.draft.exercises[i];e.rest=Math.max(15,Math.min(600,(num(e.rest)||restDef())+num(el.dataset.v)));putDoc("draft");render();break}
   case"togwarm":{const t=R.exercises[i].sets[j];t.warm=!t.warm;if(t.warm)t.rir="";if(r==="live")putDoc("draft");render();break}
