@@ -1591,8 +1591,8 @@ button.sr:disabled{cursor:default;opacity:.55}
 .dfcd small{font-size:12px;color:var(--ink2);margin-bottom:8px}
 .dfcd.av,.dfcd.ok{background:linear-gradient(160deg,#18181b,#0c0c0d 62%);border-color:rgba(255,255,255,.1)}.dfcd.av .dfic svg{stroke:#55555c}.dfcd.av .dfrar{color:var(--ink3)}
 .dfcd.ok .dftg{color:var(--up)}
-.k2deck{gap:10px;scroll-padding:0 20px}
-.k2c{flex:0 0 156px;scroll-snap-align:start;height:236px;position:relative;overflow:hidden;border-radius:14px;isolation:isolate;background:#1a1a1d;color:#fff;padding:12px;box-sizing:border-box}
+.k2deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.k2c{min-width:0;height:232px;position:relative;overflow:hidden;border-radius:14px;isolation:isolate;background:#1a1a1d;color:#fff;padding:12px;box-sizing:border-box}
 .k2c:before{content:"";position:absolute;inset:0;background:#050505;clip-path:polygon(0 56%,100% 40%,100% 100%,0 100%);z-index:-1}
 .k2c.got{background:var(--cc)}
 .k2t{font:800 9px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;background:#000;display:inline-block;padding:4px 6px}
@@ -3777,7 +3777,7 @@ const dfPg=x=>x.u==="kg"?nf(x.p/1000,1)+" sur "+nf(x.g/1000,1)+" t":x.p+" sur "+
 function dfRow(x){if(x.s==="rdy")return`<button class="dfq rdy" data-act="dfclaim" data-v="${x.id}" aria-label="Récupérer ${x.xp} points : ${esc(x.n)}"><span class="dfrdyr">${dfIc("check")}</span><b><span class="dfon dfgo"><i></i>Objectif atteint</span>${esc(x.n)}<small>${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfclm">Récupérer<em>+${x.xp}</em></span></button>`;
  return`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${x.s==="on"?`<span class="dfon"><i></i>En cours</span>`:""}${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"Lancé":"Disponible"} · ${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfpts">+${x.xp}</span></button>`}
 /* Collection : cartes « Campagne sportive » (rouge, noir, blanc) */
-const K2C={reg:["Régularité","Tiens le rythme","#e5202e"],prf:["Performance","Plus fort qu'hier","#ff3b1f"],mus:["Musculaire","Tout le corps","#c4122f"],exp:["Expert","Sans limite","#a50c18"]};
+const K2C={reg:["Régularité","Tiens le rythme","#1a9fb8"],prf:["Performance","Plus fort qu'hier","#2f86f5"],mus:["Musculaire","Tout le corps","#1c6fd6"],exp:["Expert","Sans limite","#4057e0"]};
 function dfK2(b){const c=K2C[b[3]]||K2C.reg,got=b[2],n=Math.min(b[5],10),f=Math.floor(b[4]/b[5]*n),pc=Math.round(b[4]/b[5]*100);
  const fm=v=>v>=1000?(v/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})+" k":String(v);
  return`<div class="k2c${got?" got":""}" style="--cc:${c[2]}" role="img" aria-label="${esc(b[0])} : ${got?"obtenu":"à débloquer, "+pc+" %"}"><span class="k2t">${c[0]}</span><span class="k2s">${c[1]}</span><span class="k2m">${dfIc(b[1])}</span>
@@ -3909,7 +3909,7 @@ function vComp(){
   ${rdy.length?`<h2 class="dflab dfgol">À récupérer · +${rdy.reduce((a,x)=>a+x.xp,0)} pts</h2><div class="dfqs dfrdyl">${rdy.map(x=>dfRow(x)).join("")}</div>`:""}
   <h2 class="dflab">${pri.length?"À finir en priorité":"À lancer"}</h2><div class="dfpl">${(pri.length?pri.slice(0,3):av.slice(0,3)).map(x=>`<button class="dfpr" data-act="dfopen" data-v="${x.id}">${dfRing(x.g?x.p/x.g:0,36,4,false)}<b>${esc(x.n)}</b><span class="dfpts">+${x.xp}</span></button>`).join("")||`<p class="dfsm">Tous les défis de la période sont réussis.</p>`}</div>
   <h2 class="dflab">Derniers points de ligue</h2>${GL.length?`<div class="dfgl">${GL.slice(0,4).map(x=>`<div class="dfg"><span>${esc(x.n)}</span><small>${fdate(x.d,{day:"numeric",month:"short"})}</small><b>+${num(x.xp)}</b></div>`).join("")}</div>`:`<p class="dfsm">Termine ton premier défi pour gagner tes premiers points de ligue.</p>`}
-  <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="dfdeck k2deck">${C.B.map((b,i)=>[b,i]).sort((a,c)=>(c[0][2]-a[0][2])||(c[0][4]/c[0][5]-a[0][4]/a[0][5])||(a[1]-c[1])).map(([b])=>dfK2(b)).join("")}</div>`}
+  <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="k2deck">${C.B.map((b,i)=>[b,i]).sort((a,c)=>(c[0][2]-a[0][2])||(c[0][4]/c[0][5]-a[0][4]/a[0][5])||(a[1]-c[1])).map(([b])=>dfK2(b)).join("")}</div>`}
  else if(tab===1){const F={per:(S.dfF||{}).per||"Tout",d:"Tout",c:"Tout"},L=C.L.filter(x=>(F.per==="Tout"||x.per===F.per)&&(F.d==="Tout"||x.d===F.d)&&(F.c==="Tout"||x.c===F.c));
   const on=(k,v)=>F[k]===v,b=(k,v,inner)=>`<button data-act="dfflt" data-k="${k}" data-v="${v}" aria-pressed="${on(k,v)}">${inner}</button>`;
   const DL={Facile:1,"Intermédiaire":2,Expert:3},CI={"Régularité":"flame",Performance:"bolt",Progression:"shield","Variété":"star"},nF=["per","d","c"].filter(k=>F[k]!=="Tout").length;
