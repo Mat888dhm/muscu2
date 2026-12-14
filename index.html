@@ -1753,6 +1753,7 @@ body{font-family:var(--f);font-variation-settings:"wdth" 100;font-feature-settin
 .seg.ul{display:flex;width:100%;max-width:none;background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--line);overflow:visible}
 .seg.ul button{flex:1;height:auto;min-height:46px;padding:12px 0;border-radius:0;background:none;color:var(--ink3);font-size:14px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;box-shadow:none}
 .seg.ul button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--acc)}
+.ddone .ddnext{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:var(--ink2);font-size:14px}.ddone .ddnext b{color:#fff;font-weight:600}
 .verr{padding:18px}.verr p{margin:0 0 8px}.verrd{font:12px/1.4 ui-monospace,monospace;color:var(--ink3);word-break:break-word}.verr .dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
@@ -3185,8 +3186,9 @@ function dashToday(A,nd){
  if(S.draft){const d=S.draft,done=d.exercises.reduce((a,e)=>a+e.sets.filter(t=>t.done&&!t.warm).length,0),tot=d.exercises.reduce((a,e)=>a+e.sets.filter(t=>!t.warm).length,0);
   return`<section class="dtoday ed on">${edk("Séance en cours")}${edBig(d.name)}<p class="eddeck"><b>${done} série${done>1?"s":""} validée${done>1?"s":""} sur ${tot}.</b> ${dpl(d.exercises.length,"exercice")}.</p>${edSwipe(`data-act="startday"`,"Glisse pour reprendre")}</section>`}
 
- /* séance déjà faite aujourd'hui : pas de carte, la prochaine séance apparaît le lendemain (Mat) */
- if(A.ss.some(x=>x.date===today()))return"";
+ /* séance déjà faite aujourd'hui : carte « Séance faite » + prochaine séance prévue (Mat, 14 déc) */
+ {const T0=A.ss.filter(x=>x.date===today());if(T0.length){const nm=T0[T0.length-1].name||"Ta séance";
+  return`<section class="dtoday ed on ddone">${edk("Aujourd'hui")}${edBig("Séance faite")}<p class="eddeck"><b>« ${esc(nm)} » est enregistrée.</b> Bien joué, récupère bien.</p>${nd?`<p class="ddnext">Prochaine séance · <b>${esc(nd.d.name)}</b></p>`:""}</section>`}}
  if(!nd){const first=!A.ss.length;
   return`<section class="dtoday ed on edempty">${edk("Aujourd'hui")}<h2 class="dname edmid">${!progs().length&&genProgram().days.length?"Ton programme est prêt":first?"Lance ta première séance":"Aucun programme actif"}</h2><p class="eddeck">${!progs().length&&genProgram().days.length?"Proposé d'après ton profil (fréquence, durée, matériel). Tu pourras tout modifier.":first?"Compose une séance en choisissant tes muscles : l'appli propose les exercices et les réglages adaptés à ton objectif.":"Crée un programme pour retrouver ici ta prochaine séance, prête à démarrer."}</p>${progs().length?"":genProgCard()}<div class="dbtns">${progs().length?"":`<button class="btn pri lg" data-act="genprog">Utiliser ce programme</button>`}<button class="btn ${progs().length?"pri lg":"ghost"}" data-act="newbuild">Nouvelle séance</button></div></section>`}
  if((S.profile.rest||{})[today()])return`<section class="dtoday ed on drest">${edk("Aujourd'hui")}${edBig("Jour de repos")}<p class="eddeck"><b>Récupère bien.</b> « ${esc(nd.d.name)} » t'attend à ta prochaine séance.</p><button class="edrest" data-act="restundo">Finalement je m'entraîne</button></section>`;
