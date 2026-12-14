@@ -3,7 +3,7 @@
      copie en cache utilisée si le réseau ne répond pas (salle sans réseau).
    - Polices Google : copie en cache réutilisée, mise à jour en arrière-plan.
    Pour forcer un nettoyage complet du cache, change VERSION. */
-const VERSION = "tensa-1797251572-e644";
+const VERSION = "tensa-1797261208-fab7";
 const CORE = ["./", "./index.html", "./manifest.json", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 const NET_TIMEOUT = 4000;
 

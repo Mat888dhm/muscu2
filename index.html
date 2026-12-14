@@ -1194,6 +1194,14 @@ html:has(.lvdone),:root:has(.lvdone) body{background:var(--bg)!important}:root:h
 .lv1 .pill.warm:not(.done):not(.cur){background:transparent;box-shadow:inset 0 0 0 1px var(--s3)}
 .lv1 .lvprev{padding:10px 12px}
 .lv1 .rirp .label{margin-bottom:6px}
+.rirl{display:flex;align-items:center;gap:2px}
+.rirq{all:unset;box-sizing:border-box;cursor:pointer;width:28px;height:28px;margin:-8px 0 -8px 0;display:grid;place-items:center;border-radius:50%;font:700 17px/1 var(--f);color:var(--acc);letter-spacing:0;text-transform:none}
+.rirq[aria-expanded=true]{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.rirq:focus-visible,.rirc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rirx{position:relative;margin:0 0 8px;padding:12px 14px 12px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent);font-size:13px;line-height:1.5;color:var(--ink2);animation:rirx .2s ease both!important}
+.rirx p+p{margin-top:6px}.rirx b{color:var(--ink);font-weight:600}
+.rirc{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--acc)}
+@keyframes rirx{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .lv1 .rirb button{height:44px;font-size:16px}
 .lv1 .lvfoot{gap:10px}
 .lv1 .lvval{font:700 19px/1 var(--fd,var(--f))!important;text-transform:uppercase;letter-spacing:.04em}
@@ -1237,8 +1245,15 @@ html:has(.lvdone),:root:has(.lvdone) body{background:var(--bg)!important}:root:h
 .rsbr>div{position:relative;text-align:center}
 .rsbr b{display:block;font:700 clamp(72px,24vw,104px)/.9 var(--fd,var(--f))}
 .rsbr span{font-size:12px;color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
-.rscue{text-align:center;margin:26px 0 auto;font-size:16px}
-.rscue b{font-weight:600}.rscue small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}
+.rscue{text-align:center;margin:22px 0 auto;font-size:16px}
+.rsnx{display:block;margin:0 auto;max-width:340px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(43,123,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rsnk{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6fa3ff}
+.rsnn{display:block;font:700 24px/1.08 var(--fd,var(--f));margin-top:6px;letter-spacing:-.02em}
+.rsnd{display:flex;justify-content:center;gap:18px;margin-top:10px;flex-wrap:wrap}
+.rsnd i{font-style:normal;font-size:14px;color:var(--ink2)}.rsnd i b{font:700 22px/1 var(--fd,var(--f));color:var(--ink);font-variant-numeric:tabular-nums}.rsnd i small{font-size:13px;color:var(--ink2)}
+.rsnw{display:block;margin-top:8px;font-size:13px;color:var(--ink2)}
+.rsnt{display:block;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--ink2);line-height:1.4}.rsnt b{color:var(--ink);font-weight:600}
+@media(max-height:700px){.rsbr{width:min(56vw,220px)}.rscue{margin-top:12px}.rsnx{padding:12px 14px}.rsnn{font-size:20px}}
 .rsctl{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .rsctl button{all:unset;box-sizing:border-box;cursor:pointer;width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ink2);background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .rsctl button b{font:700 20px/1 var(--fd,var(--f));color:var(--ink)}
@@ -3534,8 +3549,8 @@ function vLive(){
   <div class="pills">${e.sets.map((t,j)=>`<button class="pill ${t.done?"done":""} ${t.warm?"warm":""} ${j===k?"cur":""} ${t.done&&j===S.lastDone?"pop":""}" data-act="togset" data-r="live" data-i="${ci}" data-j="${j}" aria-label="${t.warm?"Échauffement":"Série"} ${j+1}${t.done?" faite":""}">${t.done?`<b>${num(t.kg)?nf(t.kg,2):"PDC"}×${num(t.reps)}</b><small>✓${t.rir!==""&&t.rir!=null?" R"+num(t.rir):""}</small>`:t.warm?`Éch. ${e.sets.slice(0,j+1).filter(x=>x.warm).length}`:`Série ${e.sets.slice(0,j+1).filter(x=>!x.warm).length}`}</button>`).join("")}</div>
   ${(()=>{const P=prevPerf(e.name,d.id);if(!P)return`<div class="lvprev none"><span class="label">Séance précédente</span><span>Première fois pour cet exercice</span></div>`;const arr=isW?P.warm:P.work,t=arr[idx-1],dl=fdate(P.date,{day:"numeric",month:"short"});
    return`<div class="lvprev"><span class="label">Séance précédente · ${dl}</span><span class="lvpv">${t?`${isW?"Échauffement":"Série"} ${idx} : <b class="num">${setTxt(t)}</b>`:`${isW?"Pas d'échauffement":"Pas de série"} ${idx} la dernière fois`}</span>${P.work.length?`<span class="lvpall">${P.work.map((x,j)=>`<i class="${!isW&&j===idx-1?"on":""}">${num(x.kg)?nf(x.kg,2)+" kg":"PDC"} × ${num(x.reps)}</i>`).join("")}</span>`:""}</div>`})()}
-  ${isW?`<p class="note">Série d'échauffement : non comptée dans le volume de travail.</p>`:`<div class="rirp"><span class="label">Reps en réserve (RIR)</span><div class="rirb">${[0,1,2,3,4].map(v=>`<button data-act="rir" data-i="${ci}" data-j="${k}" data-v="${v}" class="${rk===v?"on":""}" aria-pressed="${rk===v}">${v}${v===4?"+":""}<small>RPE ${v===4?"≤6":10-v}</small></button>`).join("")}</div></div>`}`:`<p class="lvtg">Toutes les séries de cet exercice sont faites.</p><div class="pills">${e.sets.map((t,j)=>`<button class="pill ${t.done?"done":""} ${t.warm?"warm":""} ${j===k?"cur":""} ${t.done&&j===S.lastDone?"pop":""}" data-act="togset" data-r="live" data-i="${ci}" data-j="${j}" aria-label="${t.warm?"Échauffement":"Série"} ${j+1}${t.done?" faite":""}">${t.done?`<b>${num(t.kg)?nf(t.kg,2):"PDC"}×${num(t.reps)}</b><small>✓${t.rir!==""&&t.rir!=null?" R"+num(t.rir):""}</small>`:t.warm?`Éch. ${e.sets.slice(0,j+1).filter(x=>x.warm).length}`:`Série ${e.sets.slice(0,j+1).filter(x=>!x.warm).length}`}</button>`).join("")}</div>`}
-  ${e.sugg&&s?`<p class="note lvsugg">${esc(e.sugg)}</p>`:""}
+  ${isW?`<p class="note">Série d'échauffement : non comptée dans le volume de travail.</p>`:`<div class="rirp"><span class="label rirl">Reps en réserve (RIR)<button class="rirq" data-act="ririnfo" aria-expanded="${!!S.rirInfo}" aria-controls="rirx" aria-label="${S.rirInfo?"Masquer l'explication":"Afficher l'explication du RIR"}">*</button></span>${S.rirInfo?`<div class="rirx" id="rirx"><p>Le RIR, c'est le nombre de répétitions que tu aurais encore pu faire. 0 = tu ne pouvais plus en faire une seule, 2 = il t'en restait 2. Le RPE est la même échelle notée sur 10.</p>${e.sugg?`<p><b>Charge proposée :</b> ${esc(e.sugg)}</p>`:""}<button class="rirc" data-act="ririnfo" aria-label="Fermer l'explication">Fermer</button></div>`:""}<div class="rirb">${[0,1,2,3,4].map(v=>`<button data-act="rir" data-i="${ci}" data-j="${k}" data-v="${v}" class="${rk===v?"on":""}" aria-pressed="${rk===v}">${v}${v===4?"+":""}<small>RPE ${v===4?"≤6":10-v}</small></button>`).join("")}</div></div>`}`:`<p class="lvtg">Toutes les séries de cet exercice sont faites.</p><div class="pills">${e.sets.map((t,j)=>`<button class="pill ${t.done?"done":""} ${t.warm?"warm":""} ${j===k?"cur":""} ${t.done&&j===S.lastDone?"pop":""}" data-act="togset" data-r="live" data-i="${ci}" data-j="${j}" aria-label="${t.warm?"Échauffement":"Série"} ${j+1}${t.done?" faite":""}">${t.done?`<b>${num(t.kg)?nf(t.kg,2):"PDC"}×${num(t.reps)}</b><small>✓${t.rir!==""&&t.rir!=null?" R"+num(t.rir):""}</small>`:t.warm?`Éch. ${e.sets.slice(0,j+1).filter(x=>x.warm).length}`:`Série ${e.sets.slice(0,j+1).filter(x=>!x.warm).length}`}</button>`).join("")}</div>`}
+  ${e.sugg&&s&&isW?`<p class="note lvsugg">${esc(e.sugg)}</p>`:""}
   </section>`;
   foot=s?`<div class="lvrest"><span>Repos ensuite</span><span class="tools nw"><button class="btn sm icon" data-act="restadj" data-i="${ci}" data-v="-15" aria-label="Repos moins 15 secondes">−</button><b class="num">${fmtT(isW?Math.min(60,rest):rest)}</b><button class="btn sm icon" data-act="restadj" data-i="${ci}" data-v="15" aria-label="Repos plus 15 secondes">+</button></span></div><div class="lvbtns">${(()=>{const lab=`Valider ${isW?"l'échauffement":"la série"} ${idx}`,f=S.okF&&Date.now()-S.okF.t<800;return`<button class="btn pri lg lvval${f?" ok":""}" data-act="validate" data-i="${ci}" data-j="${k}" data-lab="${lab}">${f?TCK+esc(S.okF.txt):lab}</button>`})()}</div>`
    :`<div class="lvbtns"><button class="btn lg" data-act="addset" data-r="live" data-i="${ci}">+ Une série</button>${ci<d.exercises.length-1?`<button class="btn pri lg lvval" data-act="curex" data-v="${ci+1}">Exercice suivant</button>`:`<button class="btn pri lg lvval" data-act="finish">Terminer la séance</button>`}</div>`;
@@ -4692,6 +4707,7 @@ document.addEventListener("click",ev=>{
   case"obdone":obDone();break;
   case"lretry":lchRun();break;
   case"newbuild":if(S.draft){location.hash="#live";break}S.build=newBuild();location.hash="#nouvelle";render();break;
+  case"ririnfo":S.rirInfo=!S.rirInfo;render();break;
   case"rir":{const t=S.draft.exercises[i].sets[j];const v=+el.dataset.v;t.rir=t.rir!==""&&t.rir!=null&&num(t.rir)===v?"":v;putDoc("draft");render();break}
   case"restadj":{const e=S.draft.exercises[i];e.rest=Math.max(15,Math.min(600,(num(e.rest)||restDef())+num(el.dataset.v)));putDoc("draft");render();break}
   case"togwarm":{const t=R.exercises[i].sets[j];t.warm=!t.warm;if(t.warm)t.rir="";if(r==="live")putDoc("draft");render();break}
@@ -4728,7 +4744,7 @@ document.addEventListener("click",ev=>{
   case"askl":ask(el.dataset.q,"l");break;
   case"stepv":{const e=S.draft.exercises[S.draft.cur||0];const k=e.sets.findIndex(s=>!s.done);if(k<0)break;const f=el.dataset.k;let v=num(e.sets[k][f])+num(el.dataset.v);if(v<0)v=0;e.sets[k][f]=f==="reps"?Math.round(v):Math.round(v*100)/100;saveDraft();const inp=$(f==="kg"?"#lkg":"#lreps");if(inp)inp.value=e.sets[k][f];break}
   case"validate":{const e=S.draft.exercises[i],s=e.sets[j];if(!(num(s.reps)>0)){toast("Indique le nombre de répétitions");break}s.done=true;okFlash(s.warm?"Échauffement validé":"Série "+e.sets.slice(0,j+1).filter(x=>!x.warm).length+" validée");S.lastDone=j;S.draft.lastAt=Date.now();
-   if(!s.warm)for(let k=j+1;k<e.sets.length;k++)if(!e.sets[k].done&&!e.sets[k].warm&&(e.sets[k].kg===""||e.sets[k].kg==null))e.sets[k].kg=s.kg;
+   carryKg(e,j);
    putDoc("draft");const fin=e.sets.every(t=>t.done);
    const D=S.draft,[ca,cb]=ssChain(D,i),todo=k=>D.exercises[k]?.sets.some(t=>!t.done&&!t.warm);
    if(ca!==cb&&!s.warm){
@@ -4742,7 +4758,7 @@ document.addEventListener("click",ev=>{
    if(cfg("autoRest"))startTimer(s.warm?Math.min(60,num(e.rest)||restDef()):(num(e.rest)||restDef()),fin?`${e.name} terminé · repos`:`${e.name} · série ${j+1} validée`);
    if(fin){const nx=S.draft.exercises.findIndex((x,k)=>k>S.draft.cur&&x.sets.some(t=>!t.done));if(nx>=0)S.draft.cur=nx}
    render();setTimeout(()=>{S.lastDone=null},400);break}
-  case"togset":{const s=R.exercises[i].sets[j];s.done=!s.done;if(r==="live"&&s.done)S.draft.lastAt=Date.now();if(r==="live")putDoc("draft");render();break}
+  case"togset":{const s=R.exercises[i].sets[j];s.done=!s.done;if(r==="live"&&s.done){S.draft.lastAt=Date.now();carryKg(R.exercises[i],j)}if(r==="live")putDoc("draft");render();break}
   case"addset":{const s=R.exercises[i].sets;const l=s[s.length-1]||{};s.push({reps:l.reps||"",kg:l.kg??"",done:r!=="live"});if(r==="live")putDoc("draft");render();break}
   case"delset":R.exercises[i].sets.splice(j,1);if(r==="live")putDoc("draft");render();break;
   case"delex":R.exercises.splice(i,1);if(r==="live"){S.draft.cur=Math.min(S.draft.cur||0,Math.max(0,R.exercises.length-1));S.liveEdit=null;putDoc("draft")}render();break;
@@ -5047,15 +5063,29 @@ const T={end:0,total:0,iv:null,beeped:false,paused:false,left:0,min:false,cue:""
 function ensureAudio(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==="suspended")AC.resume()}catch(e){}}
 function beep(){try{if(cfg("vibrate"))navigator.vibrate?.([220,120,220])}catch(e){}try{if(!AC||!cfg("sound"))return;[0,.22,.44].forEach((d,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.0001,AC.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d+.18);o.connect(g).connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.2)})}catch(e){}try{navigator.vibrate?.([180,90,180])}catch(e){}}
 const fmtT=s=>Math.floor(s/60)+":"+pad(Math.max(0,Math.round(s%60)));
+/* charge proposée = dernière charge réellement enregistrée (série de travail validée) pour cet exercice dans la séance en cours :
+   recopiée sur toutes les séries de travail encore à faire, quelle que soit la charge programmée au départ */
+function carryKg(e,j){const s=e?.sets?.[j];if(!s||!s.done||s.warm||s.kg===""||s.kg==null)return;for(let k=0;k<e.sets.length;k++){const t=e.sets[k];if(k!==j&&!t.done&&!t.warm)t.kg=s.kg}}
 function startTimer(sec,label){T.end=Date.now()+sec*1000;T.total=sec;T.beeped=false;T.min=false;T.paused=false;$("#rslab").textContent=label;$("#tlab").textContent=label;$("#timer").classList.add("on");$("#timer").classList.remove("done");clearInterval(T.iv);T.iv=setInterval(tick,250);tick()}
 function tick(){const l=T.paused?T.left:(T.end-Date.now())/1000;$("#tval").textContent=l>0?fmtT(Math.ceil(l)):"Go";$("#rsval").textContent=l>0?fmtT(Math.ceil(l)):"Go";const st=T.paused?"en pause":l>0?"inspire · expire":"c'est reparti";if($("#rsst").textContent!==st)$("#rsst").textContent=st;const c=rsCue();if(c!==T.cue){T.cue=c;$("#rscue").innerHTML=c}rsSync();$("#tbar").style.width=Math.max(0,Math.min(100,l/T.total*100))+"%";if(l<=0&&!T.beeped){T.beeped=true;$("#timer").classList.add("done");$("#tlab").textContent="Repos terminé : série suivante";beep();setTimeout(()=>{if(T.beeped&&!T.min){T.min=true;rsSync()}},2600);setTimeout(()=>{if(T.beeped&&Date.now()-T.end>9000)stopTimer()},10000)}}
 function stopTimer(){clearInterval(T.iv);T.paused=false;$("#timer").classList.remove("on","done");rsSync()}
 function timerPause(){if(!$("#timer").classList.contains("on")||T.beeped||T.paused)return;T.left=Math.max(0,(T.end-Date.now())/1000);T.paused=true;clearInterval(T.iv);tick()}
 function timerResume(){if(!T.paused)return;T.paused=false;T.end=Date.now()+T.left*1000;clearInterval(T.iv);T.iv=setInterval(tick,250);tick()}
-function rsCue(){const d=S.draft;if(!d)return"";const e=d.exercises[d.cur||0];if(!e)return"";const k=e.sets.findIndex(s=>!s.done);
- if(k<0){const nx=d.exercises.findIndex((x,i)=>i!==(d.cur||0)&&x.sets.some(s=>!s.done));return nx>=0?`<b>Exercice suivant</b><small>${esc(d.exercises[nx].name||"")}</small>`:`<b>Dernière série faite</b><small>Tu peux terminer la séance</small>`}
- const s=e.sets[k],isW=!!s.warm,idx=e.sets.slice(0,k+1).filter(t=>!!t.warm===isW).length,nt=e.sets.filter(t=>!!t.warm===isW).length,kg=num(s.kg),rg=!isW&&e.lo&&e.hi&&num(e.lo)!==num(e.hi)?num(e.lo)+"–"+num(e.hi):num(s.reps)||"";
- return`<b>${isW?"Échauffement":"Série"} ${idx} sur ${nt} dans un instant</b><small>${kg?nf(kg,2)+" kg":"Poids du corps"}${rg?" × "+rg:""}${!isW&&idx===nt?" · la dernière de l'exercice":""}</small>`}
+function rsSum(x){const W=x.sets.filter(t=>!t.warm),w=x.sets.length-W.length;if(!W.length)return{n:0,w,rn:"",ru:"",kg:""};
+ const rs=W.map(t=>num(t.reps)),ks=W.map(t=>num(t.kg)),same=a=>a.every(v=>v===a[0]);
+ const rn=x.lo&&x.hi&&num(x.lo)!==num(x.hi)?num(x.lo)+"–"+num(x.hi):same(rs)?(rs[0]?String(rs[0]):""):rs.join("/");
+ const ru=rn?(rn==="1"?"répétition":"répétitions"):"";
+ const kg=same(ks)?(ks[0]?nf(ks[0],2)+" kg":"Poids du corps"):ks.map(v=>v?nf(v,2):"PDC").join(" → ")+" kg";
+ return{n:W.length,w,rn,ru,kg}}
+function rsCue(){const d=S.draft;if(!d)return"";const ci=d.cur||0,e=d.exercises[ci];if(!e)return"";const k=e.sets.findIndex(s=>!s.done);
+ const nxt=from=>d.exercises.findIndex((x,i)=>i>from&&x.sets.some(s=>!s.done)),card=(lab,x,extra)=>{const m=rsSum(x);return`<span class="rsnx"><span class="rsnk">${lab}</span><b class="rsnn">${esc(x.name||"Exercice")}</b>${m.n?`<span class="rsnd"><i><b>${m.n} × ${esc(m.rn||"?")}</b> <small>${m.ru}</small></i><i><b>${esc(m.kg)}</b></i></span>`:""}${m.w?`<span class="rsnw">${m.w} échauffement${m.w>1?"s":""} d'abord</span>`:""}${extra||""}</span>`};
+ if(k<0){const nx=nxt(-1);return nx>=0?card("Prochain exercice",d.exercises[nx]):`<span class="rsnx"><span class="rsnk">Séance</span><b class="rsnn">Dernière série faite</b><span class="rsnw">Tu peux terminer la séance</span></span>`}
+ const s=e.sets[k];
+ /* aucune série faite sur l'exercice courant : c'est un nouvel exercice qui commence */
+ if(!e.sets.some(t=>t.done))return card("Prochain exercice",e);
+ const isW=!!s.warm,idx=e.sets.slice(0,k+1).filter(t=>!!t.warm===isW).length,nt=e.sets.filter(t=>!!t.warm===isW).length,kg=num(s.kg),rg=!isW&&e.lo&&e.hi&&num(e.lo)!==num(e.hi)?num(e.lo)+"–"+num(e.hi):num(s.reps)||"";
+ const nx=nxt(ci),then=nx>=0?(()=>{const m=rsSum(d.exercises[nx]);return`<span class="rsnt">Ensuite · <b>${esc(d.exercises[nx].name||"")}</b>${m.n?" · "+m.n+" × "+esc(m.rn||"?")+" · "+esc(m.kg):""}</span>`})():"";
+ return`<span class="rsnx"><span class="rsnk">${isW?"Échauffement":"Série"} ${idx} sur ${nt}${!isW&&idx===nt?" · la dernière":""}</span><b class="rsnn">${esc(e.name||"Exercice")}</b><span class="rsnd"><i><b>${kg?nf(kg,2)+" kg":"Poids du corps"}</b></i>${rg?`<i><b>${rg}</b> <small>rép.</small></i>`:""}</span>${then}</span>`}
 function rsSync(){const tm=$("#timer"),on=!!(tm&&tm.classList.contains("on"))&&!T.min&&route()==="live"&&!!S.draft&&!S.lvCoach;const R=document.documentElement;if(R.classList.contains("rston")!==on){R.classList.toggle("rston",on);$("#rstage")?.setAttribute("aria-hidden",String(!on))}
  const pz=$("#rspz");if(pz){const p=!!S.draft?.pausedAt;if(pz.dataset.p!==String(p)){pz.dataset.p=String(p);pz.innerHTML=(p?LVI.play:LVI.pause)+(p?"Reprendre":"Pause")}}}
 
