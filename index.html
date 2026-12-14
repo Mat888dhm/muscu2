@@ -3503,8 +3503,8 @@ function swSet(w,x,max){w.style.setProperty("--x",x+"px");w.style.setProperty("-
 function swBack(w){w.classList.add("back");swSet(w,0,1);setTimeout(()=>w.classList.remove("back"),400)}
 document.addEventListener("pointerdown",e=>{const sh=e.target.classList?.contains("swh");const k=sh?e.target.closest(".swipe")?.querySelector(".swk"):e.target.closest?.(".swk");if(!k)return;const w=k.closest(".swipe");if(w.classList.contains("done"))return;
  SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth),sh};w.classList.remove("back");if(!sh){try{k.setPointerCapture(e.pointerId)}catch(_){}}});
-/* iPhone : on « réarme » l'interrupteur natif à chaque palier (6 sur le trajet) ; le doigt le refait basculer, l'iPhone refait un tic */
-function swRearm(x){if(!SWP?.sh)return;const st=Math.floor(x/SWP.max*6);if(st>(SWP.st||0)){SWP.st=st;const sw=SWP.w.querySelector(".swh");if(sw)sw.checked=!sw.checked}}
+/* iPhone : on « réarme » l'interrupteur natif à chaque palier (14 sur le trajet, environ tous les 20 px) ; le doigt le refait basculer, l'iPhone refait un tic */
+function swRearm(x){if(!SWP?.sh)return;const st=Math.floor(x/SWP.max*14);if(st>(SWP.st||0)){SWP.st=st;const sw=SWP.w.querySelector(".swh");if(sw)sw.checked=!sw.checked}}
 document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max);swRearm(x);if(SWP.t==="touch"||SWP.t==="pen"){if(x>2)hvStart();hvMove(x/SWP.max)}});
 function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;const sw=w.querySelector(".swh");if(sw)setTimeout(()=>{sw.checked=false},60);k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
  if(x>=max*.85){swSet(w,max,max);w.classList.add("done");if(t==="touch"||t==="pen"){if(!HV.on)haptic();else if(HV.ios)haptic()}setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
