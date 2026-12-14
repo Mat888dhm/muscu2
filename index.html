@@ -3946,7 +3946,7 @@ function render(){
  $("#bnav").innerHTML=TABS.map(t=>`<a href="#${t[0]}" style="--c:${TABC[t[0]]}"${t[0]===tab?' aria-current="page"':""}>${svg(t[3],22)}<span>${t[2]}</span></a>`).join("");
  const lp="";
  $("#livepill").innerHTML=lp;$("#mlive").innerHTML=lp;
- dashBg();
+ try{rsSync()}catch(e){}dashBg();
  const v=$("#view");
  if(S.mode==="loading"){v.innerHTML=`<p class="meta">Chargement de tes entraînements…</p>`;return}
  if(S.mode==="wait"){v.innerHTML=`<div class="view"><div class="top"><div><h1 class="h1">Connexion à ton compte</h1><p class="meta">Impossible de joindre ton compte pour l'instant. Tes données y sont en sécurité : rien n'a été perdu.</p></div></div><section class="card waitc"><p>${syncing?"Connexion en cours…":"Nouvelle tentative automatique dans quelques secondes. Vérifie ta connexion internet, ou ouvre l'appli depuis claude.ai en étant connecté."}</p><div class="dbtns"><button class="btn pri" data-act="syncnow"${syncing?" disabled":""}>Réessayer maintenant</button></div></section></div>`;v.dataset.cur="wait";return}
