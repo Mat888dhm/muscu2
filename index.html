@@ -792,6 +792,54 @@ html:has(.pcw),:root:has(.pcw) body{background:var(--bg)!important}:root:has(.pc
 .dash.ed .dtoday.on{background:none!important}
 .dash.ed .dweek .dreg{border:0;padding:0}
 .dash.ed .dtoday+.dweek{border-top:0!important;margin-top:20px!important}
+/* ===== Accueil « campagne » (Mat, 14 déc) : haut = direction 10, semaine et objectif = direction 2, coach = direction 10 ===== */
+.cp .cph{position:relative}
+.cp .cph .top{background:var(--acc);color:#0b0b0c;margin:0;padding:18px 18px 0;border-radius:20px 20px 0 0}
+.cp .cph .eddl{border:0;padding-top:0}.cp .cph .edhi{color:#0b0b0c}.cp .cph .eddl p{color:rgba(0,0,0,.66)}.cp .cph .edwm{color:#0b0b0c}
+.dash.ed.cp .cph .dtoday{padding:0!important;margin:0!important;border-left:0!important}
+.dash.ed.cp .dweek,.dash.ed.cp .dgoal{border-left:0!important;padding-left:0!important}
+.cp .cph .edrest{width:auto}
+.cp .cph .top{margin-bottom:0!important;border:0!important;box-shadow:none!important}.cp .cpo{margin-top:-1px!important}
+.cp .cph .dtoday::before,.cp .cph .dtoday::after{display:none!important}
+.cp .cpo{background:var(--acc);color:#0b0b0c;padding:16px 18px 70px;clip-path:polygon(0 0,100% 0,100% calc(100% - 52px),0 100%);margin:0}
+.cp .cpo .edk{display:inline-block;background:#000;color:#fff;font:800 10px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;padding:6px 8px;margin:4px 0 0}
+.dash.ed.cp .cpo .edbig,.dash.ed.cp .cpo .edmid{font:italic 900 min(var(--fs,80px),19vw)/.84 var(--f);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.04em;color:#0b0b0c;margin:14px 0 0;transform:skewY(-5deg);transform-origin:left;overflow-wrap:anywhere}
+.dash.ed.cp .cpo .edmid{font-size:44px}
+.cp .cph .dtoday>:not(.cpo){margin-left:2px;margin-right:2px}
+.cpchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:-18px;position:relative}.cpchips span{font:600 12px var(--f);padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--ink)}
+.cpmeta{font:600 11px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:12px 0 0}
+.cp .cph .eddeck{margin-top:-14px;position:relative}
+.cp .cph .swipe{margin-top:16px}
+.cph3{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cph3 h2{font:italic 900 30px/.9 var(--f);font-variation-settings:"wdth" 64!important;text-transform:uppercase;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.cph3 b,.cph3 small{font:700 12px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;margin-bottom:2px}.cph3 b{color:var(--acc);font-size:14px}
+.cp .dweek>.edk,.cp .dweek .edarc,.cp .dweek .edlab{display:none!important}
+.cpseg{display:flex;gap:5px;margin-top:14px}.cpsg{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;font:700 11px var(--f);color:var(--ink3)}
+.cpsg i{display:block;width:100%;height:16px;background:rgba(255,255,255,.12);transform:skewX(-20deg)}.cpsg.on i{background:var(--acc)}.cpsg.on{color:var(--ink2)}.cpsg.td i{box-shadow:inset 0 0 0 2px #fff}.cpsg.td{color:#fff}.cpsg.on.td i{box-shadow:inset 0 0 0 2px #fff}
+.cpsub{font-size:13px;color:var(--ink2);margin:12px 0 0}.cpsub.dok{color:var(--up)}
+.cp .dweek .edavg{margin-top:4px}
+.cp .dgoal .dgb{background:#151518;padding:16px;margin-top:14px}
+.dash.ed.cp .dgoal .dval{margin-top:0;align-items:center}
+.dash.ed.cp .dgoal .dval b{background:var(--acc);color:#0b0b0c;font:italic 900 28px/1 var(--f)!important;font-variation-settings:"wdth" 64!important;letter-spacing:-.01em;padding:5px 9px}
+.cp .dgoal .meta{color:var(--ink2)}.cp .dgoal .dkeys{margin-top:0}
+.dash.ed.cp .dcoach.ed{background:#141416;border-radius:16px;border-left:3px solid #b57cff;padding:16px!important;margin-top:28px}
+.cp .dcoach.ed::before{display:none}
+.cp .dcoach .edsig{display:contents}
+.cp .dcoach .edsig span{order:-1;font:600 10px var(--f);letter-spacing:.14em;text-transform:uppercase;color:#b57cff;margin-bottom:8px}
+.cp .dcoach .edsig .dask{order:5;align-self:flex-start;margin-top:10px}
+.dash.ed.cp .dcoach .edq{font:700 17px/1.25 var(--f)!important;font-variation-settings:"wdth" 100!important;letter-spacing:0!important}
+.cp .dcoach .dtip{font-style:normal;font-size:13px;margin-top:6px}
+.dash.ed.cp .dg1>.dweek{margin-top:30px;border-top:0;padding-top:0}
+.dash.ed.cp .dg2{border-top:0;margin-top:28px}
+.dash.ed.cp .dg2>.dgoal{padding-top:0}
+@media(max-width:900px){
+ .cp .cph{margin:-22px -16px 0}
+ .cp .cph .top{border-radius:0;padding:22px 16px 0}
+ .cp .cpo{padding:16px 16px 70px}
+ .cp .cph .dtoday>:not(.cpo){margin-left:16px;margin-right:16px}
+ .dash.ed.cp .dg2{display:flex;flex-direction:column}
+}
+@media(min-width:901px){.cp .cph{max-width:720px}.cp .cpo{border-radius:0 0 20px 20px}.dash.ed.cp .dg1{grid-template-columns:minmax(0,1fr)}.dash.ed.cp .dg1>.dweek{max-width:720px}}
 
 .memw,.diagw{display:flex;flex-direction:column;gap:2px;padding:0 0 14px}.memi,.diagi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--s2)}
 .memi span,.diagi span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}.memi small,.diagi small{font-size:12px;color:var(--ink3);overflow-wrap:anywhere}
@@ -3231,10 +3279,9 @@ function dashHist(A){
  <div class="hts" id="hts">${ss.map((s,j)=>htTicket(s,j,i,all,rank,prk)).join("")}</div></section>`}
 function vDash(){
  const A=analyze(),gaps=profileGaps(),nd=nextDay(),h=new Date().getHours();
- return`<div class="top edtop"><span class="edwm" aria-hidden="true">TENSA</span><div class="eddl"><h1 class="edhi">${h<18?"Bonjour":"Bonsoir"}${S.profile.name?" "+esc(S.profile.name):""}</h1><p style="text-transform:capitalize">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p></div></div>
+ return`<div class="dash ed cp"><div class="cph"><div class="top edtop"><span class="edwm" aria-hidden="true">TENSA</span><div class="eddl"><h1 class="edhi">${h<18?"Bonjour":"Bonsoir"}${S.profile.name?" "+esc(S.profile.name):""}</h1><p style="text-transform:capitalize">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p></div></div>${dashToday(A,nd)}</div>
  ${gaps.length?`<a class="card pbanner" href="#profil"><div><b>Complète ton profil</b><span class="meta">Il manque : ${gaps.join(", ")}. Le coach s'en sert pour personnaliser ses conseils.</span></div><span class="btn sm">Compléter</span></a>`:""}
- <div class="dash ed">
-  <div class="dg1">${dashToday(A,nd)}${dashWeek(A)}</div>
+  <div class="dg1">${dashWeek(A)}</div>
   <div class="dg2">${dashGoal(A)}${dashCoach(A,nd)}</div>
  </div>
  ${dashHist(A)}`;
@@ -3251,14 +3298,14 @@ const dpl=(n,a,b)=>n+" "+(n>1?(b||a+"s"):a);
 function recentMuscles(){const from=ymd(addDays(new Date(),-1));const o={};for(const s of S.sessions.filter(x=>x.date>=from))for(const e of s.exercises||[]){const n=work(e).length;if(!n)continue;const m=muscleOfEx(e.name,e.muscle);o[m]=(o[m]||0)+n}return Object.keys(o).filter(m=>o[m]>=3&&m!=="Autre")}
 function dashToday(A,nd){
  if(S.draft){const d=S.draft,done=d.exercises.reduce((a,e)=>a+e.sets.filter(t=>t.done&&!t.warm).length,0),tot=d.exercises.reduce((a,e)=>a+e.sets.filter(t=>!t.warm).length,0);
-  return`<section class="dtoday ed on">${edk("Séance en cours")}${edBig(d.name)}<p class="eddeck"><b>${done} série${done>1?"s":""} validée${done>1?"s":""} sur ${tot}.</b> ${dpl(d.exercises.length,"exercice")}.</p>${edSwipe(`data-act="startday"`,"Glisse pour reprendre")}</section>`}
+  return`<section class="dtoday ed on"><div class="cpo">${edk("Séance en cours")}${edBig(d.name)}</div><p class="eddeck"><b>${done} série${done>1?"s":""} validée${done>1?"s":""} sur ${tot}.</b> ${dpl(d.exercises.length,"exercice")}.</p>${edSwipe(`data-act="startday"`,"Glisse pour reprendre")}</section>`}
 
  /* séance déjà faite aujourd'hui : carte « Séance faite » + prochaine séance prévue (Mat, 14 déc) */
  {const T0=A.ss.filter(x=>x.date===today());if(T0.length){const nm=T0[T0.length-1].name||"Ta séance";
-  return`<section class="dtoday ed on ddone">${edk("Aujourd'hui")}${edBig("Séance faite")}<p class="eddeck"><b>« ${esc(nm)} » est enregistrée.</b> Bien joué, récupère bien.</p>${nd?`<p class="ddnext">Prochaine séance · <b>${esc(nd.d.name)}</b></p>`:""}</section>`}}
+  return`<section class="dtoday ed on ddone"><div class="cpo">${edk("Aujourd'hui")}${edBig("Séance faite")}</div><p class="eddeck"><b>« ${esc(nm)} » est enregistrée.</b> Bien joué, récupère bien.</p>${nd?`<p class="ddnext">Prochaine séance · <b>${esc(nd.d.name)}</b></p>`:""}</section>`}}
  if(!nd){const first=!A.ss.length;
-  return`<section class="dtoday ed on edempty">${edk("Aujourd'hui")}<h2 class="dname edmid">${!progs().length&&genProgram().days.length?"Ton programme est prêt":first?"Lance ta première séance":"Aucun programme actif"}</h2><p class="eddeck">${!progs().length&&genProgram().days.length?"Proposé d'après ton profil (fréquence, durée, matériel). Tu pourras tout modifier.":first?"Compose une séance en choisissant tes muscles : l'appli propose les exercices et les réglages adaptés à ton objectif.":"Crée un programme pour retrouver ici ta prochaine séance, prête à démarrer."}</p>${progs().length?"":genProgCard()}<div class="dbtns">${progs().length?"":`<button class="btn pri lg" data-act="genprog">Utiliser ce programme</button>`}<button class="btn ${progs().length?"pri lg":"ghost"}" data-act="newbuild">Nouvelle séance</button></div></section>`}
- if((S.profile.rest||{})[today()])return`<section class="dtoday ed on drest">${edk("Aujourd'hui")}${edBig("Jour de repos")}<p class="eddeck"><b>Récupère bien.</b> « ${esc(nd.d.name)} » t'attend à ta prochaine séance.</p><button class="edrest" data-act="restundo">Finalement je m'entraîne</button></section>`;
+  return`<section class="dtoday ed on edempty"><div class="cpo">${edk("Aujourd'hui")}<h2 class="dname edmid">${!progs().length&&genProgram().days.length?"Ton programme est prêt":first?"Lance ta première séance":"Aucun programme actif"}</h2></div><p class="eddeck">${!progs().length&&genProgram().days.length?"Proposé d'après ton profil (fréquence, durée, matériel). Tu pourras tout modifier.":first?"Compose une séance en choisissant tes muscles : l'appli propose les exercices et les réglages adaptés à ton objectif.":"Crée un programme pour retrouver ici ta prochaine séance, prête à démarrer."}</p>${progs().length?"":genProgCard()}<div class="dbtns">${progs().length?"":`<button class="btn pri lg" data-act="genprog">Utiliser ce programme</button>`}<button class="btn ${progs().length?"pri lg":"ghost"}" data-act="newbuild">Nouvelle séance</button></div></section>`}
+ if((S.profile.rest||{})[today()])return`<section class="dtoday ed on drest"><div class="cpo">${edk("Aujourd'hui")}${edBig("Jour de repos")}</div><p class="eddeck"><b>Récupère bien.</b> « ${esc(nd.d.name)} » t'attend à ta prochaine séance.</p><button class="edrest" data-act="restundo">Finalement je m'entraîne</button></section>`;
  const plans=nd.d.exercises.map(e=>planFor(e.name,e));
  const ms=[...new Set(plans.map(p=>p.m))].filter(m=>m!=="Autre");
  const dur=Math.round(plans.reduce((a,p)=>a+p.sets.length*(num(p.rest)+40)+(p.warm||0)*70,0)/60);
@@ -3266,8 +3313,9 @@ function dashToday(A,nd){
  const rec=recentMuscles(),hit=ms.filter(m=>rec.includes(m));
  let alt=null;if(hit.length){const P=nd.p;for(let k=1;k<P.days.length;k++){const i=(nd.i+k)%P.days.length,d=P.days[i];const m2=d.exercises.map(e=>muscleOfEx(e.name,e.muscle));if(!m2.some(m=>rec.includes(m))){alt={i,d};break}}}
  const mtxt=ms.length?ms.map((m,i)=>i?m.toLowerCase():m).join(ms.length>2?", ":" et ").replace(/, ([^,]*)$/," et $1")+".":"";
- return`<section class="dtoday ed on">${edk("Aujourd'hui")}${edBig(nd.d.name)}
-  ${mtxt?`<p class="eddeck"><b>${esc(mtxt)}</b></p>`:""}
+ const nDays=(nd.p.days||[]).length;
+ return`<section class="dtoday ed on"><div class="cpo">${edk("Aujourd'hui"+(nDays>1?` · séance ${nd.i+1}/${nDays}`:""))}${edBig(nd.d.name)}</div>
+  ${ms.length?`<div class="cpchips" aria-label="Muscles travaillés">${ms.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}<p class="cpmeta">${dpl(plans.length,"exercice")}${dur?` · ~${dur} min`:""}</p>
   ${hit.length?`<p class="drec">${esc(hit.join(", "))} ${hit.length>1?"ont":"a"} déjà travaillé ces dernières 48 h.${alt?` <button class="lnk" data-act="bday" data-p="${esc(nd.p.id)}" data-d="${alt.i}">Préparer plutôt « ${esc(alt.d.name)} »</button>`:" Garde une marge (RIR plus haut) si tu sens de la fatigue."}</p>`:""}
   ${edSwipe(`data-act="startday" data-p="${esc(nd.p.id)}" data-d="${nd.i}"`,"Glisse pour démarrer")}<button class="edrest" data-act="restday">Repos aujourd'hui</button></section>`;
 }
@@ -3284,7 +3332,8 @@ function dashWeek(A){
  /* arc d'horizon : 7 jours posés sur une courbe, jours faits allumés */
  const arc=["L","M","M","J","V","S","D"].map((l,i)=>{const d=ymd(addDays(m0,i)),t=i/6,x=(24+t*302).toFixed(1),y=(78-Math.sin(t*Math.PI)*46).toFixed(1),on=trained.has(d),td=d===td0;
   return`${on?`<circle class="ah" cx="${x}" cy="${y}" r="12"/>`:""}<circle class="ad${on?" on":td?" td":""}" cx="${x}" cy="${y}" r="${on||td?6:4}"><title>${esc(fdate(d,{weekday:"long",day:"numeric",month:"long"}))}</title></circle><text class="at${td?" td":""}" x="${x}" y="${(+y+24).toFixed(1)}" text-anchor="middle">${l}</text>`}).join("");
- return`<section class="dweek ed">${edk("Ta semaine")}<svg class="edarc" viewBox="0 0 350 110" role="img" aria-label="Jours entraînés cette semaine : ${A.ss.filter(x=>x.date>=ymd(m0)).length}"><defs><linearGradient id="edhz" x1="0" x2="1"><stop offset="0" class="g0"/><stop offset=".45" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs><path d="M24 78 Q175 -14 326 78" fill="none" stroke="url(#edhz)" stroke-width="1.5"/>${arc}</svg>
+ const segs=["L","M","M","J","V","S","D"].map((l,i)=>{const d=ymd(addDays(m0,i));return`<span class="cpsg${trained.has(d)?" on":""}${d===td0?" td":""}" title="${esc(fdate(d,{weekday:"long",day:"numeric",month:"long"}))}"><i></i>${l}</span>`}).join("");
+ return`<section class="dweek ed"><div class="cph3"><h2>Ta semaine</h2><b class="num">${cur.n}${freq?` sur ${freq}`:""}</b></div><div class="cpseg" role="img" aria-label="Jours entraînés cette semaine : ${A.ss.filter(x=>x.date>=ymd(m0)).length}">${segs}</div><p class="cpsub${freq&&left===0?" dok":""}">${sub}</p><svg class="edarc" viewBox="0 0 350 110" role="img" aria-label="Jours entraînés cette semaine : ${A.ss.filter(x=>x.date>=ymd(m0)).length}"><defs><linearGradient id="edhz" x1="0" x2="1"><stop offset="0" class="g0"/><stop offset=".45" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs><path d="M24 78 Q175 -14 326 78" fill="none" stroke="url(#edhz)" stroke-width="1.5"/>${arc}</svg>
   <div class="edlab"><h2 class="dname num">${cur.n}${freq?` sur ${freq}`:""}</h2><p class="${freq&&left===0?"dok":""}">${freq?"":`séance${cur.n>1?"s":""} · `}${sub}</p></div>
   <p class="dreg edavg">${hist?`Moyenne sur 4 semaines : <b>${nf(avg,1)}</b> séance${avg>1?"s":""} par semaine${streak>=2?` · objectif tenu ${streak} semaines d'affilée`:""}`:"Ta régularité s'affichera après 2 semaines d'entraînement."}</p></section>`;
 }
@@ -3292,7 +3341,7 @@ function dashGoal(A){
  const p=S.profile,g=goalOf(p.goal);
  if(!g)return`<section class="dgoal ed">${edk("Ton objectif")}<h2 class="dname edmid">À définir</h2><p class="meta">Choisis ton objectif principal : le tableau de bord suivra l'indicateur qui compte pour lui.</p><a class="lnk" href="#profil">Choisir mon objectif</a></section>`;
  const short={"Prise de masse musculaire":"Prise de masse","Développement de la force":"Force","Perte de masse grasse":"Perte de masse grasse","Recomposition corporelle":"Recomposition","Condition physique générale":"Condition physique","Endurance musculaire":"Endurance musculaire","Remise en forme":"Remise en forme","Maintien de la condition physique":"Maintien"}[g]||g;
- const wrap=(body)=>`<section class="dgoal ed">${edk("Ton objectif · "+esc(short))}${body}</section>`;
+ const wrap=(body)=>`<section class="dgoal ed"><div class="cph3"><h2>${esc(short)}</h2><small>Ton objectif</small></div><div class="dgb">${body}</div></section>`;
  const ws=weightStats();
  const weightBody=(lo,hi)=>{
   if(!ws||ws.trend==null){const n=ws?ws.n:0;return`<p class="meta">${n?`${dpl(n,"pesée")} pour l'instant. La tendance apparaît après 3 pesées sur au moins 2 semaines.`:"Pèse-toi 2 à 3 fois par semaine, le matin : ta tendance de poids s'affichera ici."}</p><a class="lnk" href="#profil" data-act="gowk">Ajouter une pesée</a>`}
