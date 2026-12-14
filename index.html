@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Geist:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE premium personal training tool: quiet, precise, fast to use with sweaty hands
    IDEA a private gym after hours: black iron, graphite, one green light that means "go" and "progress"
@@ -1591,6 +1591,21 @@ button.sr:disabled{cursor:default;opacity:.55}
 .dfcd small{font-size:12px;color:var(--ink2);margin-bottom:8px}
 .dfcd.av,.dfcd.ok{background:linear-gradient(160deg,#18181b,#0c0c0d 62%);border-color:rgba(255,255,255,.1)}.dfcd.av .dfic svg{stroke:#55555c}.dfcd.av .dfrar{color:var(--ink3)}
 .dfcd.ok .dftg{color:var(--up)}
+.k2deck{gap:10px;scroll-padding:0 20px}
+.k2c{flex:0 0 156px;scroll-snap-align:start;height:236px;position:relative;overflow:hidden;border-radius:14px;isolation:isolate;background:#1a1a1d;color:#fff;padding:12px;box-sizing:border-box}
+.k2c:before{content:"";position:absolute;inset:0;background:#050505;clip-path:polygon(0 56%,100% 40%,100% 100%,0 100%);z-index:-1}
+.k2c.got{background:var(--cc)}
+.k2t{font:800 9px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;background:#000;display:inline-block;padding:4px 6px}
+.k2s{display:block;font:italic 900 27px/.88 var(--f);font-variation-settings:"wdth" 64;text-transform:uppercase;letter-spacing:-.03em;margin-top:7px;transform:skewY(-4deg);transform-origin:left;color:rgba(255,255,255,.3)}
+.k2c.got .k2s{color:#fff}
+.k2m{position:absolute;right:-8px;top:34px;opacity:.22;z-index:-1}.k2m svg{width:84px;height:84px;fill:none;stroke:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}.k2c.got .k2m{opacity:.3}.k2c.got .k2m svg{stroke:#000}
+.k2b{position:absolute;left:12px;right:12px;bottom:12px;display:block}
+.k2n{display:block;font:700 13px/1.15 var(--f);font-variation-settings:"wdth" 100;margin-bottom:7px;color:#fff}
+.k2r{display:flex;justify-content:space-between;align-items:end;gap:6px}
+.k2p{font:700 9px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.5);white-space:nowrap}.k2p.ok{background:#fff;color:#000;border-color:#fff}
+.k2v{background:var(--cc);font:italic 900 17px/1 var(--f);font-variation-settings:"wdth" 66;padding:3px 6px;white-space:nowrap}
+.k2g{display:flex;gap:3px;margin-top:8px}.k2g i{flex:1;height:5px;background:rgba(255,255,255,.18);transform:skewX(-20deg)}.k2g i.f{background:#fff}
+.k2x{display:flex;justify-content:space-between;font:600 10px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:7px}
 .dfshelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
 .dfbd{text-align:center}
 .dfbd span{display:grid;place-items:center;aspect-ratio:.72;background:#141416;border:1px solid rgba(255,255,255,.08);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
@@ -3761,6 +3776,12 @@ const dfPg=x=>x.u==="kg"?nf(x.p/1000,1)+" sur "+nf(x.g/1000,1)+" t":x.p+" sur "+
 /* Ligne de défi. Objectif atteint sans l'avoir lancé : ligne dorée qui brille, un appui récupère les points */
 function dfRow(x){if(x.s==="rdy")return`<button class="dfq rdy" data-act="dfclaim" data-v="${x.id}" aria-label="Récupérer ${x.xp} points : ${esc(x.n)}"><span class="dfrdyr">${dfIc("check")}</span><b><span class="dfon dfgo"><i></i>Objectif atteint</span>${esc(x.n)}<small>${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfclm">Récupérer<em>+${x.xp}</em></span></button>`;
  return`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${x.s==="on"?`<span class="dfon"><i></i>En cours</span>`:""}${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"Lancé":"Disponible"} · ${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfpts">+${x.xp}</span></button>`}
+/* Collection : cartes « Campagne sportive » (rouge, noir, blanc) */
+const K2C={reg:["Régularité","Tiens le rythme","#e5202e"],prf:["Performance","Plus fort qu'hier","#ff3b1f"],mus:["Musculaire","Tout le corps","#c4122f"],exp:["Expert","Sans limite","#a50c18"]};
+function dfK2(b){const c=K2C[b[3]]||K2C.reg,got=b[2],n=Math.min(b[5],10),f=Math.floor(b[4]/b[5]*n),pc=Math.round(b[4]/b[5]*100);
+ const fm=v=>v>=1000?(v/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})+" k":String(v);
+ return`<div class="k2c${got?" got":""}" style="--cc:${c[2]}" role="img" aria-label="${esc(b[0])} : ${got?"obtenu":"à débloquer, "+pc+" %"}"><span class="k2t">${c[0]}</span><span class="k2s">${c[1]}</span><span class="k2m">${dfIc(b[1])}</span>
+ <span class="k2b"><b class="k2n">${esc(b[0])}</b><span class="k2r"><span class="k2p${got?" ok":""}">${got?"Obtenu":"À débloquer"}</span><span class="k2v">${got?"✓":fm(b[4])+"/"+fm(b[5])}</span></span><span class="k2g">${Array.from({length:n},(_,k)=>`<i${k<f||got?' class="f"':""}></i>`).join("")}</span><span class="k2x"><span>Trophée</span><span>${got?"100":pc} %</span></span></span></div>`}
 function dfStreak(){const W=new Set(analyze().ss.filter(s=>s.date).map(s=>ymd(monday(pd(s.date)))));let w=monday(new Date());if(!W.has(ymd(w)))w=addDays(w,-7);let n=0;while(W.has(ymd(w))&&n<520){n++;w=addDays(w,-7)}return n}
 function dfState(){const d=S.profile.defis;if(!d||typeof d!=="object")return{j:[],done:[]};
  return{j:(Array.isArray(d.j)?d.j:[]).filter(k=>typeof k==="string"&&k.includes(":")),done:(Array.isArray(d.done)?d.done:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string"&&typeof x.d==="string").map(x=>({...x,n:String(x.n||"Défi"),id:String(x.id||x.k.split(":")[0])}))}}
@@ -3811,8 +3832,10 @@ function dfCalc(){
   x.s=st.done.some(d=>d.k===x.k)?"ok":st.j.includes(x.k)?"on":x.p>=x.g?"rdy":"av"}
  const wkXp=ev.filter(x=>x.date>=wk0).reduce((a,x)=>a+x.xp,0);
  const wkMax=Math.max(0,...Object.values(wd).map(D=>D.length));
- const B=[["Première séance","flame",ss.length>=1],["10 séances","flame",ss.length>=10],["50 séances","flame",ss.length>=50],["Premier record","bolt",A.prs.length>=1],["10 records","bolt",A.prs.length>=10],["Semaine à 4 jours","star",wkMax>=4],["Premier défi","trophy",st.done.length>=1],["Ligue Argent","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=150],
-  ["100 séances","flame",ss.length>=100],["25 records","bolt",A.prs.length>=25],["50 records","bolt",A.prs.length>=50],["3 semaines d'affilée","star",dfStreak()>=3],["8 semaines d'affilée","star",dfStreak()>=8],["10 défis réussis","trophy",st.done.length>=10],["25 défis réussis","trophy",st.done.length>=25],["Ligue Or","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=400],["Ligue Platine","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=800],["Ligue Diamant","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=1400],["100 tonnes soulevées","bolt",ss.reduce((a,s)=>a+sesVol(s),0)>=100000],["Tous les muscles","star",mus("0000-01-01")>=10]];
+ const nS=ss.length,nP=A.prs.length,nD=st.done.length,lpB=st.done.reduce((a,x)=>a+num(x.xp),0),stk=dfStreak(),tnB=Math.round(ss.reduce((a,s)=>a+sesVol(s),0)/1000),muB=mus("0000-01-01");
+ const bd=(n,ic,ct,p,g)=>[n,ic,p>=g,ct,Math.min(p,g),g];
+ const B=[bd("Première séance","flame","reg",nS,1),bd("10 séances","flame","reg",nS,10),bd("50 séances","flame","reg",nS,50),bd("Premier record","bolt","prf",nP,1),bd("10 records","bolt","prf",nP,10),bd("Semaine à 4 jours","star","reg",wkMax,4),bd("Premier défi","trophy","exp",nD,1),bd("Ligue Argent","shield","exp",lpB,150),
+  bd("100 séances","flame","reg",nS,100),bd("25 records","bolt","prf",nP,25),bd("50 records","bolt","prf",nP,50),bd("3 semaines d'affilée","star","reg",stk,3),bd("8 semaines d'affilée","star","reg",stk,8),bd("10 défis réussis","trophy","exp",nD,10),bd("25 défis réussis","trophy","exp",nD,25),bd("Ligue Or","shield","exp",lpB,400),bd("Ligue Platine","shield","exp",lpB,800),bd("Ligue Diamant","shield","exp",lpB,1400),bd("100 tonnes soulevées","bolt","prf",tnB,100),bd("Tous les muscles","star","mus",muB,10)];
  return{xp,lv,lo:DFLV(lv),nx:DFLV(lv+1),wkXp,ev,L,B,st,lp:st.done.reduce((a,x)=>a+num(x.xp),0)}}
 /* Un défi rejoint et atteint est validé une seule fois (enregistré dans ton profil) */
 function dfSync(){const C=dfCalc();let ch=false;const st=C.st;
@@ -3886,7 +3909,7 @@ function vComp(){
   ${rdy.length?`<h2 class="dflab dfgol">À récupérer · +${rdy.reduce((a,x)=>a+x.xp,0)} pts</h2><div class="dfqs dfrdyl">${rdy.map(x=>dfRow(x)).join("")}</div>`:""}
   <h2 class="dflab">${pri.length?"À finir en priorité":"À lancer"}</h2><div class="dfpl">${(pri.length?pri.slice(0,3):av.slice(0,3)).map(x=>`<button class="dfpr" data-act="dfopen" data-v="${x.id}">${dfRing(x.g?x.p/x.g:0,36,4,false)}<b>${esc(x.n)}</b><span class="dfpts">+${x.xp}</span></button>`).join("")||`<p class="dfsm">Tous les défis de la période sont réussis.</p>`}</div>
   <h2 class="dflab">Derniers points de ligue</h2>${GL.length?`<div class="dfgl">${GL.slice(0,4).map(x=>`<div class="dfg"><span>${esc(x.n)}</span><small>${fdate(x.d,{day:"numeric",month:"short"})}</small><b>+${num(x.xp)}</b></div>`).join("")}</div>`:`<p class="dfsm">Termine ton premier défi pour gagner tes premiers points de ligue.</p>`}
-  <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="dfshelf">${C.B.map(b=>`<div class="dfbd${b[2]?" got":""}"><span>${dfIc(b[1])}</span><small>${esc(b[0])}</small></div>`).join("")}</div>`}
+  <h2 class="dflab">Ta collection · ${g} sur ${C.B.length}</h2><div class="dfdeck k2deck">${C.B.map((b,i)=>[b,i]).sort((a,c)=>(c[0][2]-a[0][2])||(c[0][4]/c[0][5]-a[0][4]/a[0][5])||(a[1]-c[1])).map(([b])=>dfK2(b)).join("")}</div>`}
  else if(tab===1){const F={per:(S.dfF||{}).per||"Tout",d:"Tout",c:"Tout"},L=C.L.filter(x=>(F.per==="Tout"||x.per===F.per)&&(F.d==="Tout"||x.d===F.d)&&(F.c==="Tout"||x.c===F.c));
   const on=(k,v)=>F[k]===v,b=(k,v,inner)=>`<button data-act="dfflt" data-k="${k}" data-v="${v}" aria-pressed="${on(k,v)}">${inner}</button>`;
   const DL={Facile:1,"Intermédiaire":2,Expert:3},CI={"Régularité":"flame",Performance:"bolt",Progression:"shield","Variété":"star"},nF=["per","d","c"].filter(k=>F[k]!=="Tout").length;
