@@ -3743,6 +3743,7 @@ const DFLV=L=>50*L*(L-1); /* XP pour atteindre le niveau L : 0, 100, 300, 600, 1
 const DFMO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 function dfRing(v,sz,sw,on=true){const r=(sz-sw)/2,c=2*Math.PI*r,p=Math.max(0,Math.min(1,v||0));return`<svg class="dfring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${sw}"/>${p>0?`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${on?"var(--acc)":"var(--ink3)"}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`:""}</svg>`}
 /* Série : semaines d'affilée avec au moins une séance (la semaine en cours compte si elle a déjà une séance) */
+const dfPg=x=>x.u==="kg"?nf(x.p/1000,1)+" sur "+nf(x.g/1000,1)+" t":x.p+" sur "+x.g+" "+esc(x.u);
 function dfStreak(){const W=new Set(analyze().ss.filter(s=>s.date).map(s=>ymd(monday(pd(s.date)))));let w=monday(new Date());if(!W.has(ymd(w)))w=addDays(w,-7);let n=0;while(W.has(ymd(w))&&n<520){n++;w=addDays(w,-7)}return n}
 function dfState(){const d=S.profile.defis;if(!d||typeof d!=="object")return{j:[],done:[]};
  return{j:(Array.isArray(d.j)?d.j:[]).filter(k=>typeof k==="string"&&k.includes(":")),done:(Array.isArray(d.done)?d.done:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string"&&typeof x.d==="string").map(x=>({...x,n:String(x.n||"Défi"),id:String(x.id||x.k.split(":")[0])}))}}
@@ -3763,6 +3764,11 @@ function dfCalc(){
  const days=f=>new Set(ss.filter(s=>s.date>=f&&s.date<=td).map(s=>s.date)).size;
  const prs=f=>A.prs.filter(p=>p.date>=f&&p.date<=td);
  const mus=f=>{const o=new Set();for(const s of ss)if(s.date>=f&&s.date<=td)for(const e of s.exercises||[])if(e&&work(e).length){const m=muscleOfEx(e.name,e.muscle);if(m&&m!=="Autre")o.add(m)}return o.size};
+ const inP=f=>ss.filter(s=>s.date>=f&&s.date<=td);
+ const sets=f=>inP(f).reduce((a,s)=>a+(s.exercises||[]).reduce((b,e)=>b+(e?work(e).length:0),0),0);
+ const ton=f=>Math.round(inP(f).reduce((a,s)=>a+sesVol(s),0));
+ const musD=f=>{const o=new Set();for(const s of inP(f))for(const e of s.exercises||[])if(e&&work(e).length){const m=muscleOfEx(e.name,e.muscle);if(m&&m!=="Autre"&&m!=="Cardio")o.add(m)}return o.size};
+ const wkend=new Set(inP(wk0).filter(s=>[0,6].includes(pd(s.date).getDay())).map(s=>s.date)).size;
  const sun=addDays(monday(now),6),eom=new Date(now.getFullYear(),now.getMonth()+1,0);
  const endW="dim. "+sun.getDate()+" "+DFMO[sun.getMonth()],endM=eom.getDate()+" "+DFMO[eom.getMonth()];
  const L=[
@@ -3774,13 +3780,22 @@ function dfCalc(){
   {id:"s2pr",n:"Deux records cette semaine",c:"Performance",d:"Expert",per:"Semaine",xp:60,g:2,u:"records",p:prs(wk0).length,rule:"Battre deux performances cette semaine (charge, 1RM estimé ou répétitions)."},
   {id:"m12",n:"Douze séances ce mois",c:"Régularité",d:"Intermédiaire",per:"Mois",xp:100,g:12,u:"jours",p:days(mo0),rule:"Douze jours d'entraînement dans le mois (une séance comptée par jour)."},
   {id:"mprg",n:"Progresser sur trois exercices",c:"Progression",d:"Expert",per:"Mois",xp:80,g:3,u:"exercices",p:new Set(prs(mo0).map(p=>p.name)).size,rule:"Battre un record sur trois exercices différents dans le mois."},
-  {id:"mmus",n:"Huit groupes musculaires ce mois",c:"Variété",d:"Intermédiaire",per:"Mois",xp:60,g:8,u:"groupes",p:mus(mo0),rule:"Faire des séries de travail sur au moins huit groupes musculaires différents dans le mois."}];
+  {id:"mmus",n:"Huit groupes musculaires ce mois",c:"Variété",d:"Intermédiaire",per:"Mois",xp:60,g:8,u:"groupes",p:mus(mo0),rule:"Faire des séries de travail sur au moins huit groupes musculaires différents dans le mois."},
+  {id:"jvol",n:"Vingt séries aujourd'hui",c:"Performance",d:"Intermédiaire",per:"Jour",xp:25,g:20,u:"séries",p:sets(td),rule:"Valider au moins vingt séries de travail aujourd'hui (les échauffements ne comptent pas)."},
+  {id:"jmus",n:"Trois groupes musculaires aujourd'hui",c:"Variété",d:"Facile",per:"Jour",xp:15,g:3,u:"groupes",p:musD(td),rule:"Faire des séries de travail sur au moins trois groupes musculaires différents aujourd'hui."},
+  {id:"s60",n:"Soixante séries cette semaine",c:"Performance",d:"Intermédiaire",per:"Semaine",xp:40,g:60,u:"séries",p:sets(wk0),rule:"Valider soixante séries de travail entre lundi et dimanche."},
+  {id:"stn",n:"Dix tonnes cette semaine",c:"Performance",d:"Intermédiaire",per:"Semaine",xp:40,g:10000,u:"kg",p:ton(wk0),rule:"Soulever dix tonnes au total cette semaine (charge × répétitions des séries de travail)."},
+  {id:"swe",n:"S'entraîner le week-end",c:"Régularité",d:"Facile",per:"Semaine",xp:20,g:1,u:"séance",p:wkend,rule:"Faire au moins une séance samedi ou dimanche."},
+  {id:"m16",n:"Seize séances ce mois",c:"Régularité",d:"Expert",per:"Mois",xp:150,g:16,u:"jours",p:days(mo0),rule:"Seize jours d'entraînement dans le mois (une séance comptée par jour)."},
+  {id:"m5pr",n:"Cinq records ce mois",c:"Progression",d:"Expert",per:"Mois",xp:100,g:5,u:"records",p:prs(mo0).length,rule:"Battre cinq performances dans le mois (charge, 1RM estimé ou répétitions)."},
+  {id:"mtn",n:"Cinquante tonnes ce mois",c:"Performance",d:"Expert",per:"Mois",xp:120,g:50000,u:"kg",p:ton(mo0),rule:"Soulever cinquante tonnes au total dans le mois."}];
  if(ap&&ap.days?.length>=2&&ap.days.length<=7){const N=new Set(ss.filter(s=>s.date>=wk0&&s.date<=td).map(s=>s.name));L.splice(4,0,{id:"sspl",n:"Faire tout ton split",c:"Régularité",d:"Intermédiaire",per:"Semaine",xp:50,g:ap.days.length,u:"séances",p:ap.days.filter(d=>d&&N.has(d.name)).length,rule:"Faire chaque séance de ton programme « "+ap.name+" » cette semaine."})}
  for(const x of L){x.k=x.id+":"+(x.per==="Jour"?td:x.per==="Semaine"?wk0:mo0);x.end=x.per==="Jour"?"ce soir":x.per==="Semaine"?endW:endM;x.p=Math.min(x.p,x.g);
   x.s=st.done.some(d=>d.k===x.k)?"ok":st.j.includes(x.k)?"on":"av"}
  const wkXp=ev.filter(x=>x.date>=wk0).reduce((a,x)=>a+x.xp,0);
  const wkMax=Math.max(0,...Object.values(wd).map(D=>D.length));
- const B=[["Première séance","flame",ss.length>=1],["10 séances","flame",ss.length>=10],["50 séances","flame",ss.length>=50],["Premier record","bolt",A.prs.length>=1],["10 records","bolt",A.prs.length>=10],["Semaine à 4 jours","star",wkMax>=4],["Premier défi","trophy",st.done.length>=1],["Ligue Argent","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=150]];
+ const B=[["Première séance","flame",ss.length>=1],["10 séances","flame",ss.length>=10],["50 séances","flame",ss.length>=50],["Premier record","bolt",A.prs.length>=1],["10 records","bolt",A.prs.length>=10],["Semaine à 4 jours","star",wkMax>=4],["Premier défi","trophy",st.done.length>=1],["Ligue Argent","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=150],
+  ["100 séances","flame",ss.length>=100],["25 records","bolt",A.prs.length>=25],["50 records","bolt",A.prs.length>=50],["3 semaines d'affilée","star",dfStreak()>=3],["8 semaines d'affilée","star",dfStreak()>=8],["10 défis réussis","trophy",st.done.length>=10],["25 défis réussis","trophy",st.done.length>=25],["Ligue Or","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=400],["Ligue Platine","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=800],["Ligue Diamant","shield",st.done.reduce((a,x)=>a+num(x.xp),0)>=1400],["100 tonnes soulevées","bolt",ss.reduce((a,s)=>a+sesVol(s),0)>=100000],["Tous les muscles","star",mus("0000-01-01")>=10]];
  return{xp,lv,lo:DFLV(lv),nx:DFLV(lv+1),wkXp,ev,L,B,st,lp:st.done.reduce((a,x)=>a+num(x.xp),0)}}
 /* Un défi rejoint et atteint est validé une seule fois (enregistré dans ton profil) */
 function dfSync(){const C=dfCalc();let ch=false;const st=C.st;
@@ -3857,12 +3872,12 @@ function vComp(){
   const ch=()=>`<div class="dffl"><div class="dfrw"><span class="dfrl">Durée</span><div class="dfsg" role="group" aria-label="Durée">${["Tout","Jour","Semaine","Mois"].map(v=>b("per",v,v)).join("")}</div></div>
 </div>`;
   body=`${ch()}
-  <div class="dfcnt"><span>${dpl(L.length,"défi")}</span>${nF?`<button data-act="dfreset">Tout afficher</button>`:""}</div>${L.length?[["Quotidiens","Jour"],["Hebdomadaires","Semaine"],["Mensuels","Mois"]].map(([t,p])=>{const Q=L.filter(x=>x.per===p);return Q.length?`<h2 class="dflab">${t}</h2><div class="dfqs">${Q.map(x=>`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${x.s==="on"?`<span class="dfon"><i></i>En cours</span>`:""}${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"Lancé":"Disponible"} · ${esc(x.d)} · ${x.p} sur ${x.g} ${esc(x.u)}</small></b><span class="dfpts">+${x.xp}</span></button>`).join("")}</div>`:""}).join(""):`<p class="dfsm" style="padding:16px 0">Aucun défi avec ces filtres.</p>`}`}
+  <div class="dfcnt"><span>${dpl(L.length,"défi")}</span>${nF?`<button data-act="dfreset">Tout afficher</button>`:""}</div>${L.length?[["Quotidiens","Jour"],["Hebdomadaires","Semaine"],["Mensuels","Mois"]].map(([t,p])=>{const Q=L.filter(x=>x.per===p);return Q.length?`<h2 class="dflab">${t}</h2><div class="dfqs">${Q.map(x=>`<button class="dfq ${x.s}" data-act="dfopen" data-v="${x.id}">${x.s==="ok"?`<span class="dfqok">${dfIc("check")}</span>`:dfRing(x.g?x.p/x.g:0,30,4,x.s==="on")}<b>${x.s==="on"?`<span class="dfon"><i></i>En cours</span>`:""}${esc(x.n)}<small>${x.s==="ok"?"Terminé":x.s==="on"?"Lancé":"Disponible"} · ${esc(x.d)} · ${dfPg(x)}</small></b><span class="dfpts">+${x.xp}</span></button>`).join("")}</div>`:""}).join(""):`<p class="dfsm" style="padding:16px 0">Aucun défi avec ces filtres.</p>`}`}
  if(tab===2)body=dfLeague(C);
  dfPromoCheck(C);
  let sh="";const d=S.dfSheet&&C.L.find(x=>x.id===S.dfSheet);
  if(d)sh=`<div class="pshbg" data-act="dfclose"></div><div class="psheet dfsheet" role="dialog" aria-modal="true" aria-label="${esc(d.n)}"><p class="dfk">${esc(d.c)} · ${esc(d.d)} · ${esc(d.per)}</p><h3 class="dfst3">${esc(d.n)}</h3><div class="dfbar"><i style="width:${Math.round(d.p/d.g*100)}%"></i></div>
- <dl class="dfdl"><dt>Progression</dt><dd>${d.s==="ok"?"terminé":d.p+" sur "+d.g+" "+esc(d.u)}</dd><dt>Récompense</dt><dd>+${d.xp} points de ligue</dd><dt>Durée</dt><dd>${d.per}</dd><dt>Échéance</dt><dd>${esc(d.end)}</dd><dt>Validation</dt><dd>${esc(d.rule)} Vérifié automatiquement avec tes séances enregistrées.</dd></dl>
+ <dl class="dfdl"><dt>Progression</dt><dd>${d.s==="ok"?"terminé":dfPg(d)}</dd><dt>Récompense</dt><dd>+${d.xp} points de ligue</dd><dt>Durée</dt><dd>${d.per}</dd><dt>Échéance</dt><dd>${esc(d.end)}</dd><dt>Validation</dt><dd>${esc(d.rule)} Vérifié automatiquement avec tes séances enregistrées.</dd></dl>
  ${d.s==="ok"?`<button class="btn dfcta done" data-act="dfclose">Défi terminé ✓</button>`:d.s==="on"?`<button class="btn dfcta done dfon" data-act="dfleave" data-v="${d.id}" aria-label="Tu participes. Touche pour annuler ce défi">Tu participes ✓<small>Touche pour annuler</small></button>`:`<button class="btn dfcta" data-act="dfjoin" data-v="${d.id}">Participer</button>`}<button class="dfghost" data-act="dfclose">Fermer</button></div>`;
  return`<div class="top"><div><h1 class="h1">Défis</h1></div></div>${seg}<div class="dfx">${body}</div>${sh}`}
 
