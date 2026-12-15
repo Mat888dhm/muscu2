@@ -3499,12 +3499,12 @@ function hvStop(){if(!HV.on)return;HV.on=false;clearInterval(HV.t);clearTimeout(
 /* arrêt quand la page de séance est entièrement ouverte (route live affichée + fin de son entrée) */
 function hvUntilLive(){const t0=Date.now();(function w(){if(!HV.on)return;if(route()==="live"&&document.querySelector(".lvwrap,.live")){setTimeout(hvStop,450);return}if(Date.now()-t0>5000){hvStop();return}requestAnimationFrame(w)})()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hvStop()});window.addEventListener("pagehide",hvStop);
-/* iPhone : 5 tics pendant le glissé avec le seul interrupteur natif. Il vibre quand le doigt passe SON milieu.
-   On le place pour que son milieu soit à 15 %, puis on le déplace (30, 50, 65, 85 %) en inversant son sens à chaque fois (dir rtl/ltr)
+/* iPhone : 9 tics pendant le glissé avec le seul interrupteur natif. Il vibre quand le doigt passe SON milieu.
+   On le place pour que son milieu soit à 15 %, puis on le déplace (22,5 30 40 50 57,5 65 75 85 %) en inversant son sens à chaque fois (dir rtl/ltr)
    pour que le passage suivant le fasse basculer à nouveau, sans jamais changer sa case cochée par le code. */
-const SWHM=[.15,.3,.5,.65,.85];
-function swhPlace(sw,w,st){const T=w.clientWidth,c=T*SWHM[st],h=st===0?c:Math.max(18,Math.min(T*.16,T-c,c-T*SWHM[st-1]-22));sw.dir=st%2?"rtl":"ltr";sw.style.cssText=`inset:0 auto 0 ${Math.round(c-h)}px;width:${Math.round(2*h)}px`;SWP&&(SWP.st=st)}
-function swhStage(e){const sw=SWP.w.querySelector(".swh");if(!sw)return;const st=SWP.st||0;if(st>=SWHM.length-1)return;const fx=e.clientX-SWP.w.getBoundingClientRect().left,T=SWP.w.clientWidth;if(fx>T*SWHM[st]+14)swhPlace(sw,SWP.w,st+1)}
+const SWHM=[.15,.225,.3,.4,.5,.575,.65,.75,.85];
+function swhPlace(sw,w,st){const T=w.clientWidth,c=T*SWHM[st],h=st===0?c:Math.max(10,Math.min(T*.16,T-c,c-T*SWHM[st-1]-12));sw.dir=st%2?"rtl":"ltr";sw.style.cssText=`inset:0 auto 0 ${Math.round(c-h)}px;width:${Math.round(2*h)}px`;SWP&&(SWP.st=st)}
+function swhStage(e){const sw=SWP.w.querySelector(".swh");if(!sw)return;const st=SWP.st||0;if(st>=SWHM.length-1)return;const fx=e.clientX-SWP.w.getBoundingClientRect().left,T=SWP.w.clientWidth;if(fx>T*SWHM[st]+6)swhPlace(sw,SWP.w,st+1)}
 function swSet(w,x,max){w.style.setProperty("--x",x+"px");w.style.setProperty("--p",(max?x/max:0).toFixed(3))}
 function swBack(w){w.classList.add("back");swSet(w,0,1);setTimeout(()=>w.classList.remove("back"),400)}
 document.addEventListener("pointerdown",e=>{const sh=e.target.classList?.contains("swh");const k=sh?e.target.closest(".swipe")?.querySelector(".swk"):e.target.closest?.(".swk");if(!k)return;const w=k.closest(".swipe");if(w.classList.contains("done"))return;
