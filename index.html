@@ -3499,20 +3499,21 @@ function hvStop(){if(!HV.on)return;HV.on=false;clearInterval(HV.t);clearTimeout(
 /* arrêt quand la page de séance est entièrement ouverte (route live affichée + fin de son entrée) */
 function hvUntilLive(){const t0=Date.now();(function w(){if(!HV.on)return;if(route()==="live"&&document.querySelector(".lvwrap,.live")){setTimeout(hvStop,450);return}if(Date.now()-t0>5000){hvStop();return}requestAnimationFrame(w)})()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hvStop()});window.addEventListener("pagehide",hvStop);
+/* iPhone : 3 tics pendant le glissé avec le seul interrupteur natif. Il vibre quand le doigt passe SON milieu.
+   On le place pour que son milieu soit à 15 %, puis on le déplace (milieu à 50 %, puis 85 %) en inversant son sens (dir rtl/ltr)
+   pour que le passage suivant le fasse basculer à nouveau, sans jamais changer sa case cochée par le code. */
+const SWHM=[.15,.5,.85];
+function swhPlace(sw,w,st){const T=w.clientWidth,c=T*SWHM[st],h=st===0?c:Math.min(T*.16,c,T-c);sw.dir=st===1?"rtl":"ltr";sw.style.cssText=`inset:0 auto 0 ${Math.round(c-h)}px;width:${Math.round(2*h)}px`;SWP&&(SWP.st=st)}
+function swhStage(e){const sw=SWP.w.querySelector(".swh");if(!sw)return;const st=SWP.st||0;if(st>=2)return;const fx=e.clientX-SWP.w.getBoundingClientRect().left,T=SWP.w.clientWidth;if(fx>T*SWHM[st]+14)swhPlace(sw,SWP.w,st+1)}
 function swSet(w,x,max){w.style.setProperty("--x",x+"px");w.style.setProperty("--p",(max?x/max:0).toFixed(3))}
 function swBack(w){w.classList.add("back");swSet(w,0,1);setTimeout(()=>w.classList.remove("back"),400)}
 document.addEventListener("pointerdown",e=>{const sh=e.target.classList?.contains("swh");const k=sh?e.target.closest(".swipe")?.querySelector(".swk"):e.target.closest?.(".swk");if(!k)return;const w=k.closest(".swipe");if(w.classList.contains("done"))return;
  if(sh&&e.clientX-w.getBoundingClientRect().left>k.offsetWidth+16)return;
- SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth),sh};w.classList.remove("back");if(!sh){try{k.setPointerCapture(e.pointerId)}catch(_){}}});
-document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max);if(SWP.t==="touch"||SWP.t==="pen"){if(x>2)hvStart();hvMove(x/SWP.max)}});
-function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;const sw=w.querySelector(".swh");if(sw)setTimeout(()=>{sw.checked=false},60);k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
- if(x>=max*.85){SWOK=Date.now();swSet(w,max,max);w.classList.add("done");setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
+ SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth),sh};if(sh)swhPlace(e.target,w,0);w.classList.remove("back");if(!sh){try{k.setPointerCapture(e.pointerId)}catch(_){}}});
+document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max);if(SWP.sh)swhStage(e);if(SWP.t==="touch"||SWP.t==="pen"){if(x>2)hvStart();hvMove(x/SWP.max)}});
+function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;const sw=w.querySelector(".swh");if(sw)setTimeout(()=>{sw.checked=false;sw.removeAttribute("dir");sw.removeAttribute("style")},60);k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
+ if(x>=max*.85){swSet(w,max,max);w.classList.add("done");setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
 document.addEventListener("pointerup",swUp);document.addEventListener("pointercancel",swUp);
-/* iPhone : essai de 2 tics en plus du tic natif du milieu. Début = au toucher du bouton (touchstart), fin = au lâcher réussi (touchend).
-   Ils passent par haptic() (label caché, autre interrupteur) pour ne pas toucher l'interrupteur .swh du glissé. */
-let SWOK=0;
-document.addEventListener("touchstart",e=>{if(e.target.classList?.contains("swh")&&SWP)haptic()},{passive:true,capture:true});
-document.addEventListener("touchend",e=>{if(e.target.classList?.contains("swh")&&Date.now()-SWOK<400){SWOK=0;haptic()}},{passive:true,capture:true});
 document.addEventListener("click",e=>{const k=e.target.closest?.(".swk");if(k&&k.dataset.nc){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="fname"){ev.preventDefault();ev.target.blur()}if(ev.key==="Escape"&&ev.target.id==="fname"){const f=S.fiche,d=f&&S.programs.find(x=>x.id===f.p)?.days[f.i];if(d)ev.target.value=d.name;ev.target.blur()}});
 function vFiche(){
