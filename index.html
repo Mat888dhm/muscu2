@@ -3506,8 +3506,13 @@ document.addEventListener("pointerdown",e=>{const sh=e.target.classList?.contain
  SWP={k,w,t:e.pointerType,x0:e.clientX,x:0,max:Math.max(1,w.clientWidth-k.offsetWidth),sh};w.classList.remove("back");if(!sh){try{k.setPointerCapture(e.pointerId)}catch(_){}}});
 document.addEventListener("pointermove",e=>{if(!SWP)return;const x=Math.max(0,Math.min(SWP.max,e.clientX-SWP.x0));SWP.x=x;swSet(SWP.w,x,SWP.max);if(SWP.t==="touch"||SWP.t==="pen"){if(x>2)hvStart();hvMove(x/SWP.max)}});
 function swUp(){if(!SWP)return;const{k,w,x,max,t}=SWP;SWP=null;const sw=w.querySelector(".swh");if(sw)setTimeout(()=>{sw.checked=false},60);k.dataset.nc="1";setTimeout(()=>delete k.dataset.nc,450);
- if(x>=max*.85){swSet(w,max,max);w.classList.add("done");setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
+ if(x>=max*.85){SWOK=Date.now();swSet(w,max,max);w.classList.add("done");setTimeout(()=>{delete k.dataset.nc;if(k.isConnected)k.click();if(HV.on)hvUntilLive()},380);if(HV.on)HV.cap&&(clearTimeout(HV.cap),HV.cap=setTimeout(hvStop,6000))}else{hvStop();swBack(w)}}
 document.addEventListener("pointerup",swUp);document.addEventListener("pointercancel",swUp);
+/* iPhone : essai de 2 tics en plus du tic natif du milieu. Début = au toucher du bouton (touchstart), fin = au lâcher réussi (touchend).
+   Ils passent par haptic() (label caché, autre interrupteur) pour ne pas toucher l'interrupteur .swh du glissé. */
+let SWOK=0;
+document.addEventListener("touchstart",e=>{if(e.target.classList?.contains("swh")&&SWP)haptic()},{passive:true,capture:true});
+document.addEventListener("touchend",e=>{if(e.target.classList?.contains("swh")&&Date.now()-SWOK<400){SWOK=0;haptic()}},{passive:true,capture:true});
 document.addEventListener("click",e=>{const k=e.target.closest?.(".swk");if(k&&k.dataset.nc){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="fname"){ev.preventDefault();ev.target.blur()}if(ev.key==="Escape"&&ev.target.id==="fname"){const f=S.fiche,d=f&&S.programs.find(x=>x.id===f.p)?.days[f.i];if(d)ev.target.value=d.name;ev.target.blur()}});
 function vFiche(){
