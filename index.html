@@ -3323,7 +3323,7 @@ function dashToday(A,nd){
  let alt=null;if(hit.length){const P=nd.p;for(let k=1;k<P.days.length;k++){const i=(nd.i+k)%P.days.length,d=P.days[i];const m2=d.exercises.map(e=>muscleOfEx(e.name,e.muscle));if(!m2.some(m=>rec.includes(m))){alt={i,d};break}}}
  const mtxt=ms.length?ms.map((m,i)=>i?m.toLowerCase():m).join(ms.length>2?", ":" et ").replace(/, ([^,]*)$/," et $1")+".":"";
  const nDays=(nd.p.days||[]).length;
- return`<section class="dtoday ed on"><div class="cpo">${edk("Aujourd'hui"+(nDays>1?` · séance ${nd.i+1}/${nDays}`:""))}${edBig(nd.d.name)}</div>
+ return`<section class="dtoday ed on"><div class="cpo">${edk("Aujourd'hui")}${edBig(nd.d.name)}</div>
   ${ms.length?`<div class="cpchips" aria-label="Muscles travaillés">${ms.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}<p class="cpmeta">${dpl(plans.length,"exercice")}${dur?` · ~${dur} min`:""}</p>
   ${hit.length?`<p class="drec">${esc(hit.join(", "))} ${hit.length>1?"ont":"a"} déjà travaillé ces dernières 48 h.${alt?` <button class="lnk" data-act="bday" data-p="${esc(nd.p.id)}" data-d="${alt.i}">Préparer plutôt « ${esc(alt.d.name)} »</button>`:" Garde une marge (RIR plus haut) si tu sens de la fatigue."}</p>`:""}
   ${edSwipe(`data-act="startday" data-p="${esc(nd.p.id)}" data-d="${nd.i}"`,"Glisse pour démarrer")}<button class="edrest" data-act="restday">Repos aujourd'hui</button></section>`;
