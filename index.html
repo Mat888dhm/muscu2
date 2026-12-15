@@ -3894,7 +3894,7 @@ function dfCalc(){
  const nS=ss.length,nP=A.prs.length,nD=st.done.length,lpB=st.done.reduce((a,x)=>a+num(x.xp),0),stk=dfStreak(),tnB=Math.round(ss.reduce((a,s)=>a+sesVol(s),0)/1000),muB=mus("0000-01-01");
  const bd=(n,ic,ct,p,g)=>[n,ic,p>=g,ct,Math.min(p,g),g];
  const B=[bd("Première séance","flame","reg",nS,1),bd("10 séances","flame","reg",nS,10),bd("50 séances","flame","reg",nS,50),bd("Premier record","bolt","prf",nP,1),bd("10 records","bolt","prf",nP,10),bd("Semaine à 4 jours","star","reg",wkMax,4),bd("Premier défi","trophy","exp",nD,1),bd("Ligue Argent","shield","exp",lpB,250),
-  bd("100 séances","flame","reg",nS,100),bd("25 records","bolt","prf",nP,25),bd("50 records","bolt","prf",nP,50),bd("3 semaines d'affilée","star","reg",stk,3),bd("8 semaines d'affilée","star","reg",stk,8),bd("10 défis réussis","trophy","exp",nD,10),bd("25 défis réussis","trophy","exp",nD,25),bd("Ligue Or","shield","exp",lpB,600),bd("Ligue Platine","shield","exp",lpB,1200),bd("Ligue Diamant","shield","exp",lpB,2000),bd("100 tonnes soulevées","bolt","prf",tnB,100),bd("Tous les muscles","star","mus",muB,10)];
+  bd("100 séances","flame","reg",nS,100),bd("25 records","bolt","prf",nP,25),bd("50 records","bolt","prf",nP,50),bd("3 semaines d'affilée","star","reg",stk,3),bd("8 semaines d'affilée","star","reg",stk,8),bd("10 défis réussis","trophy","exp",nD,10),bd("25 défis réussis","trophy","exp",nD,25),bd("Ligue Or","shield","exp",lpB,600),bd("Ligue Platine","shield","exp",lpB,1200),bd("Ligue Diamant","shield","exp",lpB,2000),bd("Ligue Titan","shield","exp",lpB,5000),bd("100 tonnes soulevées","bolt","prf",tnB,100),bd("Tous les muscles","star","mus",muB,10)];
  return{xp,lv,lo:DFLV(lv),nx:DFLV(lv+1),wkXp,ev,L,B,st,lp:st.done.reduce((a,x)=>a+num(x.xp),0)}}
 /* Un défi rejoint et atteint est validé une seule fois (enregistré dans ton profil) */
 function dfSync(){const C=dfCalc();let ch=false;const st=C.st;
@@ -3905,14 +3905,14 @@ const dfCol=p=>p==="Jour"?"#fff":p==="Mois"?"#f2c14e":"var(--acc)";
 const dfStl=s=>s==="on"?`<span class="dfst on">En cours</span>`:s==="ok"?`<span class="dfst ok">Terminé</span>`:`<span class="dfst">Disponible</span>`;
 const dfIco=c=>c==="Performance"?"bolt":c==="Variété"?"star":c==="Progression"?"shield":"flame";
 /* Ligues : points de ligue = XP des défis terminés (séances et records font monter le niveau, pas la ligue). 5 ligues × 3 divisions (III → I) */
-const LG=[{n:"Bronze",t:"Débutant",c:"#d39a5e",c2:"#6b3f1c",min:0},{n:"Argent",t:"Intermédiaire",c:"#dfe6ee",c2:"#6d7784",min:250},{n:"Or",t:"Pro",c:"#f2c14e",c2:"#8a5a12",min:600},{n:"Platine",t:"Expert",c:"#a6efe6",c2:"#2c6f72",min:1200},{n:"Diamant",t:"Élite",c:"#c4adff",c2:"#4b2c9e",min:2000}];
-const LGTOP=3200,LGDV=["III","II","I"];
+const LG=[{n:"Bronze",t:"Débutant",c:"#d39a5e",c2:"#6b3f1c",min:0},{n:"Argent",t:"Intermédiaire",c:"#dfe6ee",c2:"#6d7784",min:250},{n:"Or",t:"Pro",c:"#f2c14e",c2:"#8a5a12",min:600},{n:"Platine",t:"Expert",c:"#a6efe6",c2:"#2c6f72",min:1200},{n:"Diamant",t:"Élite",c:"#c4adff",c2:"#4b2c9e",min:2000},{n:"Titan",t:"Légende",c:"#ff5a4e",c2:"#5a0d12",min:5000}];
+const LGTOP=8000,LGDV=["III","II","I"];
 function dfLg(p){let li=0;LG.forEach((g,k)=>{if(p>=g.min)li=k});const lo=LG[li].min,hi=LG[li+1]?.min??LGTOP,st=(hi-lo)/3,dv=Math.min(2,Math.floor((p-lo)/st));
  const nx=li===LG.length-1&&dv===2?null:Math.round(lo+st*(dv+1));const from=Math.round(lo+st*dv);
  return{li,dv,r:li*3+dv,g:LG[li],nx,from,pc:nx==null?100:Math.round((p-from)/(nx-from)*100),nxLab:nx==null?"":dv<2?LG[li].n+" "+LGDV[dv+1]:LG[li+1].n+" III"}}
-const LGX=[{m:["#ffd2a8","#c9824a","#7a4320","#3d1f0c"],gm:["#ffd0a0","#e07b3c","#7a2f0c"]},{m:["#ffffff","#cfd8e2","#7b8794","#3a424d"],gm:["#d8f3ff","#5fb8f0","#1d4f86"]},{m:["#fff1b8","#f2c14e","#a86d12","#4d2f05"],gm:["#ffc2c2","#ff4d5e","#7a0d1f"]},{m:["#f4fffd","#a6efe6","#3f8f92","#173d40"],gm:["#d6fff8","#38e0c8","#0b5f57"]},{m:["#ffffff","#d9ccff","#7a5ad8","#2a1766"],gm:["#ffffff","#c9b6ff","#5a35c8"]}];
+const LGX=[{m:["#ffd2a8","#c9824a","#7a4320","#3d1f0c"],gm:["#ffd0a0","#e07b3c","#7a2f0c"]},{m:["#ffffff","#cfd8e2","#7b8794","#3a424d"],gm:["#d8f3ff","#5fb8f0","#1d4f86"]},{m:["#fff1b8","#f2c14e","#a86d12","#4d2f05"],gm:["#ffc2c2","#ff4d5e","#7a0d1f"]},{m:["#f4fffd","#a6efe6","#3f8f92","#173d40"],gm:["#d6fff8","#38e0c8","#0b5f57"]},{m:["#ffffff","#d9ccff","#7a5ad8","#2a1766"],gm:["#ffffff","#c9b6ff","#5a35c8"]},{m:["#ffe2dc","#ff5a4e","#9a1620","#1c0406"],gm:["#ffffff","#ff3b3b","#6a0010"]}];
 let dfEmbN=0;
-/* Blason de ligue : plus la ligue est haute, plus il est riche (ailes dès Argent, couronne dès Or, rayons dès Platine, grande gemme et aura en Diamant). Division = 1 à 3 pierres sur le ruban */
+/* Blason de ligue : plus la ligue est haute, plus il est riche (ailes dès Argent, couronne dès Or, rayons dès Platine, grande gemme et aura en Diamant, flammes et double couronne en Titan). Division = 1 à 3 pierres sur le ruban */
 function dfEmb(li,dv,sz){const X=LGX[li],m=X.m,gm=X.gm,u="dfe"+(++dfEmbN);
  const S="M60 16L97 28V62C97 89 80 107 60 117C40 107 23 89 23 62V28Z",I="M60 24L89 33.5V62C89 84 75 99 60 108C45 99 31 84 31 62V33.5Z";
  const metal=`url(#${u}m)`,dark=m[3];
@@ -3922,19 +3922,20 @@ function dfEmb(li,dv,sz){const X=LGX[li],m=X.m,gm=X.gm,u="dfe"+(++dfEmbN);
   const w=F.map(feather).join("");wings=`<g>${w}</g><g transform="matrix(-1 0 0 1 120 0)">${w}</g>`}
  let rays="";if(li>=4){const st=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff"/>`;rays=st(14,22,6)+st(106,26,5)+st(10,96,4)+st(110,92,6)+st(98,8,3)}
  const aura=li>=4?`<circle cx="60" cy="64" r="56" fill="url(#${u}a)"/>`:"";
- const crown=li>=2?`<path d="M40 20L44 6L52 14L60 2L68 14L76 6L80 20Z" fill="${metal}" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="60" cy="9" r="2.6" fill="url(#${u}g)"/><circle cx="46" cy="13" r="1.8" fill="url(#${u}g)"/><circle cx="74" cy="13" r="1.8" fill="url(#${u}g)"/>`:"";
+ const flames=li>=5?`<g fill="url(#${u}g)" opacity=".95"><path d="M60 0C66 10 70 14 74 22H46C50 14 54 10 60 0Z"/><path d="M30 10C38 16 42 22 44 30L32 34C28 26 28 18 30 10Z"/><path d="M90 10C82 16 78 22 76 30L88 34C92 26 92 18 90 10Z"/><path d="M12 58C20 60 24 66 24 74L18 82C12 76 10 66 12 58Z"/><path d="M108 58C100 60 96 66 96 74L102 82C108 76 110 66 108 58Z"/></g>`:"";
+ const crown=li>=5?`<path d="M36 22L40 4L50 13L60 -2L70 13L80 4L84 22Z" fill="${metal}" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/><path d="M42 22L45 12L52 17L60 8L68 17L75 12L78 22Z" fill="url(#${u}g)" opacity=".85"/><circle cx="60" cy="4" r="3" fill="#fff"/>`:li>=2?`<path d="M40 20L44 6L52 14L60 2L68 14L76 6L80 20Z" fill="${metal}" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="60" cy="9" r="2.6" fill="url(#${u}g)"/><circle cx="46" cy="13" r="1.8" fill="url(#${u}g)"/><circle cx="74" cy="13" r="1.8" fill="url(#${u}g)"/>`:"";
  const gs=li>=4?1.35:li>=2?1.12:1;
  const gem=`<g transform="translate(60 60) scale(${gs}) translate(-60 -60)"><path d="M60 42L74 54L60 78L46 54Z" fill="url(#${u}g)" stroke="${gm[2]}" stroke-width="1"/><path d="M60 42L52 54H68Z" fill="rgba(255,255,255,.55)"/><path d="M46 54H74L60 78Z" fill="rgba(0,0,0,.18)"/><path d="M52 54L60 78L68 54" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><path d="M56 46L58.5 50" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></g>`;
  const studs=li>=1?[[34,38],[86,38],[60,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="${m[0]}" stroke="${dark}" stroke-width=".8"/>`).join(""):"";
  const pip=k=>`<path d="M${k} -4L${k+4} 0L${k} 4L${k-4} 0Z" fill="#fff" stroke="${dark}" stroke-width=".7"/>`;
  const xs=dv===0?[60]:dv===1?[54,66]:[48,60,72];
  const rib=`<path d="M30 104H90L86 112L90 120H30L34 112Z" fill="${m[2]}" stroke="${dark}" stroke-width="1.2" stroke-linejoin="round"/><path d="M34 106H86" stroke="rgba(255,255,255,.35)" stroke-width="1"/><g transform="translate(0 112)">${xs.map(pip).join("")}</g>`;
- return`<svg class="dfemb" viewBox="0 0 120 124" width="${sz}" height="${Math.round(sz*124/120)}" aria-hidden="true"><defs>
+ return`<svg class="dfemb" viewBox="0 -4 120 128" width="${sz}" height="${Math.round(sz*124/120)}" aria-hidden="true"><defs>
  <linearGradient id="${u}m" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".32" stop-color="${m[1]}"/><stop offset=".62" stop-color="${m[2]}"/><stop offset=".82" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[3]}"/></linearGradient>
  <linearGradient id="${u}i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m[3]}"/><stop offset="1" stop-color="#050506"/></linearGradient>
  <linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${gm[0]}"/><stop offset=".5" stop-color="${gm[1]}"/><stop offset="1" stop-color="${gm[2]}"/></linearGradient>
  <radialGradient id="${u}a"><stop offset="0" stop-color="${gm[1]}" stop-opacity=".55"/><stop offset="1" stop-color="${gm[1]}" stop-opacity="0"/></radialGradient></defs>
- ${aura}${wings}<path d="${S}" fill="${metal}" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/><path d="${I}" fill="url(#${u}i)" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+ ${aura}${flames}${wings}<path d="${S}" fill="${metal}" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/><path d="${I}" fill="url(#${u}i)" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
  <path d="M60 24L89 33.5V50C78 44 68 42 60 42C52 42 42 44 31 50V33.5Z" fill="rgba(255,255,255,.07)"/>${studs}${gem}${crown}${rib}${rays}</svg>`}
 function dfLeague(C){const L=dfLg(C.lp);
  return`<div class="dfxp" style="--lc:${L.g.c}"><span class="dfxe${L.li>=2?" anim":""}">${dfEmb(L.li,L.dv,84)}</span><span class="dfxt"><span class="dftk">Ta ligue</span><b class="dfxn">${L.g.n} ${LGDV[L.dv]}</b><span class="dfsm">Titre « ${L.g.t} » · ${C.lp} points de ligue</span>${L.nx!=null?`<span class="dfbar dftb"><i style="width:${L.pc}%"></i></span><span class="dfsm">${L.nx-C.lp} points avant ${L.nxLab}</span>`:`<span class="dfsm">Tu es au sommet : Diamant I</span>`}</span></div>
