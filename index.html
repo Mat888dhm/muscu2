@@ -3198,7 +3198,7 @@ function exCatalog(b){
  return L.filter(x=>(q?norm(x.n+" "+x.m+" "+x.eq+" "+x.al.join(" ")).includes(q):b.muscles.includes(x.m))&&(!b.eqOnly||x.custom||eqOk(x.eq))).sort((a,c)=>b.muscles.indexOf(a.m)-b.muscles.indexOf(c.m)||(A.ex[c.n]?.hist.length||0)-(A.ex[a.n]?.hist.length||0)||a.n.localeCompare(c.n,"fr"));
 }
 function vBuild(){
- const b=S.build||(S.build=newBuild());if(b.step>2)b.step=2;const st=b.step;
+ const b=S.build||(S.build=(()=>{const n=newBuild();n.mode="save";n.target={p:LIBID,i:-1};n.orig=bsig(n);return n})());if(b.step>2)b.step=2;const st=b.step;
  const chev=`<svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
  const bar=`<ol class="bsteps">${["Exercices","Réglages"].map((t,i)=>`<li class="${i+1===st?"cur":i+1<st?"ok":""}"><button data-act="bstep" data-v="${i+1}"${i+1>st&&!b.items.length?" disabled":""}><span>${i+1<st?"✓":i+1}</span>${t}</button></li>`).join("")}</ol>`;
  let body="",foot="";
@@ -3753,7 +3753,7 @@ function cardioLive(e,ci,k,s,d){const F=cardioFields(e.name),P=`live|exercises.$
  <p class="note">Renseigne ce que ta machine affiche. Les champs vides ne sont pas enregistrés.</p>`}
 function vLive(){
  if(!S.draft&&S.done)return vDone();
- const d=S.draft;if(!d)return`<div class="top"><div><h1 class="h1">Aucune séance en cours</h1><p class="meta">Démarre-en une depuis Mes séances, ou dicte-la au coach.</p></div></div><button class="btn pri" data-act="newbuild">Commencer une séance</button>`;
+ const d=S.draft;if(!d)return`<div class="top"><div><h1 class="h1">Aucune séance en cours</h1><p class="meta">Démarre-en une depuis Mes séances, ou dicte-la au coach.</p></div></div><button class="btn pri" data-act="newbuild">Créer une séance</button>`;
  if(S.lvVid!==d.id){S.lvVid=d.id;S.lvView=false}
  const ci=Math.min(d.cur||0,Math.max(0,d.exercises.length-1)),e=d.exercises[ci];
  const tot=d.exercises.reduce((a,x)=>a+x.sets.length,0),dn=d.exercises.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0);
@@ -4979,7 +4979,7 @@ document.addEventListener("click",ev=>{
   case"obopt":{const k=el.dataset.k,v=el.dataset.v;if(!["sex","years"].includes(k))break;S.profile[k]=S.profile[k]===v?"":v;putDoc("profile");render();break}
   case"obdone":obDone();break;
   case"lretry":lchRun();break;
-  case"newbuild":if(S.draft){location.hash="#live";break}S.build=newBuild();location.hash="#nouvelle";render();break;
+  case"newbuild":newDay(LIBID);window.scrollTo(0,0);break;/* Mat 17 déc : créer une séance = Sauvegarder seulement, jamais Démarrer */
   case"ririnfo":S.rirInfo=!S.rirInfo;render();break;
   case"verretry":analyze&&bump&&bump();render();break;
   case"rir":{const t=S.draft.exercises[i].sets[j];const v=+el.dataset.v;t.ed=1;t.rir=t.rir!==""&&t.rir!=null&&num(t.rir)===v?"":v;putDoc("draft");render();break}
