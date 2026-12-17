@@ -3903,8 +3903,8 @@ function dfCalc(){
  const wkMax=Math.max(0,...Object.values(wd).map(D=>D.length));
  const nS=ss.length,nP=A.prs.length,nD=st.done.length,lpB=st.done.reduce((a,x)=>a+num(x.xp),0),stk=dfStreak(),tnB=Math.round(ss.reduce((a,s)=>a+sesVol(s),0)/1000),muB=mus("0000-01-01");
  const bd=(n,ic,ct,p,g)=>[n,ic,p>=g,ct,Math.min(p,g),g];
- const B=[bd("Première séance","flame","reg",nS,1),bd("10 séances","flame","reg",nS,10),bd("50 séances","flame","reg",nS,50),bd("Premier record","bolt","prf",nP,1),bd("10 records","bolt","prf",nP,10),bd("Semaine à 4 jours","star","reg",wkMax,4),bd("Premier défi","trophy","exp",nD,1),bd("Ligue Argent","shield","exp",lpB,250),
-  bd("100 séances","flame","reg",nS,100),bd("25 records","bolt","prf",nP,25),bd("50 records","bolt","prf",nP,50),bd("3 semaines d'affilée","star","reg",stk,3),bd("8 semaines d'affilée","star","reg",stk,8),bd("10 défis réussis","trophy","exp",nD,10),bd("25 défis réussis","trophy","exp",nD,25),bd("Ligue Or","shield","exp",lpB,600),bd("Ligue Platine","shield","exp",lpB,1200),bd("Ligue Diamant","shield","exp",lpB,2000),bd("Ligue Titan","shield","exp",lpB,5000),bd("100 tonnes soulevées","bolt","prf",tnB,100),bd("Tous les muscles","star","mus",muB,10)];
+ const B=[bd("Première séance","flame","reg",nS,1),bd("10 séances","flame","reg",nS,10),bd("50 séances","flame","reg",nS,50),bd("Premier record","bolt","prf",nP,1),bd("10 records","bolt","prf",nP,10),bd("Semaine à 4 jours","star","reg",wkMax,4),bd("Premier défi","trophy","exp",nD,1),bd("Ligue Argent","shield","exp",lpB,500),
+  bd("100 séances","flame","reg",nS,100),bd("25 records","bolt","prf",nP,25),bd("50 records","bolt","prf",nP,50),bd("3 semaines d'affilée","star","reg",stk,3),bd("8 semaines d'affilée","star","reg",stk,8),bd("10 défis réussis","trophy","exp",nD,10),bd("25 défis réussis","trophy","exp",nD,25),bd("Ligue Or","shield","exp",lpB,1200),bd("Ligue Platine","shield","exp",lpB,2500),bd("Ligue Diamant","shield","exp",lpB,4500),bd("Ligue Titan","shield","exp",lpB,10000),bd("100 tonnes soulevées","bolt","prf",tnB,100),bd("Tous les muscles","star","mus",muB,10)];
  return{xp,lv,lo:DFLV(lv),nx:DFLV(lv+1),wkXp,ev,L,B,st,lp:st.done.reduce((a,x)=>a+num(x.xp),0)}}
 /* Un défi rejoint et atteint est validé une seule fois (enregistré dans ton profil) */
 function dfSync(){const C=dfCalc();let ch=false;const st=C.st;
@@ -3915,8 +3915,8 @@ const dfCol=p=>p==="Jour"?"#fff":p==="Mois"?"#f2c14e":"var(--acc)";
 const dfStl=s=>s==="on"?`<span class="dfst on">En cours</span>`:s==="ok"?`<span class="dfst ok">Terminé</span>`:`<span class="dfst">Disponible</span>`;
 const dfIco=c=>c==="Performance"?"bolt":c==="Variété"?"star":c==="Progression"?"shield":"flame";
 /* Ligues : points de ligue = XP des défis terminés (séances et records font monter le niveau, pas la ligue). 5 ligues × 3 divisions (III → I) */
-const LG=[{n:"Bronze",t:"Débutant",c:"#d39a5e",c2:"#6b3f1c",min:0},{n:"Argent",t:"Intermédiaire",c:"#dfe6ee",c2:"#6d7784",min:250},{n:"Or",t:"Pro",c:"#f2c14e",c2:"#8a5a12",min:600},{n:"Platine",t:"Expert",c:"#a6efe6",c2:"#2c6f72",min:1200},{n:"Diamant",t:"Élite",c:"#c4adff",c2:"#4b2c9e",min:2000},{n:"Titan",t:"Légende",c:"#ff5a4e",c2:"#5a0d12",min:5000}];
-const LGTOP=8000,LGDV=["III","II","I"];
+const LG=[{n:"Bronze",t:"Débutant",c:"#d39a5e",c2:"#6b3f1c",min:0},{n:"Argent",t:"Intermédiaire",c:"#dfe6ee",c2:"#6d7784",min:500},{n:"Or",t:"Pro",c:"#f2c14e",c2:"#8a5a12",min:1200},{n:"Platine",t:"Expert",c:"#a6efe6",c2:"#2c6f72",min:2500},{n:"Diamant",t:"Élite",c:"#c4adff",c2:"#4b2c9e",min:4500},{n:"Titan",t:"Légende",c:"#ff5a4e",c2:"#5a0d12",min:10000}];/* Mat 17 déc : ligues 2× plus longues */
+const LGTOP=16000,LGDV=["III","II","I"];
 function dfLg(p){let li=0;LG.forEach((g,k)=>{if(p>=g.min)li=k});const lo=LG[li].min,hi=LG[li+1]?.min??LGTOP,st=(hi-lo)/3,dv=Math.min(2,Math.floor((p-lo)/st));
  const nx=li===LG.length-1&&dv===2?null:Math.round(lo+st*(dv+1));const from=Math.round(lo+st*dv);
  return{li,dv,r:li*3+dv,g:LG[li],nx,from,pc:nx==null?100:Math.round((p-from)/(nx-from)*100),nxLab:nx==null?"":dv<2?LG[li].n+" "+LGDV[dv+1]:LG[li+1].n+" III"}}
