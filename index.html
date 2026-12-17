@@ -2517,7 +2517,31 @@ const LIBRAW=[
 ["Jefferson curl", "Lombaires", "Ischio-jambiers", "Barre", "iso", "Charge très légère, enroule le dos vertèbre par vertèbre."],
 ["Burpees", "Autre", "Pectoraux,Quadriceps,Épaules", "Poids du corps", "poly", "Pompe, retour accroupi puis saut, rythme régulier."],
 ["Turkish get-up", "Autre", "Épaules,Abdominaux,Fessiers", "Kettlebell", "poly", "Kettlebell tenue bras tendu, passe d'allongé à debout étape par étape."],
-["Épaulé suspendu", "Autre", "Trapèzes,Fessiers,Quadriceps", "Barre", "poly", "Barre aux cuisses, extension explosive des hanches, réception en squat avant.", "hang clean"]
+["Épaulé suspendu", "Autre", "Trapèzes,Fessiers,Quadriceps", "Barre", "poly", "Barre aux cuisses, extension explosive des hanches, réception en squat avant.", "hang clean"],
+/* Mat 17 déc : street workout (poids du corps) */
+["Muscle-up", "Dos", "Triceps,Pectoraux,Épaules", "Poids du corps", "poly", "Traction explosive jusqu'au sternum, bascule des poignets, puis dips au-dessus de la barre.", "muscle up,muscleup"],
+["Tractions larges", "Dos", "Biceps,Avant-bras", "Poids du corps", "poly", "Mains plus larges que les épaules, poitrine vers la barre, coudes vers le bas.", "tractions prise large,wide pull up"],
+["Tractions archer", "Dos", "Biceps,Avant-bras", "Poids du corps", "poly", "Prise très large, monte vers une main, l'autre bras reste presque tendu.", "archer pull up"],
+["Tractions explosives", "Dos", "Biceps,Avant-bras", "Poids du corps", "poly", "Monte le plus vite possible, poitrine à la barre, descente contrôlée.", "chest to bar,tractions poitrine a la barre,explosive pull up"],
+["Tractions L-sit", "Dos", "Abdominaux,Biceps", "Poids du corps", "poly", "Jambes tendues à l'horizontale pendant toute la traction.", "l sit pull up"],
+["Tractions scapulaires", "Dos", "Trapèzes", "Poids du corps", "iso", "Bras tendus, abaisse et resserre les omoplates sans plier les coudes.", "scapular pull up,scap pull up"],
+["Front lever", "Dos", "Abdominaux,Épaules", "Poids du corps", "iso", "Corps gainé à l'horizontale sous la barre, bras tendus. Statique : note la durée en secondes dans les reps.", "front lever tuck"],
+["Back lever", "Dos", "Épaules,Pectoraux", "Poids du corps", "iso", "Corps à l'horizontale face au sol, bras tendus derrière. Statique : note les secondes dans les reps.", "back lever tuck"],
+["Planche statique", "Épaules", "Pectoraux,Triceps,Abdominaux", "Poids du corps", "iso", "Mains au sol, corps en appui à l'horizontale, épaules en avant des mains. Statique : note les secondes dans les reps.", "tuck planche,full planche,straddle planche"],
+["Équilibre sur les mains", "Épaules", "Triceps,Trapèzes", "Poids du corps", "iso", "Poussée active dans le sol, corps aligné, regard entre les mains. Note les secondes dans les reps.", "handstand,poirier,atr"],
+["Pompes pseudo-planche", "Pectoraux", "Épaules,Triceps", "Poids du corps", "poly", "Mains au niveau des hanches, doigts vers l'extérieur, épaules en avant des mains.", "pseudo planche push up,pppu"],
+["Pompes larges", "Pectoraux", "Triceps,Épaules", "Poids du corps", "poly", "Mains plus larges que les épaules, corps gainé, poitrine près du sol.", "wide push up"],
+["Pompes archer", "Pectoraux", "Triceps,Épaules", "Poids du corps", "poly", "Descends vers une main, l'autre bras reste tendu sur le côté.", "archer push up"],
+["Pompes claquées", "Pectoraux", "Triceps,Épaules", "Poids du corps", "poly", "Poussée explosive pour décoller les mains, réception bras légèrement fléchis.", "pompes explosives,clap push up"],
+["Dips à la barre droite", "Pectoraux", "Triceps,Épaules", "Poids du corps", "poly", "Sur une barre unique, buste penché en avant, coudes vers l'arrière.", "straight bar dips,dips barre droite"],
+["Dips coréens", "Pectoraux", "Épaules,Triceps", "Poids du corps", "poly", "Barre derrière le dos, descente contrôlée, épaules mobiles requises.", "korean dips"],
+["Extension triceps à la barre", "Triceps", "Abdominaux", "Poids du corps", "iso", "Mains sur une barre basse, fléchis les coudes pour amener le front sous la barre.", "bodyweight skull crusher,extension triceps poids du corps"],
+["Curl biceps à la barre basse", "Biceps", "Avant-bras", "Poids du corps", "iso", "Sous une barre basse en supination, monte le front vers la barre en ne pliant que les coudes.", "bodyweight curl,curl australien"],
+["L-sit", "Abdominaux", "Triceps,Quadriceps", "Poids du corps", "iso", "Bras tendus, épaules basses, jambes tendues à l'horizontale. Note les secondes dans les reps.", "l sit,equerre"],
+["Dragon flag", "Abdominaux", "Obliques,Lombaires", "Poids du corps", "iso", "Allongé, mains derrière la tête, corps gainé et droit en descente lente.", "dragon flag au sol"],
+["Drapeau", "Obliques", "Dos,Épaules", "Poids du corps", "iso", "Corps à l'horizontale sur un poteau, bras du haut tire, bras du bas pousse. Note les secondes.", "human flag,drapeau humain"],
+["Shrimp squat", "Quadriceps", "Fessiers", "Poids du corps", "poly", "Sur une jambe, l'autre tenue derrière, genou arrière qui touche le sol en douceur.", "squat crevette"],
+["Fentes sautées", "Quadriceps", "Fessiers,Mollets", "Poids du corps", "poly", "Change de jambe en l'air, réception souple et genou aligné.", "jump lunges,fentes sautees"]
 ];
 const LIB=LIBRAW.map(([n,m,s,eq,k,c,al])=>({n,m,s:s?s.split(","):[],eq,k,c,al:al?al.split(","):[]}));
 const LEGACY={Bras:n=>/curl|biceps|marteau/.test(norm(n))?"Biceps":"Triceps",Jambes:n=>{const k=norm(n);return/curl|ischio|roumain/.test(k)?"Ischio-jambiers":/mollet/.test(k)?"Mollets":/fess|thrust|pont/.test(k)?"Fessiers":/adduct/.test(k)?"Adducteurs":/abduct/.test(k)?"Abducteurs":"Quadriceps"},Abdos:n=>/obliq|rotation|twist/.test(norm(n))?"Obliques":/lomba/.test(norm(n))?"Lombaires":"Abdominaux"};
