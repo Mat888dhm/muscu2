@@ -3379,6 +3379,16 @@ function dashCoach(A,nd){
  const pain=[...S.chat].reverse().find(m=>m.role==="user"&&m.t>f3&&/douleur|mal (à|au|aux)|blessure|blessé|fatigu|épuisé|crevé/i.test(m.content));
  if(pain){const isPain=/douleur|mal (à|au|aux)|bless/i.test(pain.content);return card(isPain?"Tu as signalé une douleur récemment":"Tu as signalé de la fatigue récemment",isPain?"Évite les mouvements qui la déclenchent. Si elle persiste ou s'aggrave, consulte un médecin ou un kinésithérapeute.":"Allège la prochaine séance : un tiers de séries en moins, garde 2 à 3 reps en réserve.","J'ai signalé "+(isPain?"une douleur":"de la fatigue")+" récemment. Comment adapter ma prochaine séance ?")}
  if(!A.ss.length){const lv=S.profile.level;return card(lv==="Avancé"?"Commence par enregistrer tes séances habituelles":"Pour tes premières séances : la technique d'abord",lv==="Avancé"?"Avec 2 à 3 séances enregistrées, l'appli pourra proposer tes charges et suivre ta progression.":"Garde 3 répétitions en réserve (RIR 3) et note chaque série : c'est ce qui permettra d'ajuster tes charges.","Je débute avec l'appli. Comment bien démarrer selon mon profil ?")}
+ /* Mat 17 déc : record à battre sur la séance du jour, sinon sur la dernière séance */
+ {const doneT=A.ss.some(s=>s.date===td),restT=!!(S.profile.rest||{})[td],today_=!!(nd&&nd.d&&!doneT&&!restT),ls=A.ss[A.ss.length-1];
+  const names=(today_?(nd.d.exercises||[]):(ls?.exercises||[])).filter(e=>!isCardio(e)).map(e=>(e.name||"").trim());
+  let best=null;names.forEach((n,i)=>{const x=A.ex[n];if(!x||!x.hist.length)return;const L=x.hist[x.hist.length-1];
+   if(x.maxKg>0){const R=x.hist.find(h=>h.date===x.maxDate&&Math.abs(h.max-x.maxKg)<.01)?.top||L.top;const sc=num(L.max)/x.maxKg;if(!best||sc>best.sc+.001)best={x,R,L,sc,bw:false}}
+   else if(x.bestR>0){const sc=num(L.topR)/x.bestR;if(!best||sc>best.sc+.001)best={x,L,sc,bw:true}}});
+  if(best){const{x,R,L}=best,nm=esc(x.name),when=today_?"aujourd'hui":"la prochaine fois";
+   if(best.bw)return card(`Record à battre ${when} sur ${nm} : <b class="num">${x.bestR} reps</b>`,`Ta dernière fois : ${L.topR} reps sur ta meilleure série. Pour le battre : <b>${x.bestR+1} reps</b>, sans tricher sur l'amplitude.`,"Comment battre mon record au "+x.name+" ?");
+   const rk=num(R.kg),rr=num(R.reps);
+   return card(`Record à battre ${when} sur ${nm} : <b class="num">${nf(rk,2)} kg × ${rr}</b>`,`Ta dernière fois : ${nf(num(L.top.kg),2)} kg × ${num(L.top.reps)}${L.date===x.maxDate?" (c'était ton record)":""}. Pour le battre : <b>${nf(rk,2)} kg × ${rr+1}</b> ou <b>${nf(rk+1,2)} kg × ${rr}</b>.`,"Comment battre mon record au "+x.name+" ("+nf(rk,2)+" kg × "+rr+") ?")}}
  const pr=[...A.prs].reverse().find(x=>x.date>=f7);
  if(pr)return card(`Nouveau record ${pr.kind==="1rm"?"(1RM estimé) ":""}sur ${esc(pr.name)} : <b class="num">${pr.kind==="reps"?pr.val+" reps":nf(pr.val,pr.kind==="1rm"?1:2)+" kg"}</b>, ${fdate(pr.date,{weekday:"long"})}`,"Consolide-le : garde cette charge et vise une répétition de plus par série avant d'augmenter.","J'ai battu mon record au "+pr.name+". Comment continuer à progresser dessus ?");
  const stg=A.list.filter(x=>x.status==="stagne").sort((a,b)=>b.hist.length-a.hist.length)[0];
